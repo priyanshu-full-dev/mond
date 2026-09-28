@@ -1,0 +1,115 @@
+.cards-race {
+  height: 40px;
+  width: auto;
+  margin: auto;
+  margin-bottom: 5px;
+}
+.race20-main .casino-table-left-box {
+  width: 33%;
+  padding: 5px 5px 0 5px;
+  border-left: 1px solid var(--table-border);
+  border-right: 1px solid var(--table-border);
+  border-top: 1px solid var(--table-border);
+  background-color: var(--bg-table-row);
+}
+.race20-main .casino-table-right-box {
+  width: 66%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 5px 0 5px;
+  border-left: 1px solid var(--table-border);
+  border-right: 1px solid var(--table-border);
+  border-top: 1px solid var(--table-border);
+  background-color: var(--bg-table-row);
+}
+.casino-odd-box-container-race {
+  width: calc(33.33% - 10px);
+}
+.race-20-main-container {
+  background-color: var(--bg-table);
+  color: var(--text-table);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+.casino-odd-box-container-race-20 {
+  width: calc(25% - 7.5px);
+  margin-right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.casino-odd-box-container-race-20:last-child {
+  margin-right: 0px;
+}
+.casino-odd-box-container-race-20 .casino-odds-box {
+  width: 49%;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 0;
+  font-weight: bold;
+  border-left: 1px solid var(--table-border);
+  cursor: pointer;
+  min-height: 46px;
+}
+.casino-odd-box-container-race-20 .casino-odds-box .casino-odds {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1;
+}
+.casino-odd-box-container-race-20 .casino-odds-box .casino-volume {
+  font-size: 12px;
+  font-weight: 100;
+  line-height: 1;
+  margin-top: 5px;
+}
+.race-20-main-container .casino-table-left-box {
+  width: 33%;
+  padding: 5px 5px 0 5px;
+  border: 1px solid var(--table-border);
+  background-color: var(--bg-table-row);
+  border-bottom: unset;
+}
+.race-20-main-container .casino-table-right-box {
+  width: 66%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 5px 0 5px;
+  border: 1px solid var(--table-border);
+  background-color: var(--bg-table-row);
+  border-bottom: unset;
+}
+.casino-odds-box-race-20 {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 0;
+  font-weight: bold;
+  border-left: 1px solid var(--table-border);
+  cursor: pointer;
+  min-height: 46px;
+}
+.casino-odds-box-race-20 .casino-odds {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1;
+}
+.casino-odds-box-race-20 .casino-volume {
+  font-size: 12px;
+  font-weight: 100;
+  line-height: 1;
+  margin-top: 5px;
+}
+.casino-odd-box-container-win {
+  width: calc(33.33% - 10px);
+}

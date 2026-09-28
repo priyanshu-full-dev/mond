@@ -1,0 +1,227 @@
+.casino-table {
+  background-color: var(--bg-table);
+  color: var(--text-table);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+.casino-table-full-box {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 4px;
+  border: 0;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+.lucky7low,
+.lucky7high {
+  width: 45%;
+}
+.casino-odds {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1;
+}
+.casino-odds-box-theme {
+  background-image: linear-gradient(
+    to right,
+    var(--bg-primary),
+    var(--bg-secondary)
+  );
+  color: var(--text-primary);
+  border-radius: 0;
+  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14),
+    0 3px 1px -2px rgba(0, 0, 0, 0.12), 0 1px 5px 0 rgba(0, 0, 0, 0.2);
+  border: 0;
+}
+.casino-nation-book {
+  font-size: 12px;
+  font-weight: bold;
+  min-height: 18px;
+  z-index: 1;
+}
+.casino-table-box {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-right: 4px;
+}
+.casino-table-left-box,
+.casino-table-right-box {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px;
+  border: 0;
+}
+.lucky7odds {
+  width: calc(50% - 10px);
+  margin-right: 10px;
+}
+.lucky7odds:last-child {
+  margin-right: 0px;
+}
+.casino-odds {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1;
+}
+.casino-odds-box-lucky {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 0;
+  font-weight: bold;
+  border-left: 1px solid var(--table-border);
+  cursor: pointer;
+  min-height: 46px;
+}
+.casino-table-left-box,
+.casino-table-center-box,
+.casino-table-right-box {
+  width: calc(50% - 2px);
+
+  background-color: var(--bg-table-row);
+}
+.card-odd-box cursor-pointer {
+  position: relative;
+}
+.aaa-top-box {
+  /* border: 1px solid var(--bs-border-color);
+  padding: 16px; */
+  /* width: 33.33%; */
+  flex: 1;
+}
+.aaa-top-box-main {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-right: 4px;
+  gap: 10px;
+}
+.lucky7cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  width: 24%;
+  background-color: var(--bg-table-row);
+  padding: 10px 0 0 0;
+  height: 130px;
+  align-content: flex-start;
+}
+.lucky7acards {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 4px;
+  border: 0;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: var(--bg-table-row);
+}
+.casino-table-left-box-custom {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px;
+  border: 0;
+  width: calc(50% - 2px);
+  background-color: var(--bg-table-row);
+}
+.onecard20oddbox {
+  margin-right: 8px;
+}
+.onecard20oddbox .casino-odds-box-theme {
+  margin: 2px 0;
+}
+.onecard20oddbox:first-child {
+  width: calc(29% - 3px);
+}
+.onecard20oddbox:nth-last-child(2) {
+  width: calc(29% - 3px);
+}
+.onecard20oddbox:nth-last-child(3) {
+  width: calc(13% - 15px);
+}
+.onecard20oddbox:last-child {
+  margin-right: 0;
+  border-left: 5px solid var(--bg-secondary);
+  padding-left: 8px;
+  width: calc(29% - 3px);
+}
+.casino-table-left-box-aaa-2 {
+  width: calc(33.3% - 2px);
+  padding: 4px 4px 0 4px;
+  border: 1px solid var(--table-border);
+  background-color: var(--bg-table-row);
+}
+.aaacards {
+  width: 100%;
+  padding-right: 4px;
+  background-color: var(--bg-table-row);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  border: 0;
+  padding: 10px 10px 0 10px;
+}
+.aaa-top-box .casino-odds-box {
+  width: 49% !important;
+}
+.casino-table-box-dum-10 {
+  width: 70%;
+  margin: 0 auto;
+  position: relative;
+  padding-bottom: 10px;
+}
+.casino-table-box-dum-10::after {
+  content: "";
+  background-color: var(--bg-secondary70);
+  height: 1px;
+  width: 50%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  -webkit-transform: translateX(-50%);
+  -moz-transform: translateX(-50%);
+  -ms-transform: translateX(-50%);
+  -o-transform: translateX(-50%);
+  bottom: 0;
+}
+.cus-td {
+  cursor: unset;
+  padding: 2px !important;
+  min-height: unset !important;
+  height: auto !important;
+}
+.casino-table-box-dum-10-main .casino-table-left-box {
+  width: calc(50% - 2px);
+  padding: 4px 4px 0 4px;
+  background-color: var(--bg-table-row);
+  border: 1px solid var(--table-border);
+  border-bottom: unset;
+}
+
+.border-new {
+  border: 1px solid var(--table-border);
+}
+.casino-table-full-box-aaa {
+  background-color: var(--bg-table-row);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  border: 0;
+  padding: 10px 10px 0 10px;
+  width: 100%;
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed !important;
+  opacity: 0.6;
+}

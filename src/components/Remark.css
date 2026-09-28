@@ -1,0 +1,31 @@
+.casino-remark {
+  padding: 0 5px;
+  color: var(--text-info);
+  font-weight: bold;
+  font-size: 12px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  width: 100%;
+}
+.casino-remark .remark-icon {
+  width: 50px;
+  display: flex;
+  display: -webkit-flex;
+  justify-content: center;
+  align-items: center;
+  height: 32px;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  background-color: var(--bg-success);
+}
+.casino-remark marquee {
+  width: calc(100% - 60px);
+  float: right;
+  padding-left: 0;
+}
+.casino-remark .remark-icon img {
+  height: 20px;
+}

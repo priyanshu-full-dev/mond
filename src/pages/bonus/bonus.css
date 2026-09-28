@@ -1,0 +1,23 @@
+.report-page {
+  width: 100%;
+}
+.report-page .card {
+  margin-bottom: 10px;
+  border-top: 0;
+  border-radius: 0 !important;
+  border: 0;
+}
+.card-body {
+  padding: 6px;
+}
+.card {
+  box-shadow: 0 0 5px #a4a4a4;
+  border: 0;
+}
+.card-header {
+  border-radius: 0 !important;
+}
+.card-header span {
+  font-size: 20px;
+  font-weight: 400 !important;
+}

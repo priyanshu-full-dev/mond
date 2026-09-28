@@ -1,0 +1,191 @@
+.casino-container {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #ddd;
+}
+
+.casino-odds-table {
+  width: 100%;
+  margin-bottom: 20px;
+  border-spacing: 0 10px;
+}
+
+.casino-odd-cell {
+  text-align: center;
+  padding: 5px;
+  width: 33.33%;
+}
+
+.team-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.casino-odd-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.box {
+  padding: 10px 14px;
+  min-width: 60px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 18px;
+  color: #000;
+  width: 100%;
+}
+
+.blue {
+  background: #87cefa;
+}
+
+.pink {
+  background: #f4aab9;
+}
+
+.dark {
+  background-image: linear-gradient(
+    to right,
+    var(--bg-primary),
+    var(--bg-secondary)
+  );
+  color: var(--text-primary);
+  box-shadow: rgba(0, 0, 0, 0.14) 0px 2px 2px 0px,
+    rgba(0, 0, 0, 0.12) 0px 3px 1px -2px, rgba(0, 0, 0, 0.2) 0px 1px 5px 0px;
+  color: #fff;
+  border-radius: 4px;
+  padding: 10px;
+  text-align: center;
+}
+
+.odds-number {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.label {
+  margin-top: 5px;
+}
+
+.casino-middle-section {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.middle-cell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.casino-bottom-section {
+  display: flex;
+  /* flex-direction: column; */
+  gap: 15px;
+}
+
+.symbols-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.symbol-box {
+  text-align: center;
+  padding: 10px;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.symbol-icons {
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+.cards-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.final-odds {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.card-list {
+  display: flex;
+  gap: 8px;
+}
+
+/* .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px;
+  border: 2px solid gold;
+  border-radius: 4px;
+  width: 30px;
+  height: 40px;
+  background: #fff;
+} */
+
+.card-suit {
+  font-size: 16px;
+  color: black;
+}
+
+.card-value {
+  font-weight: bold;
+}
+.btable2-container-main {
+  background-color: var(--bg-table);
+  padding: 0;
+  border: 0;
+  margin-top: 5px;
+}
+.middle-box {
+  width: 100%;
+}
+.casino-table-box {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-right: 4px;
+}
+.bollywood .casino-table-right-box.right-odd-box {
+  width: calc(75% - 4px);
+  padding: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.bollywood .casino-table-left-box.left-odd-box {
+  width: 25%;
+  padding: 5px;
+}
+.casino-table-left-box,
+.casino-table-center-box,
+.casino-table-right-box {
+  width: calc(50% - 2px);
+  border-left: 1px solid var(--table-border);
+  border-right: 1px solid var(--table-border);
+  border-top: 1px solid var(--table-border);
+  background-color: var(--bg-table-row);
+}
+.aaa-odd-box {
+  width: 49%;
+}
+
+.btable-top-section {
+  gap: 12px;
+}

@@ -1,0 +1,249 @@
+.top-board {
+  background-color: var(--bg-secondary85);
+  color: var(--text-secondary);
+  padding: 4px 4px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.card-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+  min-height: 45px;
+}
+
+.status-label {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.status-value {
+  font-weight: bold;
+  color: limegreen;
+  font-size: 18px;
+}
+
+.single-card-img {
+  height: 50px;
+  border: 2px solid yellow;
+  background-color: white;
+  padding: 2px;
+}
+
+.card-meter-grid {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-right: 4px;
+}
+.bottom-grid {
+  padding: 5px;
+  border: 1px solid var(--table-border);
+  cursor: pointer;
+  background-color: var(--bg-table-row);
+  width: calc(50% - 2px);
+}
+.card-section {
+  flex: 1;
+  min-width: 300px;
+  background-color: #fff;
+  border: 1px solid #dcdcdc;
+  padding: 10px;
+}
+
+.card-section h5 {
+  text-align: center;
+  color: var(--text-info) !important;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.card-multi img {
+  height: 40px;
+  /* border: 1px solid yellow; */
+  /* padding: 2px; */
+  background: white;
+}
+.one-card-meter {
+  width: 100%;
+  border-left: 1px solid var(--table-border);
+  border-right: 1px solid var(--table-border);
+  border-top: 1px solid var(--table-border);
+  background-color: var(--bg-table-row);
+}
+.one-card-meter .meter-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+}
+.one-card-meter .meter-btns .meter-btn {
+  width: calc(50% - 2px);
+}
+
+.one-card-meter .meter-btns .meter-btn-box {
+  width: 100%;
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-1 {
+  transition: all 0.5s;
+  position: relative;
+  width: 100%;
+  height: 70px;
+  -webkit-transition: all 0.5s;
+  -moz-transition: all 0.5s;
+  -ms-transition: all 0.5s;
+  -o-transition: all 0.5s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 0;
+  -webkit-border-radius: 0;
+  -moz-border-radius: 0;
+  -ms-border-radius: 0;
+  -o-border-radius: 0;
+  z-index: 1;
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-1 img {
+  transform: rotate(90deg);
+  height: 40px;
+  margin-left: 10px;
+    transition: 0.5s;
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-2 {
+  transition: all 0.5s;
+  position: relative;
+  width: 100%;
+  height: 70px;
+  -webkit-transition: all 0.5s;
+  -moz-transition: all 0.5s;
+  -ms-transition: all 0.5s;
+  -o-transition: all 0.5s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 0;
+  -webkit-border-radius: 0;
+  -moz-border-radius: 0;
+  -ms-border-radius: 0;
+  -o-border-radius: 0;
+  z-index: 1;
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-2 img {
+  transform: rotate(270deg);
+  height: 40px;
+  margin-right: 10px;
+  -webkit-transform: rotate(270deg);
+  -moz-transform: rotate(270deg);
+  -ms-transform: rotate(270deg);
+  -o-transform: rotate(270deg);
+  transition: 0.5s;
+}
+.cmeter-card-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+}
+.card-meter-grid .card-odd-box-ab img {
+  height: 50px;
+
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-1:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background-color: green;
+  transition: all 0.3s;
+  border-radius: 0;
+  z-index: -1;
+  -webkit-border-radius: 0;
+  -moz-border-radius: 0;
+  -ms-border-radius: 0;
+  -o-border-radius: 0;
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-1.active:before {
+  width: 100%;
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-2:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0%;
+  height: 100%;
+  background-color: green;
+  transition: all 0.3s;
+  border-radius: 0;
+  z-index: -1;
+  -webkit-border-radius: 0;
+  -moz-border-radius: 0;
+  -ms-border-radius: 0;
+  -o-border-radius: 0;
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-2.active:before {
+  width: 100%;
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-1::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--back);
+  border-radius: 0;
+  z-index: -2;
+  -webkit-border-radius: 0;
+  -moz-border-radius: 0;
+  -ms-border-radius: 0;
+  -o-border-radius: 0;
+  border: 3px solid #e22739;
+  box-shadow: 0 0px 6px #c8c8c8;
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--back);
+  border-radius: 0;
+  z-index: -2;
+  -webkit-border-radius: 0;
+  -moz-border-radius: 0;
+  -ms-border-radius: 0;
+  -o-border-radius: 0;
+  border: 3px solid #ecc116;
+  box-shadow: 0 0px 6px #c8c8c8;
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-2.active,
+.one-card-meter .meter-btns .meter-btn .btn-fighter-1.active {
+  color: #fff;
+}
+.one-card-meter .meter-btns .meter-btn .btn-fighter-2.active img,
+.one-card-meter .meter-btns .meter-btn .btn-fighter-1.active img {
+  height: 45px;
+}

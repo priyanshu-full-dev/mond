@@ -1,0 +1,124 @@
+.deposit-page {
+  width: 100%;
+  margin: 0 auto;
+}
+.deposit-page .deposit-form .form-group.depo-amount {
+  display: flex;
+  height: 46px;
+  padding: 0 5px;
+  margin-right: 0;
+  position: relative;
+  background-color: var(--bg-sidebar);
+  color: var(--text-sidebar);
+}
+.deposit-page .deposit-form .deposit-minus,
+.deposit-page .deposit-form .deposit-plus {
+  background-color: transparent;
+  border: 0;
+  color: var(--text-sidebar);
+}
+.deposit-page .deposit-form .form-group.depo-amount .form-control {
+  border: 0;
+  box-shadow: none;
+  height: 100%;
+  background-color: transparent !important;
+  color: var(--text-sidebar) !important;
+}
+.deposit-page .deposit-form .btn-add-container {
+  height: 46px;
+  display: flex;
+  align-items: center;
+}
+.deposit-page .deposit-form .btn-add-container .btn-add:not(:last-child) {
+  margin-right: 5px;
+}
+.deposit-page .deposit-form .btn-add-container .btn-add {
+  box-shadow: 0 0 8px var(--bg-secondary70) !important;
+  color: var(--text-body);
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 0;
+}
+.deposit-page .payment-icons {
+  margin-top: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  align-content: flex-start;
+  background: 0 0;
+  margin-bottom: 10px;
+  margin-top: 0;
+  position: relative;
+  width: calc(33.33% - 7px);
+  margin-right: 10px;
+  background: #d5d5d5;
+  flex-direction: column;
+}
+.deposit-page .payment-icons.crypto-icons-box {
+  padding: 0;
+  border: 0;
+  box-shadow: none !important;
+  position: relative;
+  width: 100%;
+  flex-direction: row;
+  background-color: transparent;
+  gap: 10px;
+}
+.deposit-page .payment-icons.crypto-icons-box .payment-icon-box-container {
+  width: calc(25% - 10px);
+  max-width: 100%;
+  margin-right: 0;
+}
+.deposit-page
+  .payment-icons.crypto-icons-box
+  .payment-icon-box-container
+  .payment-icon-box {
+  flex-direction: row;
+  justify-content: space-between;
+  background: transparent;
+  /* border: 3px solid #d5d5d5; */
+  margin-bottom: 20px;
+  box-shadow: 0 3px 8px #4d4b4b !important;
+}
+.deposit-page .payment-icons .payment-icon-box-container .payment-icon-box {
+  padding: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-sidebar);
+  color: var(--text-sidebar);
+}
+.deposit-page
+  .payment-icons
+  .payment-icon-box-container
+  .payment-icon-box
+  .btn-autopay {
+  cursor: not-allowed;
+}
+.deposit-page .payment-icon-box-container .btn-primary,
+.deposit-options .btn-primary {
+  width: 150px;
+}
+.deposit-page .payment-icons .payment-icon-box-container {
+  padding: 0 1px;
+  width: 25%;
+  flex: 1 auto;
+  max-width: 100%;
+  min-width: 20%;
+}
+.row.row5 > [class*="col-"],
+.row.row5 > [class*="col"] {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+.deposit-page .deposit-options {
+  padding: 4px;
+  margin-bottom: 0;
+  width: 100%;
+  flex: 1;
+}

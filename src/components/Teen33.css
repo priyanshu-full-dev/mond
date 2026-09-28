@@ -1,0 +1,39 @@
+/* 
+
+.casino-table-poison {
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+  width: auto;
+  justify-content: center;
+  width: 49%;
+}
+
+.casino-table-poison th,
+.casino-table-poison td {
+  border: 1px solid #ccc;
+  padding: 10px 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.back-header {
+  background-color: #80caff;
+}
+
+.lay-header {
+  background-color: #ffc0cb;
+}
+
+.back-cell {
+  background-color: #80caff;
+}
+
+.lay-cell {
+  background-color: #ffc0cb;
+} */
+.casino-font {
+  font-family: Casino;
+  font-size: 48px;
+  height: 40px;
+  line-height: 40px;
+}

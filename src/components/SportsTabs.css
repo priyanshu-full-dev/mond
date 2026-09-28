@@ -1,0 +1,7 @@
+.table-text-details {
+  color: var(--text-table);
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* number of lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

@@ -1,0 +1,14 @@
+.casino-wrapper {
+  padding: 10px 0px;
+}
+.patern-name {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 12px;
+  background-color: var(--bg-sidebar);
+  padding: 0;
+  margin-left: 5px;
+}
+.patern-name .card-icon {
+  padding: 4px 2px;
+}

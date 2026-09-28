@@ -1,0 +1,86 @@
+.market-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0;
+}
+.market-main {
+  background: var(--bg-table);
+}
+.market-header,
+.market-row {
+  border-bottom: 0.01em solid var(--table-border);
+}
+.market-nation-detail {
+  width: calc(100% - 480px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 2px;
+  font-size: 14px;
+}
+.market-header .market-odd-box {
+  min-height: 28px;
+}
+.market-odd-box {
+  width: 80px;
+  padding: 2px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  border-left: 1px solid var(--table-border);
+  cursor: pointer;
+  min-height: 34px;
+}
+.market-row {
+  background-color: var(--bg-table-row);
+  display: flex;
+  flex-wrap: wrap;
+}
+.back2 {
+  background-color: #72bbef7f !important;
+}
+.back1 {
+  background-color: #72bbefbf !important;
+}
+.lay1 {
+  background-color: #faa9babf !important;
+}
+.lay2 {
+  background-color: #faa9ba7f !important;
+}
+.no-border {
+  border: 0 !important;
+}
+.market-odd-box .market-odd {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 0;
+  line-height: 1;
+}
+.market-odd-box .market-volume {
+  font-size: 12px;
+  font-weight: 100;
+  line-height: 1;
+}
+
+.market-nation-detail .market-nation-name {
+  font-weight: 400;
+  max-width: 100%;
+  width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  line-height: normal;
+}
+.market-11 .market-nation-detail,
+.market-2 .market-nation-detail {
+  width: calc(100% - 160px);
+}
+.market-11 .empty-box,
+.market-2 .empty-box {
+  display: none !important;
+}

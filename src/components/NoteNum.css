@@ -1,0 +1,63 @@
+.note-number .casino-nation-name {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 5px;
+  align-items: center;
+}
+.note-number .casino-nation-name img {
+  height: 30px;
+  margin-right: 5px;
+}
+.casino-odd-box-container-box-not-num {
+  width: calc(33.33% - 10px);
+  margin-right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.casino-odd-box-container-not-num {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.casino-odd-box-container-not-num .casino-odds-box {
+  width: 49%;
+}
+.note-number .casino-table-left-box {
+  width: 33%;
+  padding: 5px 5px 0 5px;
+  border: 1px solid var(--table-border);
+  background-color: var(--bg-table-row);
+}
+.note-number .casino-table-right-box {
+  width: 66%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 5px 5px 0 5px;
+  border: 1px solid var(--table-border);
+  background-color: var(--bg-table-row);
+}
+.casino-odds-note-num {
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.note-number {
+  background-color: var(--bg-table);
+  color: var(--text-table);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+.not-num-baccarat {
+  margin-bottom: 10px;
+}

@@ -1,0 +1,1661 @@
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .center-main-container {
+    width: calc(100% - 210px);
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .center-main-container {
+    width: 100%;
+    padding: 0;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .user-details {
+    position: relative;
+  }
+}
+.header-top .logo-header .main-header-logo {
+  max-height: 65px;
+  max-width: 250px;
+  display: inline-block;
+}
+.home-svg {
+  height: 22px;
+  width: auto;
+  filter: invert(1);
+  -webkit-filter: invert(1);
+}
+@media only screen and (max-width: 1199px) {
+  .header-top .logo-header .main-header-logo {
+    max-height: 35px;
+    max-width: 120px;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .news {
+    position: unset !important;
+    width: 100% !important;
+    z-index: 2;
+  }
+  .news marquee {
+    font-size: 12px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: unset;
+    margin-top: 4px;
+    background: #ffffff45;
+    padding: 4px;
+  }
+  .search-box-container {
+    height: 26px;
+    margin-top: 4px;
+    margin-right: 4px;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .search-box input.search-input-show {
+    height: 26px;
+    width: 150px;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .latest-event {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    justify-content: flex-start !important;
+    margin: -5px 0px -5px 0 !important;
+    white-space: nowrap;
+    background-color: var(--bg-primary) !important;
+    padding: 0 5px 5px !important;
+  }
+  .latest-event-item {
+    min-width: 50% !important;
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .sports-tab.nav-pills .nav-link,
+  .casino-tab.nav-pills .nav-link {
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    position: relative !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .sports-tab.nav-pills .nav-link.active::before,
+  .sports-tab.nav-pills .show > .nav-link::before,
+  .casino-tab.nav-pills .nav-link.active::before,
+  .casino-tab.nav-pills .show > .nav-link::before {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: var(--bg-sidebar);
+    top: 0;
+    content: "";
+    left: 0;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .btn-home-login.btn-demo {
+    background-color: var(--text-primary) !important;
+    color: var(--bg-primary) !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .btn-home-login {
+    /* background-color: transparent !important; */
+    /* border: 1px solid var(--text-primary) !important; */
+    color: var(--text-primary) !important;
+    /* margin: 0 !important; */
+  }
+}
+@media only screen and (min-width: 1280px) {
+  .run-table-wrapper td:last-child {
+    width: 80px !important;
+  }
+}
+@media (min-width: 1200px) {
+  .text-xl-end {
+    text-align: right !important;
+  }
+}
+@media (min-width: 1200px) {
+  .text-xl-end {
+    text-align: right !important;
+  }
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .sidebar-wrapper {
+    width: 210px !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .sidebar-wrapper {
+    display: none !important;
+  }
+}
+
+@media only screen and (max-width: 1199px) {
+  .menu-tabs.nav-tabs .nav-item .nav-link {
+    display: flex;
+    align-items: center;
+    border: 0;
+    position: relative;
+    width: 100%;
+    justify-content: center;
+    color: var(--text-primary);
+    background-color: transparent;
+  }
+  .menu-tabs.nav-tabs .nav-item {
+    padding: 10px 0 !important;
+    display: flex;
+    flex: auto;
+  }
+  .menu-tabs.nav-tabs {
+    background-color: var(--bg-primary) !important;
+    border-bottom: 0 !important;
+    box-shadow: 0px -5px 5px -5px rgba(0, 0, 0, 0.5) !important;
+    position: relative !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+  }
+  .menu-tabs.nav-tabs .nav-item .nav-link::before {
+    content: "";
+    background-color: var(--text-primary);
+    width: 1px;
+    height: 20px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 0;
+  }
+
+  .menu-tabs-casino.nav-tabs .nav-link.active::after {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: var(--bg-sidebar);
+    top: -12px;
+    content: "";
+    left: 0;
+  }
+  .nav.sports-tab {
+    background-color: var(--bg-secondary) !important;
+  }
+  .sports-tab.nav-pills .nav-link {
+    background-color: transparent !important;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  .sports-tab .nav-link i,
+  .casino-tab .nav-link i {
+    font-size: 15px;
+    margin-bottom: 5px;
+    display: block;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .casino-list {
+    padding: 0px 4px;
+  }
+  .casino-list .casino-list-item {
+    width: calc(16.66% - 2px) !important;
+  }
+}
+@media only screen and (max-width: 768px) {
+  .home-page-casino-list .casino-list .casino-list-item {
+    width: calc(25% - 1.5px) !important;
+  }
+}
+/* @media only screen and (max-width: 500px) {
+  .casino-list .casino-list-item {
+    width: calc(33.33% - 2px) !important;
+  }
+} */
+@media only screen and (max-width: 767px) {
+  .casino-list-item .casino-list-name {
+    padding: 2px !important;
+    font-size: 8px !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .header-rules {
+    display: none;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .footer-top .footer-links,
+  .footer-top .support-detail,
+  .footer-top .social-icons-box {
+    flex: auto !important;
+  }
+}
+@media (min-width: 576px) {
+  .navbar-expand-sm {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .footer-links {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .footer-links ul {
+    width: 100%;
+    flex-wrap: wrap;
+    flex-direction: row;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .footer-links ul li {
+    width: 50%;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .support-detail {
+    width: 100%;
+    margin-top: 15px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .social-icons-box {
+    width: 100%;
+    justify-content: center !important;
+    position: unset;
+    margin-top: 15px;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .right-sidebar {
+    display: none;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .casino-page .center-container {
+    width: 100% !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .casino-page .center-container {
+    width: 100% !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  body {
+    font-size: 12px !important;
+  }
+  .run-table-wrapper .common-table-wrapper .common-table thead {
+    display: none;
+  }
+
+  .run-table-wrapper
+    .col-12:first-child
+    .common-table-wrapper
+    .common-table
+    thead {
+    display: contents;
+  }
+  .run-table-wrapper .common-table-wrapper .common-table tbody td:nth-child(2) {
+    width: 80px;
+  }
+  .video-box-container {
+    max-width: 100% !important;
+  }
+}
+@media only screen and (min-width: 768px) {
+  .casino-title-header-mobile {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    box-shadow: 0px -5px 5px -5px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+  .casino-title-header-mobile .nav-tabs {
+    width: auto !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .casino-title-header-mobile {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    box-shadow: 0px -5px 5px -5px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+  .casino-title-header-mobile .nav-tabs {
+    width: auto !important;
+  }
+}
+/* @media screen and (max-width: 767px) {
+  .bookmaker-table .common-table tr td:first-child {
+    width: 30%;
+  }
+} */
+@media only screen and (max-width: 767px) {
+  .market-1,
+  .market-2,
+  .market-2.width30,
+  .market-3,
+  .market-4,
+  .market-4.width70,
+  .market-5,
+  .market-6,
+  .market-9,
+  .market-10,
+  .market-11,
+  .market-12,
+  .market-13 {
+    min-width: 100%;
+    margin: 0;
+  }
+  .market-6 .fancy-table,
+  .full-w-tbl .fancy-table {
+    flex-direction: column;
+    gap: 0px;
+  }
+  .fancy-table .fancy-row table {
+    margin-bottom: 0px;
+  }
+  /* .fancy-table .fancy-row:last-child table thead {
+    display: none;
+  } */
+}
+@media only screen and (max-width: 1199px) {
+  .bet-table-header {
+    display: none !important;
+  }
+  .bet-nation-name {
+    width: 100% !important;
+  }
+  .bet-nation-odd {
+    width: 33.33% !important;
+  }
+  .bet-nation-name .bet-nation-game-name {
+    max-width: calc(100% - 120px);
+  }
+  .bet-table {
+    padding: 4px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .bet-nation-game-name span {
+    width: 100%;
+    display: block;
+    line-height: normal;
+  }
+}
+
+@media only screen and (max-width: 1199px) {
+  .bet-nation-odd {
+    width: 33.33%;
+  }
+  .home-page .bet-table {
+    max-height: 250px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+.bet-nation-odd {
+  width: 12%;
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 14px;
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .market-odd-box {
+    width: 55px !important;
+  }
+  .market-odd-box-single-box {
+    width: 100% !important;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .market-odd-box {
+    width: 60px !important;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .market-2 .market-nation-detail {
+    width: calc(100% - 120px) !important;
+  }
+  .market-nation-detail {
+    width: calc(100% - 360px) !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .market-2 .market-nation-detail {
+    width: calc(100% - 40%) !important;
+  }
+  .market-11 .market-nation-detail {
+    width: calc(100% - 40%) !important;
+  }
+  .market-odd-box {
+    width: 20% !important;
+    /* padding: 2px 0; */
+  }
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .market-nation-detail {
+    width: calc(100% - 330px) !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .market-4 .market-header .market-nation-detail {
+    width: calc(100% - 48%);
+  }
+}
+@media only screen and (max-width: 767px) {
+  .market-4 .market-odd-box,
+  .market-13 .market-odd-box {
+    width: 12% !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .market-4 .market-nation-detail {
+    width: calc(100% - 72%);
+  }
+}
+@media only screen and (max-width: 767px) {
+  .market-odd-box .market-odd {
+    font-size: 15px !important;
+  }
+}
+@media only screen and (min-width: 1400px) and (max-width: 1599px) {
+  .flip-card {
+    height: 30px;
+    width: 26px;
+  }
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .flip-card {
+    height: 20px;
+    width: 16px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .flip-card {
+    height: 20px;
+    width: 16px;
+  }
+  .casino-video-cards {
+    z-index: 99;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .lucky7low,
+  .lucky7high {
+    width: 40% !important;
+  }
+}
+@media screen and (max-width: 1400px) {
+  .board-cell {
+    font-size: 14px !important;
+    min-height: 30px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .casino-table-left-box,
+  .casino-table-right-box {
+    width: 100% !important;
+    padding: 0 5px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .unique-teen20-box .unique-teen20-card img {
+    width: 40px !important;
+    height: auto;
+  }
+  .baccarat-box {
+    width: 100% !important;
+  }
+}
+@media (max-width: 992px) {
+  .responsive-border-bottom {
+    border-bottom: 1px solid var(--table-border) !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .ab-cards-slider-container img {
+    height: 30px !important;
+    width: 24px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .ab-cards-slider-container h4 {
+    font-size: 12px !important;
+    line-height: 1 !important;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .sicbo-middle {
+    flex-wrap: wrap !important;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .sicbo-middle-left {
+    width: 100% !important;
+  }
+  .sicbo-middle-right {
+    width: 100% !important;
+    margin-top: 10px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .sicbo-middle {
+    flex-wrap: wrap !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .sicbo-middle-right {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .sicbo-middle-left {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .sicbo-middle-left .sicbo-cube-box-container {
+    width: 100%;
+  }
+  .sicbo-bottom .sicbo-cube-box-group {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .casino-video-cards h5 {
+    font-size: 12px !important;
+    line-height: 1 !important;
+  }
+  .hands-table {
+    flex-direction: column;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .flip-card {
+    height: 20px !important;
+    width: 16px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .worli-odd-box .worli-odd {
+    font-size: 20px !important;
+  }
+  .aaa-top-box {
+    border: unset !important;
+    padding: 0 !important;
+    width: 100% !important;
+    display: flex;
+    align-items: center;
+    /* padding-top: 5px !important; */
+    /* padding-bottom: 5px !important; */
+    border-bottom: 1px solid var(--bs-border-color) !important;
+    flex: unset !important;
+  }
+  .aaa-top-box .title-responsive {
+    width: 60%;
+    text-align: left !important;
+  }
+  .aaa-top-box div:last-child {
+    width: 40%;
+  }
+  .aaa-top-box-main {
+    gap: 0 !important;
+  }
+  .cricket20-left,
+  .cricket20-right {
+    width: 100% !important;
+  }
+  .responsive-grid-4-to-2 {
+    width: 50%;
+  }
+  .baccarat29 .casino-table-full-box img {
+    height: 60px !important;
+  }
+  .responsive-grid-3-to-1 {
+    width: 100% !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .nav.casino-sub-tab {
+    overflow-x: auto !important;
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+    height: auto !important;
+    background-color: var(--bg-primary) !important;
+    margin-top: -1px !important ;
+  }
+  .nav.casino-sub-tab span {
+    white-space: nowrap;
+  }
+  .casino-sub-tab-responsive span {
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .casino-sub-tab-responsive .nav-link {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+  .casino-sub-tab-responsive .nav-link.active {
+    background-color: unset !important;
+  }
+}
+@media screen and (max-width: 767px) {
+  .market-modal .common-table thead th,
+  .market-modal .common-table tbody td {
+    font-size: 12px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .rules-modal .rules-left-sidebar .nav {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  .rules-modal .rules-left-sidebar {
+    width: 100%;
+    min-height: unset;
+    margin-top: 5px;
+  }
+  .rules-content {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .secure-auth .nav-tabs {
+    width: 100% !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .board-in {
+    grid-template-rows: 28fr 336fr 40fr !important;
+    grid-template-columns: 80fr 206fr !important;
+    grid-template-areas:
+      ". center"
+      "bottom center"
+      ". right " !important;
+    /* max-width: calc(100% - 70px); */
+    margin-right: auto;
+  }
+
+  .board-right .board-cell {
+    width: 33.33%;
+  }
+  .board-bottom {
+    grid-template-rows: repeat(6, 1fr) !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-areas: "first-half  first " "even        first " "red         second" "black       second" "odd         third " "second-half third " !important;
+  }
+
+  .board-cell {
+    border-radius: 0;
+    min-height: 35px !important;
+  }
+  .board-bottom .board-cell:first-child {
+    grid-area: first !important;
+  }
+
+  .board-center .responsive-row-rev {
+    display: flex;
+    flex-direction: row-reverse !important;
+  }
+  .board-center .responsive-row-rev .board-cell {
+    width: 33.33%;
+  }
+  .board-center {
+    grid-template-columns: unset !important;
+  }
+  .transfer-board {
+    justify-content: center !important;
+  }
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .market-2 .market-nation-detail {
+    width: calc(100% - 110px) !important;
+  }
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .market-11 .market-nation-detail {
+    width: calc(100% - 110px) !important;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .market-11 .market-nation-detail {
+    width: calc(100% - 120px) !important;
+  }
+  /* .market-2 .market-nation-detail {
+    width: calc(100% - 160px) !important;
+  } */
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .market-2 {
+    min-width: calc(50% - 8px);
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .casino-list-page .casino-list-item {
+    width: calc(25% - 2px) !important;
+  }
+}
+@media only screen and (max-width: 500px) {
+  .casino-list-page .casino-list-item {
+    width: calc(33.33% - 2px) !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .support-detail h2 {
+    font-size: 20px !important;
+  }
+  .social-icon {
+    height: 30px !important;
+    width: 30px !important;
+  }
+  .social-icon img {
+    height: 20px !important;
+    width: auto !important;
+  }
+  .secure-logo {
+    width: 100%;
+  }
+  .secure-logo ~ div {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .main-container {
+    /* min-height: calc(100vh - 145px); */
+    margin-top: 0;
+    /* align-content: flex-start; */
+  }
+  .casino-sub-tab .nav-link {
+    height: auto !important;
+  }
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .right-sidebar {
+    width: 350px !important;
+  }
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .casino-page .center-container {
+    width: calc(100% - 355px) !important;
+  }
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .full-w-market-nation-detail {
+    width: calc(100% - 55px) !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .logo-header .home-svg {
+    height: 20px;
+    color: var(--text-primary);
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .main-home-page {
+    padding-top: 4px;
+  }
+}
+@media only screen and (min-width: 1400px) and (max-width: 1599px) {
+  .sidebar-wrapper {
+    width: 240px !important;
+  }
+}
+@media only screen and (min-width: 1400px) and (max-width: 1599px) {
+  .center-main-container {
+    width: calc(100% - 240px) !important;
+  }
+}
+@media only screen and (min-width: 1400px) and (max-width: 1599px) {
+  .right-sidebar {
+    width: 400px !important;
+  }
+}
+@media only screen and (min-width: 1400px) and (max-width: 1599px) {
+  .casino-page .center-container {
+    width: calc(100% - 405px) !important;
+  }
+}
+
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .ball-container img {
+    height: 200px;
+    width: 200px;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .ball-container img {
+    height: 250px;
+    width: 250px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .ball-container img {
+    height: 150px;
+    width: 150px;
+  }
+  .ball-container h1 {
+    font-size: 18px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .sicbo-bottom .sicbo-cube-box {
+    width: auto;
+    height: auto;
+    margin-bottom: 5px;
+    flex-direction: row;
+    width: 19%;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .sicbo-middle-left .sicbo-cube-box {
+    margin-bottom: 2px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .sicbo-middle-top-row {
+    width: 100%;
+    align-content: flex-start;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .sicbo-middle-top-row .sicbo-square-box {
+    margin: 1px;
+    width: calc(14% - 2px);
+    height: 50px;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .header-top {
+    height: 90px !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .header-top {
+    padding: 5px 5px 10px !important;
+    align-items: center;
+    height: 82px !important;
+    position: relative;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .depowith {
+    margin-top: 4px;
+    margin-left: 4px;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .depowith a {
+    border-radius: 0;
+    height: 26px;
+    padding: 2px 6px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  .responsive-bold {
+    font-weight: bold;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .d-none-mobile {
+    display: none;
+  }
+  .bet-nation-name-text span {
+    width: 100%;
+    display: block;
+    line-height: normal;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .deposit-page {
+    padding: 10px;
+  }
+  .deposit-page .payment-icons {
+    margin-top: 30px !important;
+  }
+  .deposit-page .payment-icons .payment-icon-box-container {
+    max-width: 50%;
+    min-width: 50% !important;
+  }
+  .deposit-page .form-group {
+    display: block;
+    width: 100% !important;
+  }
+  .account-detail {
+    padding: 10px !important;
+  }
+  .account-detail .form-check {
+    width: 100% !important;
+    margin-right: 0;
+  }
+  .payment-icons-title > div:first-child h3 {
+    font-size: 18px !important;
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+  .user-name-responsive {
+    font-size: 12px !important;
+  }
+}
+@media screen and (max-width: 1400px) {
+  .casino-coins-container {
+    top: -59% !important;
+  }
+}
+@media screen and (max-width: 767px) {
+  .casino-coins-container {
+    position: unset !important;
+    width: auto !important;
+    order: 2;
+    background-color: unset !important;
+  }
+  .casino-coin-box,
+  .coin-btns {
+    flex-direction: column;
+  }
+  .roulette-container-responsive {
+    width: calc(100% - 78px) !important;
+    order: 1;
+  }
+
+  .bottom-grid {
+    width: 100% !important;
+  }
+  /* ..roulette-container */
+}
+@media only screen and (max-width: 1199px) {
+  .casino-odds {
+    font-size: 14px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .casino-title-header-mobile .casino-rid {
+    font-size: 12px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .casino-header .casino-name {
+    font-size: 12px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .card-odd-box img {
+    height: 45px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .lucky7 img {
+    height: 50px;
+  }
+  /* .casino-table {
+    padding: 0 !important;
+  } */
+}
+@media only screen and (max-width: 1199px) {
+  .casino-last-results .result {
+    width: 25px !important;
+    height: 25px !important;
+  }
+  .casino-last-results .result.square-design {
+    width: auto !important;
+    height: auto !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .casino-last-results .result.square-design {
+    width: calc(20% - 5px) !important;
+    height: auto !important;
+    margin-bottom: 5px !important;
+    margin-left: 2.5px !important;
+    margin-right: 2.5px !important;
+  }
+  .unique-teen-title {
+    font-size: 14px !important;
+  }
+  .unique-teen20.casino-table {
+    padding: 5px !important;
+  }
+  .casino-table,
+  .baccarat-wrapper,
+  .baccarat-wrapper,
+  .btable2-container-main {
+    padding: 5px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .joker1-other-cards img {
+    height: 46px !important;
+  }
+  .middle-box {
+    width: 49% !important;
+  }
+  .goal-table {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .card-img {
+    height: 45px !important;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .card-img {
+    height: 55px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .card-img {
+    height: 45px !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .ab-title {
+    writing-mode: vertical-lr;
+    text-orientation: upright;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .teen41-casino-table-child-box {
+    width: 100% !important;
+    /* padding: 0 5px; */
+  }
+  /* .teen41-casino-table-child-box:last-child {
+    margin-top: 10px;
+  } */
+
+  .teen41-casino-table-box {
+    padding: 5px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .com-casino-table-box {
+    padding: 0px;
+  }
+  .com-casino-table-child-box {
+    width: 100%;
+    padding: 0 5px;
+  }
+  .res-w-100 {
+    width: 100% !important;
+    margin: 0px !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .mobile-nation-name {
+    font-size: 16px !important;
+    padding: 0 5px !important;
+    font-weight: bold !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .main-wrapper {
+    padding: 10px !important;
+  }
+  .dt20-casino-table-left-box {
+    width: 100% !important;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .dt20 h4 {
+    font-size: 20px !important;
+    font-weight: 400 !important;
+  }
+}
+@media only screen and (min-width: 1400px) and (max-width: 1599px) {
+  .card-odd-box-ab img {
+    height: 50px !important;
+  }
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .card-odd-box-ab img {
+    height: 45px !important;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .card-odd-box-ab img {
+    height: 55px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .card-odd-box-ab img {
+    height: 45px !important;
+  }
+  .playera-bets {
+    width: 100% !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .lucky7cards {
+    width: 49% !important;
+    margin-top: 10px;
+  }
+  .onecard20oddbox:first-child {
+    width: calc(29% - 7px) !important;
+  }
+  .onecard20oddbox:nth-last-child(2) {
+    width: calc(29% - 7px) !important;
+  }
+  .onecard20oddbox:nth-last-child(3) {
+    width: calc(13% - 4px) !important;
+  }
+  .onecard20oddbox:last-child {
+    width: calc(29% - 7px) !important;
+  }
+  .onecard20oddbox {
+    margin-right: 6px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .race-17 .casino-odd-box-container {
+    width: calc(50% - 10px) !important;
+  }
+  .race-17 {
+    padding: 5px !important;
+  }
+  .casino-table-box-dum-10 {
+    width: 100% !important;
+  }
+  .casino-table-box-dum-10-main {
+    padding: 5px !important;
+  }
+  .casino-table-box-dum-10-main .casino-table-left-box {
+    width: calc(50% - 2px) !important;
+    padding: 4px 4px 0px 4px !important;
+  }
+  .baccarat-odds-container,
+  .baccarat-graph {
+    width: 100% !important;
+  }
+  .abj-custom {
+    padding: 5px;
+  }
+  .three-card-j-main .ab-title {
+    writing-mode: horizontal-tb !important;
+  }
+  .three-card-j-main .ab-title,
+  .three-card-j-main .ab-cards {
+    width: 100% !important;
+  }
+  .md-responsive-w-60 {
+    width: 60% !important;
+  }
+  .md-responsive-w-20 {
+    width: 20% !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .font-18 {
+    font-size: 14px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  h4,
+  .h4 {
+    font-size: 16px;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .aaa-top-box-main {
+    padding: 5px !important;
+  }
+  .btable-top-section .team-name {
+    width: 60% !important;
+  }
+  .btable-top-section .casino-odd-row-main {
+    width: 40% !important;
+  }
+  .lottcard-main .nav-pills {
+    width: 100% !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .lottery-box .lottery-card {
+    width: 20% !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .teen2other-child {
+    width: 49% !important;
+    margin-bottom: 10px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .casino-odd-box-container-queen {
+    width: calc(50% - 10px) !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .com-casino-table-box .casino-odd-box-container-queen:nth-child(2n) {
+    margin-right: 0;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .queen-com-casino-table-box {
+    padding: 5px;
+  }
+  .race20-main {
+    padding: 5px;
+  }
+  .race20-main .casino-table-right-box,
+  .race20-main .casino-table-left-box {
+    padding: 5px !important;
+  }
+  .race20-main .casino-odd-box-container-queen {
+    width: calc(50% - 5px) !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .seven-up-down-box {
+    margin-bottom: 20px;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .casino-table-full-box-w-box {
+    width: 50% !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .raceto17 {
+    padding: 5px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .raceto17 .casino-odd-box-container-queen {
+    width: calc(50% - 5px) !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .casino-table-trio .com-casino-table-box.triocards .casino-odd-box-container {
+    width: calc(50% - 3px) !important;
+    margin-bottom: 10px !important;
+    margin-right: 5px !important;
+  }
+  .casino-table-trio
+    .com-casino-table-box.triocards
+    .casino-odd-box-container:nth-child(2n) {
+    margin-right: 0 !important;
+  }
+  .casino-table-trio .com-casino-table-box.trioodds .casino-odd-box-container {
+    width: calc(33.33% - 4px) !important;
+    margin-bottom: 10px !important;
+    margin-right: 5px !important;
+  }
+  .casino-table-trio
+    .com-casino-table-box.trioodds
+    .casino-odd-box-container:nth-child(3n) {
+    margin-right: 0 !important;
+  }
+  .trioodds {
+    justify-content: center;
+  }
+  .casino-table-trio .com-casino-table-box {
+    padding: 5px;
+  }
+  .casino-table-trio .com-casino-table-box .casino-odd-box-container {
+    width: calc(33.33% - 4px) !important;
+    margin-right: 5px !important;
+  }
+  .casino-table-trio
+    .com-casino-table-box
+    .casino-odd-box-container:last-child {
+    margin-right: 0px !important;
+  }
+  .kbc {
+    padding: 5px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .one-card-meter .meter-btns .meter-btn:not(:last-child) {
+    margin-bottom: 20px;
+  }
+  .one-card-meter .meter-btns .meter-btn {
+    width: 100% !important;
+  }
+  .one-card-meter .meter-btns .meter-btn .btn-fighter-2 img {
+    transform: rotate(0) !important;
+    -webkit-transform: rotate(0);
+    -moz-transform: rotate(0);
+    -ms-transform: rotate(0);
+    -o-transform: rotate(0);
+  }
+  .one-card-meter .meter-btns .meter-btn .btn-fighter-1 img {
+    transform: rotate(180deg) !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .note-number .casino-odd-box-container-box-not-num {
+    width: 100% !important;
+    margin-right: 0;
+  }
+  .note-number .casino-table-left-box .not-num-baccarat {
+    width: calc(50% - 5px) !important;
+  }
+  .note-number .casino-table-left-box {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .note-number {
+    padding: 5px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .casino-odd-box-container-race-20 {
+    width: calc(50% - 5px) !important;
+  }
+  .race-20-main-container {
+    padding: 5px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .casino-odd-box-container-race-20:nth-child(2n) {
+    margin-right: 0 !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .roulette.casino-table {
+    background: #0000009e !important;
+    margin-top: 0 !important;
+    padding-top: 5px;
+  }
+  .board-center {
+    background-color: #fff;
+  }
+  .roulette.casino-table {
+    padding: 0 !important;
+  }
+  .coin-btns .btn {
+    height: 50px !important;
+    width: 50px !important;
+    border-radius: 100px !important;
+  }
+  .coin-btns span {
+    display: none !important;
+  }
+  .board-center .bet-chip-area.center-left {
+    width: 50% !important;
+    height: 50% !important;
+    transform: translate3d(-50%, -50%, 0) !important;
+    z-index: 20 !important;
+    top: 0 !important;
+    left: 50% !important;
+  }
+  .board-center .bet-chip-area.top-center {
+    width: 50% !important;
+    height: 50% !important;
+    z-index: 20 !important;
+    top: 50% !important;
+    right: 0 !important;
+    transform: translate3d(50%, -50%, 0) !important;
+  }
+  .board-center .bet-chip-area.bottom-left {
+    left: 0 !important;
+    width: 50% !important;
+    height: 50% !important;
+    z-index: 20 !important;
+    top: 0 !important;
+    transform: translate3d(-50%, -50%, 0) !important;
+  }
+}
+@media screen and (max-width: 767px) {
+  .roulette-responsive-full .video-box-container {
+    position: absolute;
+    height: 120px;
+    width: 50%;
+    bottom: -125px;
+  }
+
+  .roulette-responsive-full {
+    position: unset !important;
+  }
+  .roulette-responsive-full .casino-video-cards {
+    display: none !important;
+  }
+
+  .roulette-responsive-full .timer {
+    top: 25px !important;
+    left: 5px !important;
+    right: unset !important;
+    bottom: unset !important;
+    font-size: 17px;
+  }
+
+  .roulette-responsive-full .timer .tick-credits {
+    display: none !important;
+  }
+  .roulette-main-page .casino-last-results {
+    width: 160px !important;
+    margin-left: auto !important;
+    padding-right: 5px !important;
+    position: absolute !important;
+    bottom: -54px !important;
+    right: 0 !important;
+  }
+  .roulette.casino-table {
+    margin-bottom: 120px !important;
+  }
+  .roulette-main-page .market-title.mt-1 {
+    display: none !important;
+  }
+  .board-bottom .board-text {
+    writing-mode: vertical-rl !important;
+  }
+  .transfer-board .switch-board-icon > div.active {
+    border: 2px solid #fff !important;
+  }
+  .my-bet-container {
+    position: absolute;
+    right: 0;
+    bottom: -140px;
+  }
+}
+@media only screen and (min-width: 1400px) and (max-width: 1599px) {
+  .market-responsive-w-80 {
+    width: 60px;
+  }
+}
+@media only screen and (min-width: 1200px) and (max-width: 1399px) {
+  .market-responsive-w-80 {
+    width: 55px;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .market-responsive-w-80 {
+    width: 60px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .market-responsive-w-80 {
+    width: 20%;
+    padding: 2px 0 !important;
+  }
+  .multi-odds {
+    margin: -2px 0px;
+  }
+  .market-1-item {
+    min-width: 50% !important;
+  }
+  .game-details-title span {
+    font-size: 13px !important;
+  }
+  .market-1 .market-single-row .market-1-item .market-odd-box {
+    width: 30% !important;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .user-details {
+    margin-top: -10px;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .user-balance {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .user-balance > div:first-child {
+    width: 100%;
+    text-align: right;
+    margin-bottom: 5px;
+    /* background-color: #ffffff45; */
+    padding: 2px 4px;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .user-balance > div:last-child {
+    /* background-color: #ffffff45; */
+    padding: 0px 4px;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .user-balance .dropdown {
+    display: inline-block;
+    margin-left: 5px;
+  }
+  .game-icons {
+    width: 120px !important;
+  }
+  .bet-nation-name .game-icons .game-icon {
+    width: 20px !important;
+  }
+  .bet-nation-name .game-icons .game-icon .active {
+    height: 10px !important;
+    width: 10px !important;
+  }
+  .bet-nation-name .game-icons .game-icon i {
+    font-size: 10px !important;
+  }
+  .bet-nation-name .game-icons .game-icon img {
+    height: 10px !important;
+  }
+}
+@media only screen and (min-width: 768px) and (max-width: 1199px) {
+  .header-top {
+    height: 90px !important;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .report-page .table thead th {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+  }
+  .report-page .table td,
+  .report-page .table th {
+    padding: 5px 7px;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .report-title-card-header .casino-name {
+    font-size: 16px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .casino-list-page-responsive {
+    padding: 5px 0 5px 5px;
+  }
+  .casino-list-page-responsive .casino-list-item {
+    width: calc(33.33% - 1.4px) !important;
+    margin-bottom: 2px;
+  }
+  .casino-list-page-responsive .casino-list-item:nth-child(3n) {
+    margin-right: 0;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .home-page-casino-list .casino-list {
+    padding: 4px;
+    padding-right: 0;
+  }
+  .home-page-casino-list .casino-list-item:nth-child(4n) {
+    margin-right: 0;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .login-form {
+    padding: 10px !important;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .doli-main .players-bet {
+    width: 100%;
+  }
+  .doli-main .side-bets {
+    width: 100%;
+  }
+  .doli-main .any-pair {
+    width: 100%;
+  }
+  .doli-main .side-bets .odd-even-pair {
+    width: calc(40% - 5px);
+  }
+  .doli-main .side-bets .lucky7-pair {
+    width: calc(60% - 5px);
+  }
+  .doli-other-bets .particular-pair {
+    width: 100%;
+  }
+  .doli-other-bets .sum-odds {
+    width: 100%;
+  }
+}
+@media only screen and (max-width: 1199px) {
+  .place-bet-buttons .btn.btn-place-bet {
+    width: calc(25% - 1.5px);
+    background-color: var(--bg-secondary85);
+    color: var(--text-secondary);
+    border-radius: 0;
+    -webkit-border-radius: 0;
+    -moz-border-radius: 0;
+    -ms-border-radius: 0;
+    -o-border-radius: 0;
+  }
+  .place-bet-action-buttons .btn {
+    width: 50% !important;
+  }
+  .place-bet-action-buttons div {
+    width: 50%;
+  }
+}

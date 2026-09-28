@@ -1,0 +1,41 @@
+.casino-page .center-container {
+  width: calc(100% - 455px);
+  padding-bottom: 10px;
+}
+/* .detail-page-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-content: flex-start;
+} */
+.casino-page {
+  width: calc(100% - 280px);
+  /* padding: 0 5px; */
+  display: flex;
+  flex-wrap: wrap;
+}
+.casino-page .right-sidebar {
+  margin-left: 5px;
+}
+.right-sidebar {
+  width: 450px;
+  padding: 0;
+  min-height: calc(100vh - 135px);
+  max-height: calc(100vh - 135px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin-left: 0;
+}
+.bet-table-wrapper tr td {
+  background-color: #72bbef !important;
+}
+.rules-section {
+  text-align: left;
+  margin-bottom: 10px;
+}
+.rules-section .rules-highlight {
+  color: var(--bg-primary) !important;
+  font-weight: bold;
+  font-size: 18px !important;
+}

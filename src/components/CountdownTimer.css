@@ -1,0 +1,13 @@
+.countdown-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  background-color: #111;
+}
+
+.flip-clock {
+  font-size: 4rem;
+  color: #fff;
+}
+

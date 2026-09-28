@@ -1,0 +1,56 @@
+.middle-cell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+.box {
+  padding: 10px;
+  text-align: center;
+  /* border-radius: 10px; */
+  color: white;
+  flex: 1;
+  min-width: 80px;
+}
+.blue {
+  background: #87cefa;
+}
+.pink {
+  background: #f4aab9;
+}
+
+.casino-table-trio {
+  background-color: var(--bg-table);
+  color: var(--text-table);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+.casino-table-trio .com-casino-table-box .casino-odd-box-container {
+  width: calc(33.33% - 10px);
+  margin-right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.casino-table-trio .com-casino-table-box.triocards .casino-odd-box-container {
+  width: calc(25% - 7.5px);
+}
+.casino-table-trio .com-casino-table-box.trioodds .casino-odd-box-container {
+  width: calc(20% - 10px);
+}
+.casino-odds-box-trio {
+  width: 49%;
+  flex: unset !important;
+}
+.casino-odds-box-trio .casino-odds,
+.trioodds .casino-odds {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1;
+}
+.casino-table-trio .casino-odd-box-container:last-child {
+  margin-right: 0;
+}

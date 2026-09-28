@@ -1,0 +1,174 @@
+.stats-container {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  border: 1px solid var(--table-border);
+  background-color: var(--bg-table-row);
+  margin-top: 5px;
+}
+.baccarat-graph {
+  width: 18%;
+}
+.baccarat-odds-container {
+  width: 80%;
+}
+.pie-chart-section {
+  flex: 1;
+  min-width: 200px;
+}
+
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.legend li {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.player {
+  background-color: #005baa;
+}
+.banker {
+  background-color: #a11d27;
+}
+.tie {
+  background-color: #198754;
+}
+
+.pie-chart {
+  width: 120px;
+  height: 120px;
+  background: conic-gradient(#a11d27 51%, #005baa 0 92%, #198754 0);
+  border-radius: 50%;
+  position: relative;
+  margin-top: 10px;
+}
+
+.pie-chart span {
+  position: absolute;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.odds-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.bets-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex: 3;
+  min-width: 300px;
+  margin-top: 10px;
+}
+/* .bets-row div:first-child {
+  border-radius: 100px 0px 0px 100px;
+}
+.bets-row div:first-child .bet-lock {
+  border-radius: 100px 0px 0px 100px !important;
+} */
+/* .bets-row div:last-child .bet-lock {
+  border-radius: 0px 100px 100px 0px !important;
+}
+.bets-row div:last-child {
+  border-radius: 0px 100px 100px 0px;
+} */
+
+.baccarat-main-odds .baccarat-other-odd-box-container:first-child {
+  width: 16%;
+  margin-right: 1%;
+}
+.baccarat-main-odds
+  .baccarat-other-odd-box-container:first-child
+  .box-baccarat {
+  border-top-left-radius: 30px;
+  border-bottom-left-radius: 30px;
+}
+.baccarat-main-odds .baccarat-other-odd-box-container:last-child {
+  width: 16%;
+  margin-left: 1%;
+}
+.baccarat-main-odds .baccarat-other-odd-box-container:last-child .box-baccarat {
+  border-top-right-radius: 30px;
+  border-bottom-right-radius: 30px;
+}
+.baccarat-main-odds .baccarat-other-odd-box-container:nth-child(2),
+.baccarat-main-odds .baccarat-other-odd-box-container:nth-child(3),
+.baccarat-main-odds .baccarat-other-odd-box-container:nth-child(3) {
+  width: 22%;
+}
+.baccarat-main-odds .baccarat-other-odd-box-container .box-baccarat {
+  padding: 10px;
+  height: 70px;
+  font-size: 16px;
+  line-height: 1;
+}
+.box.box-baccarat {
+  padding: 5px;
+  text-align: center;
+  overflow: hidden;
+  /* border-radius: 10px; */
+  color: white;
+  /* flex: 1; */
+
+  min-width: unset;
+}
+.baccarat-main-odds {
+  width: 100%;
+  display: flex;
+  /* flex-wrap: wrap; */
+  justify-content: center;
+  align-items: flex-start;
+}
+.dark {
+  background-color: #004466;
+}
+.box.blue-main {
+  background-color: #086cb8;
+}
+.green {
+  background-color: #279532;
+}
+.red {
+  background-color: #ae2130;
+}
+
+.red-round {
+  background-color: #ae2130;
+  border-radius: 30px;
+  padding: 10px 20px;
+}
+.box-baccarat img {
+  height: 20px;
+  margin-right: 10px;
+  z-index: 1055;
+  position: relative;
+}
+.rotate-banker {
+  transform: rotate(90deg);
+}
+
+.rotate-player {
+  transform: rotate(270deg);
+}
+.baccarat-other-odd-box-container {
+  width: 24%;
+}

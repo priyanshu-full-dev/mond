@@ -1,0 +1,187 @@
+@font-face {
+  font-family: "Casino 3D Marquee Regular";
+  src: url("https://db.onlinewebfonts.com/t/3f7725f6e641df6ad0e55c6350983a43.eot");
+  src: url("https://db.onlinewebfonts.com/t/3f7725f6e641df6ad0e55c6350983a43.eot?#iefix")
+      format("embedded-opentype"),
+    url("https://db.onlinewebfonts.com/t/3f7725f6e641df6ad0e55c6350983a43.woff2")
+      format("woff2"),
+    url("https://db.onlinewebfonts.com/t/3f7725f6e641df6ad0e55c6350983a43.woff")
+      format("woff"),
+    url("https://db.onlinewebfonts.com/t/3f7725f6e641df6ad0e55c6350983a43.ttf")
+      format("truetype"),
+    url("https://db.onlinewebfonts.com/t/3f7725f6e641df6ad0e55c6350983a43.svg#Casino 3D Marquee Regular")
+      format("svg");
+}
+.worli-table {
+  background-color: var(--bg-table);
+  color: var(--text-table);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+.worli-table .nav {
+  display: flex;
+  flex-wrap: wrap;
+  padding-left: 0;
+  margin-bottom: 0;
+  list-style: none;
+  gap: 1px;
+}
+.worli-table .tab-content {
+  width: 100%;
+}
+.worlibox {
+  display: flex;
+  margin-top: 5px;
+  flex-wrap: wrap;
+  position: relative;
+  width: 100%;
+}
+.worli-left {
+  width: 60%;
+  display: flex;
+  flex-wrap: wrap;
+}
+.worli-right {
+  width: 40%;
+  display: flex;
+  flex-wrap: wrap;
+}
+.worli-box-title {
+  width: 100%;
+  text-align: center;
+  margin: 5px 0;
+  min-height: 24px;
+}
+.worli-box-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+.worli-odd-box {
+  text-align: center;
+  height: 70px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  cursor: pointer;
+}
+.worli-box-row .selected {
+  background-color: var(--bg-success) !important;
+  color: #fff;
+}
+.worli-left .worli-odd-box,
+.worli-full .worli-odd-box {
+  width: calc(20% - 2px);
+  margin-right: 2px;
+}
+.worli-right .worli-odd-box {
+  width: calc(50% - 2px);
+  margin-right: 2px;
+}
+.worli-odd-box .worli-odd {
+  font-family: "Casino 3D Marquee Regular";
+  font-size: 40px;
+  height: 40px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.worli-table .nav-pills .nav-link {
+  border-radius: 0px;
+  background-color: var(--bg-sidebar);
+  color: var(--text-sidebar);
+  white-space: nowrap;
+  text-align: center;
+}
+.worli-table .nav-pills .nav-link.active {
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+.worli-table .nav-item {
+  flex: 1;
+}
+.sp .worli-right .worli-odd-box,
+.dp .worli-right .worli-odd-box,
+.chart56 .worli-right .worli-odd-box,
+.chart64 .worli-right .worli-odd-box,
+.colordp .worli-right .worli-odd-box {
+  height: 142px !important;
+  width: 100% !important;
+}
+
+.trio .worli-full .worli-odd-box {
+  width: 100%;
+}
+.random-bets {
+  width: fit-content;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background-color: var(--bg-secondary70);
+  color: var(--text-secondary);
+  border-radius: 16px;
+  padding: 5px;
+  margin: 10px auto 0 auto;
+}
+.random-bets h4 {
+  font-size: 16px;
+}
+.lottery-btn.active {
+  border: 1px solid var(--bg-primary90);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+.random-bets button {
+  min-width: 50px;
+  height: 40px;
+  margin-right: 7px;
+  margin-bottom: 7px;
+  border-radius: 8px;
+}
+.trio .worli-odd-box {
+  width: 100%;
+}
+.abr .worli-right .worli-odd-box:last-child {
+  margin-right: 0;
+}
+.abr .worli-right .worli-odd-box {
+  width: 100%;
+}
+
+.lottcard-main {
+  background-color: var(--table-border);
+  color: var(--text-table);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  /* margin-top: 5px; */
+  display: flex;
+  width: 100%;
+}
+.lottery-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  align-content: center;
+  padding: 0;
+  width: 100%;
+}
+.lottery-box .lottery-card {
+  width: 10%;
+  text-align: center;
+  margin: 5px 0;
+}
+.single {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  height: auto;
+  align-items: flex-start;
+  padding: 5px;
+}

@@ -1,0 +1,76 @@
+.cricket20-container {
+  display: flex;
+  display: -webkit-flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+}
+.cricket20-left,
+.cricket20-right {
+  width: calc(50% - 4px);
+  padding: 5px;
+  background: var(--bg-table-row);
+  box-shadow: 0 0 3px #aaa;
+}
+.cricket20 .score-box {
+  position: relative;
+  height: 64px;
+  margin-top: 30px;
+  padding: 0;
+  background-image: url("/v91/static/front/img/score-bg.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-bottom: 45px;
+}
+.cricket20 .team-score {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  color: #fff;
+  font-size: 14px;
+}
+.cricket20 .ball-icon {
+  position: absolute;
+  left: 50%;
+  top: -25px;
+  height: 50px;
+  transform: translateX(-50%);
+}
+.cricket20 .ball-icon img {
+  height: 60px;
+}
+.cricket20 .blbox {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  left: 50%;
+  width: 170px;
+  height: 40px;
+  transform: translateX(-50%);
+  bottom: -15px;
+}
+.cricket20 .blbox .casino-odds-box-c-match {
+  width: 35%;
+  text-align: center;
+  color: #000;
+  height: 40px;
+  line-height: 40px;
+  border: 0;
+
+  border-radius: 0px !important;
+}
+.casino-odds-box-c-match {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 0;
+  font-weight: bold;
+  border-left: 1px solid var(--table-border);
+  cursor: pointer;
+  min-height: 46px;
+}

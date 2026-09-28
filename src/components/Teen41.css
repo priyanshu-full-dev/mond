@@ -1,0 +1,60 @@
+/* 
+
+.casino-table-poison {
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+  width: auto;
+  justify-content: center;
+  width: 49%;
+}
+
+.casino-table-poison th,
+.casino-table-poison td {
+  border: 1px solid #ccc;
+  padding: 10px 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.back-header {
+  background-color: #80caff;
+}
+
+.lay-header {
+  background-color: #ffc0cb;
+}
+
+.back-cell {
+  background-color: #80caff;
+}
+
+.lay-cell {
+  background-color: #ffc0cb;
+} */
+.teen41-casino-table-box {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-right: 4px;
+  background-color: var(--bg-table);
+}
+.teen41-casino-table-child-box {
+  width: calc(50% - 2px);
+  /* border-left: 1px solid var(--table-border);
+  border-right: 1px solid var(--table-border);
+  border-top: 1px solid var(--table-border); */
+  background-color: var(--bg-table-row);
+}
+
+.under-over-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--table-border);
+}
+.under-over-row .uo-box {
+  width: 48%;
+  margin-top: 10px;
+}

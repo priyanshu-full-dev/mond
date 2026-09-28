@@ -1,0 +1,477 @@
+.casino-table {
+  background-color: var(--bg-table);
+  color: var(--text-table);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+.transfer-board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 8px 8px;
+}
+.transfer-board .switch-board-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.roulette.roulette11 .transfer-board .switch-board-icon > div.active {
+  border: 2px solid #000;
+}
+.roulette.roulette11 .transfer-board .switch-board-icon > div.lay {
+  border-radius: 0 20px 20px 0;
+}
+.casino-table-box {
+  padding: 10px;
+}
+.roulette-box-container {
+  width: 100%;
+}
+.board-in {
+  display: grid;
+  grid-template-rows: 105fr 50fr;
+  grid-template-columns: 44fr 539fr 44fr;
+  grid-template-areas: "center center right" ".      bottom .    ";
+  grid-gap: 0.1328125311rem;
+  gap: 0.1328125311rem;
+  width: 100%;
+  position: relative;
+  height: 100%;
+  pointer-events: none;
+}
+.board-right {
+  display: grid;
+  grid-area: right;
+  grid-template-rows: repeat(3, 1fr);
+  grid-gap: 0.1328125311rem;
+  gap: 0.1328125311rem;
+  pointer-events: all;
+}
+.board-bottom {
+  display: grid;
+  grid-area: bottom;
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-areas: "first      first second second third third      " "first-half even  red    black  odd   second-half";
+  grid-gap: 0.1328125311rem;
+  gap: 0.1328125311rem;
+  pointer-events: all;
+}
+.board-center {
+  display: grid;
+  grid-area: center;
+  grid-template-rows: repeat(1, 1fr);
+  grid-template-columns: repeat(13, 1fr);
+  /* grid-template-areas: "zero c f i l o r u x aa ad ag aj" "zero b e h k n q t w z  ac af ai" "zero a d g j m p s v y  ab ae ah"; */
+  grid-gap: 0.1328125311rem;
+  gap: 0.1328125311rem;
+  pointer-events: all;
+}
+.board-cell {
+  position: relative;
+  border-radius: 0.2656250623rem;
+  border-radius: 0;
+  min-height: 50px;
+  font-weight: 700;
+  font-size: 25px;
+  justify-content: center;
+}
+/* .board-cell:hover {
+  box-shadow: 0 0 0 4.2500009961rem rgba(255, 255, 255, 0.15) inset;
+} */
+.board-cell.yellow {
+  background-color: #fef0a9;
+  color: #b2121f;
+}
+
+.board-cell.green {
+  background-color: #17732e;
+  border-radius: 0;
+}
+.board-bottom .board-cell:first-child {
+  grid-area: first;
+}
+
+.board-bottom .board-cell:nth-child(2) {
+  grid-area: second;
+}
+.board-bottom .board-cell:nth-child(3) {
+  grid-area: third;
+}
+.board-cell.black {
+  background-color: #111111;
+}
+.board-cell.red {
+  background-color: #b2121f;
+}
+.transfer-board .switch-board-icon > div.back {
+  border-radius: 20px 0 0 20px;
+}
+.transfer-board .switch-board-icon > div {
+  /* padding: 8px; */
+  min-width: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+}
+.switch-board-icon .lay {
+  background-color: #faa9ba !important;
+  border-radius: 0 20px 20px 0;
+}
+.transfer-board .switch-board-icon > div.active {
+  border: 2px solid #000;
+}
+
+.board-zero-col {
+  display: flex;
+  flex-direction: column;
+  margin-right: 4px;
+}
+
+.board-columns {
+  display: flex;
+}
+
+.board-column {
+  display: flex;
+  flex-direction: column;
+}
+.board-cell .board-cell-in .board-number {
+  color: #fff;
+}
+.casino-coins-container {
+  position: absolute;
+  top: -40.5%;
+  left: 0;
+  /* transform: translateX(-50%); */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #0000004a;
+  padding: 5px;
+  border-radius: 0;
+  flex-direction: column;
+  /* background-image: linear-gradient(#2d5bc82e, #0000002e); */
+  width: 220px;
+}
+.casino-coin-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /* margin: 0 40px; */
+  gap: 5px;
+}
+.casino-coin.active {
+  transform: scale(1.1);
+}
+.bet-chip-holder {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  cursor: pointer;
+}
+
+.bet-chip {
+  position: relative;
+  width: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0.1328125311rem 0.2656250623rem 0 rgba(var(--g-black-rgb), 0.8);
+  transition: transform 180ms var(--g-ttf);
+}
+.bet-chip-front {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--g-chip-inner-color);
+  /* background-image: url(https://rgs-livedealerwebclient.worldserviceprovider.com/29e7c4038494162c9293.svg); */
+  background-repeat: no-repeat, no-repeat;
+  background-position: center bottom, center;
+  background-size: 100% auto, cover;
+  border-radius: 50%;
+  transition: transform 360ms #fff, border-radius 360ms #fff;
+  z-index: 1;
+}
+.bet-chip:before {
+  /* position: absolute; */
+  content: "";
+  display: block;
+  padding-bottom: 100%;
+}
+.bet-chip-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--g-chip-outer-color);
+  border-radius: 50%;
+  z-index: 2;
+}
+.bet-chip-amount {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+}
+.bet-chip-amount svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.bet-chip-amount text {
+  /* font-family: "Arvo", serif; */
+  font-size: 32px;
+  font-weight: bold;
+  fill: #fff;
+}
+.coin-btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  gap: 2px;
+  /* flex-direction: column; */
+  align-items: center;
+}
+.coin-btns .btn-danger {
+  background-color: #ff0000;
+}
+.coin-btns .btn {
+  background: #ff0000;
+  border: 0;
+  border-radius: 0;
+  height: 40px;
+  width: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* flex-direction: column; */
+  font-weight: bold;
+  font-size: 12px;
+  padding: 0;
+  gap: 3px;
+}
+.coin-btns .btn-warning {
+  background-color: var(--bg-fancy);
+}
+.coin-btns .btn-info {
+  background-color: var(--bg-info);
+}
+.bet-chip-amount text {
+  border: 1px solid #fff;
+}
+.bet-chip-top:before {
+  width: 64%;
+  height: 64%;
+  margin: auto;
+  /* background-color: var(--g-chip-inner-color); */
+  z-index: 2;
+}
+.bet-chip-top:after {
+  /* background-image: url(https://rgs-livedealerwebclient.worldserviceprovider.com/af4a3dba7a5c3b087d6a.svg); */
+  background-image: url("/v91/static/front/img/roulette/icon.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  z-index: 3;
+}
+.bet-chip-top:before,
+.bet-chip-top:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+}
+.roulette-container-responsive {
+  width: 100%;
+}
+.board-cell-in .bet-chip-area.coin-place {
+  z-index: 14;
+}
+.board-center .bet-chip-area.bottom-left {
+  bottom: 0;
+  top: 50%;
+  left: 0;
+  width: 50%;
+  height: 50%;
+  transform: translate3d(-50%, 50%, 0);
+  z-index: 20;
+}
+.board-center .bet-chip-area.top-center {
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 999;
+}
+.board-center .bet-chip-area.center-left {
+  top: 50%;
+  left: 0;
+  width: 50%;
+  height: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 20;
+}
+.board-cell-in .bet-chip-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* transform: translate3d(-50%, -50%, 0); */
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.board-center .bet-chip-area.bottom-left,
+.board-center .bet-chip-area.center-left,
+.board-center .bet-chip-area.top-center,
+.board-cell-in .bet-chip-area.coin-place{
+  z-index: 999 !important;
+}
+/* Add these styles to your existing Roulette.css file */
+
+/* Make betting areas completely invisible by default */
+.bet-chip-area.coin-place {
+  background: transparent !important;
+  border: none !important;
+  color: transparent !important;
+}
+
+/* Only show subtle hover effect on empty betting areas */
+.bet-chip-area.coin-place:hover:not(:has(.casino-coin)) {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px dashed rgba(255, 255, 255, 0.1) !important;
+  border-radius: 2px;
+}
+
+/* Different hover colors for different bet types */
+.bet-chip-area.center-left:hover:not(:has(.casino-coin)) {
+  background-color: #ffffff10 !important;
+}
+
+.bet-chip-area.top-center:hover:not(:has(.casino-coin)) {
+  background-color: #ffffff10 !important;
+}
+
+.bet-chip-area.bottom-left:hover:not(:has(.casino-coin)) {
+  background-color: #ffffff10 !important; /* Yellow for corners */
+}
+
+.bet-chip-area.center-center:hover:not(:has(.casino-coin)) {
+  background-color: #ffffff10 !important; /* White for singles */
+}
+
+/* Hide all text content in betting areas */
+.bet-chip-area span,
+.bet-chip-area::before,
+.bet-chip-area::after {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Smooth transitions */
+.bet-chip-area {
+  transition: all 0.2s ease;
+}
+
+/* Ensure placed chips are visible and properly positioned */
+.bet-chip-area .casino-coin {
+  position: relative;
+  z-index: 10;
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Exception for chips - they should be fully visible */
+.bet-chip-area.coin-place .casino-coin * {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+.board-cell.black.active {
+  background-color: #404040 !important;
+  box-shadow: 0 0 0 4.2500009961rem rgba(255, 255, 255, 0.15) inset !important;
+}
+.board-cell.red.active {
+  background-color: #e40303 !important;
+  box-shadow: 0 0 0 4.2500009961rem rgba(255, 255, 255, 0.15) inset !important;
+}
+.board-cell.green.active {
+  background-color: #119933 !important;
+  box-shadow: 0 0 0 4.2500009961rem rgba(255, 255, 255, 0.15) inset !important;
+}
+.board-cell.winner .board-number {
+  color: #fff;
+  display: inline-block; /* important for transform to work */
+  font-weight: 700;
+  font-size: 25px;
+  animation: glowScale 1s infinite alternate;
+  /* transition: 0.5s; */
+}
+@keyframes glowScale {
+  0% {
+    transform: scale(1);
+    color: #fff;
+    /* text-shadow: 0 0 5px #00f, 0 0 10px #00f, 0 0 20px #00f; */
+  }
+  50% {
+    transform: scale(1.5);
+    color: yellow;
+    /* text-shadow: 0 0 10px #00f, 0 0 20px #00f, 0 0 30px #00f; */
+  }
+  100% {
+    transform: scale(1);
+    color: #fff;
+    /* text-shadow: 0 0 5px #00f, 0 0 10px #00f, 0 0 20px #00f; */
+  }
+}
+.roulette.casino-table {
+  background-color: var(--bg-table);
+  color: var(--text-table);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+.statistics {
+  font-size: 14px;
+  flex: 1;
+  text-align: right;
+  font-weight: bold;
+  position: absolute;
+  left: 5px;
+  top: 0;
+  padding: 0;
+  border-radius: 2px;
+  border-bottom: 1px solid #fff;
+  text-transform: uppercase;
+  color: #fff;
+}
+.coin-btns .btn-text {
+  font-weight: bold;
+  font-size: 12px;
+  color: #fff;
+}

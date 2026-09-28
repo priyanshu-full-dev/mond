@@ -1,0 +1,154 @@
+.back {
+  background-color: #72bbef !important;
+}
+.place-bet-box-header {
+  background-color: var(--bg-sidebar);
+  color: var(--text-sidebar);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 4px 5px;
+  font-size: 14px;
+  font-weight: bold;
+}
+.place-bet-box-body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 4px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--table-border);
+}
+.place-bet-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  padding: 4px;
+  gap: 2px;
+}
+.place-bet-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 4px 4px;
+}
+.place-bet-for {
+  width: calc(100% - 230px);
+  display: flex;
+  align-items: center;
+  line-height: normal;
+}
+.place-bet-odds {
+  width: 60px;
+  display: flex;
+  /* flex-wrap: wrap; */
+  align-items: flex-start;
+}
+.place-bet-stake {
+  width: 80px;
+  margin-left: 10px;
+}
+.place-bet-profit {
+  width: 80px;
+  text-align: right;
+  font-weight: bold;
+}
+
+.place-bet-for {
+  width: calc(100% - 230px);
+  display: flex;
+  align-items: center;
+  line-height: normal;
+}
+
+.btn-group-vertical {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.btn-group,
+.btn-group-vertical {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+}
+.place-bet-box-body input {
+  height: 24px;
+  border-radius: 0;
+  -webkit-border-radius: 0;
+  -moz-border-radius: 0;
+  -ms-border-radius: 0;
+  -o-border-radius: 0;
+  font-size: 12px;
+  padding: 5px;
+  border: 0;
+}
+.place-bet-box-body .btn-default {
+  height: 12px;
+  line-height: 12px;
+  min-width: 20px;
+  width: 20px;
+  vertical-align: top;
+  border-radius: 0;
+  -webkit-border-radius: 0;
+  -moz-border-radius: 0;
+  -ms-border-radius: 0;
+  -o-border-radius: 0;
+  border: 0;
+  background-color: var(--bg-sidebar);
+  color: var(--text-sidebar);
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+.place-bet-box-body i {
+  font-size: 11px !important;
+}
+.place-bet-box-body .fa{
+  font-family: "Font Awesome 5 Free" !important;
+}
+.place-bet-stake {
+  width: 80px;
+  margin-left: 10px;
+}
+.place-bet-profit {
+  width: 80px;
+  text-align: right;
+  font-weight: bold;
+}
+.place-bet-buttons .btn-place-bet {
+  width: calc(20% - 2px);
+  padding: 5px;
+  background-color: var(--bg-sidebar);
+  color: var(--text-sidebar);
+  border: 0;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+.place-bet-action-buttons .btn {
+  min-width: 80px;
+  width: 25%;
+  height: 38px;
+  border-radius: 0px;
+}
+
+.btn-success.disabled,
+.btn-success:disabled {
+  color: #fff;
+  background-color: #198754;
+  border-color: #198754;
+}
+.btn-info {
+  background-color: var(--bg-info);
+  color: #fff;
+  border-color: var(--bg-info);
+}
+.place-bet-for span {
+  max-width: calc(100% - 30px);
+  font-weight: bold;
+}

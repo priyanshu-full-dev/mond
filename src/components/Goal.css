@@ -1,0 +1,43 @@
+/* .Tie-table table tbody tr td:last-child {
+  width: 100px;
+}
+.Tie-table table tbody tr td:first-child {
+  width: 60%;
+} */
+
+.goal-main .th-col-1,
+.goal-main .th-col-2 {
+  width: 80px !important;
+}
+.goal-main .td-col-1,
+.goal-main .td-col-2 {
+  width: 80px !important;
+}
+.goal-main .th-col-1 {
+  background-color: #72bbef !important;
+}
+.goal-table {
+  min-width: calc(50% - 4px);
+  max-width: calc(50% - 4px);
+}
+.goal-table tr td:last-child {
+  padding: 0px 5px !important;
+}
+.goal-table tr td .fancy-min-max {
+  padding: 0px !important;
+}
+.goal-table tr .td-col-0 {
+  vertical-align: top !important;
+  padding: 0px 5px !important;
+}
+.goal-table .td-col-1 p {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 0;
+  line-height: 1;
+}
+.goal-table .td-col-1 span {
+  font-size: 12px;
+  font-weight: 100;
+  line-height: 1;
+}

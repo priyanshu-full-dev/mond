@@ -1,0 +1,32 @@
+.joker1-other-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  background-color: var(--bg-secondary70);
+  color: var(--text-secondary);
+  transition: width 1.5s;
+  width: 100%;
+  overflow: hidden;
+}
+.joker1-other-cards h4 {
+  color: var(--text-primary);
+  background: var(--bg-primary90);
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 18px;
+  margin-bottom: 0;
+}
+.joker1-other-cards div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.joker1-other-cards img {
+  cursor: pointer;
+  height: 60px;
+}

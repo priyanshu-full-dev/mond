@@ -1,0 +1,191 @@
+.login-page {
+  justify-content: flex-start;
+}
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image: linear-gradient(var(--bg-primary), var(--bg-secondary));
+}
+.login-box {
+  margin: 2% 0;
+}
+.login-box {
+  width: 350px;
+  max-width: 90%;
+  text-align: center;
+  /* margin: 0; */
+}
+.login-box img {
+  max-height: 90px;
+  max-width: 100%;
+}
+.login-form {
+  padding: 20px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 0 5px #fff;
+}
+.login-form .login-title {
+  color: var(--bg-primary);
+  font-size: 22px;
+}
+.btn-primary {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--bg-primary);
+}
+.login-form form small {
+  font-size: 10px !important;
+  display: inline-block !important;
+}
+.footer.footer-login {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  left: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 4px 8px;
+}
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-top .footer-links,
+.footer-top .support-detail,
+.footer-top .social-icons-box {
+  flex: 1;
+}
+.support-detail {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-direction: column;
+  font-weight: 700;
+}
+.support-detail h2 {
+  font-weight: 700;
+  font-size: 24px;
+}
+.social-icons-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.social-icon {
+  background-color: var(--text-primary);
+  height: 40px;
+  width: 40px;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.social-icon img {
+  height: 30px;
+}
+.footer-links .nav-link {
+  color: var(--text-primary);
+  font-weight: bold;
+  font-size: 16px;
+}
+.whatsapp-box {
+  background: #d5d5d5;
+  padding: 8px;
+  border-radius: 8px;
+  max-width: 350px;
+  width: 100%;
+  margin: 0 auto 5px;
+}
+.whatsapp-box > div:first-child {
+  font-weight: bold;
+  text-align: center;
+  width: 100%;
+}
+.whatsapp-box > div:first-child span {
+  font-size: 14px;
+}
+.whatsapp-box > div:first-child h4 {
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 8px;
+}
+.create-whatsapp-link {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  cursor: pointer;
+}
+.whatsapp-icon {
+  background-color: #3cc142;
+  color: #fff;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 24px;
+  width: 50px;
+  box-shadow: 0 0 3px #fff;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.create-whatsapp-link .click-here {
+  background-color: #3cc142;
+  color: #fff;
+  padding: 8px;
+  width: calc(100% - 45px);
+  margin-left: -5px;
+  height: auto;
+  line-height: normal;
+  border-radius: 4px;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+}
+.create-account-seperator {
+  margin-top: 0;
+  position: relative;
+  width: 100%;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 5px;
+}
+.create-account-seperator::before {
+  position: absolute;
+  content: "";
+  background-color: #ddd;
+  width: 30px;
+  left: calc(50% - 41px);
+  height: 2px;
+  top: 50%;
+  transform: translateX(-50%);
+}
+.create-account-seperator::after {
+  position: absolute;
+  content: "";
+  background-color: #ddd;
+  width: 30px;
+  right: calc(50% - 64px);
+  height: 2px;
+  top: 50%;
+  transform: translateX(-50%);
+}
+.PhoneInput input {
+  border: 0;
+}
+.PhoneInputInput {
+  flex: 1;
+  min-width: 0;
+}
+.PhoneInput input:focus {
+  outline: none;
+  box-shadow: none;
+}

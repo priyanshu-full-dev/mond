@@ -1,0 +1,6 @@
+
+.casino-table-left-box,
+.casino-table-center-box,
+.casino-table-right-box {
+  width: calc(50% - 2px);
+}

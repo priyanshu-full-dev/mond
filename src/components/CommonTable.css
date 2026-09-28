@@ -1,0 +1,40 @@
+/* styles/CommonTable.css */
+
+.common-table-wrapper {
+  overflow-x: auto;
+  background-color: var(--bg-table);
+}
+
+.common-table th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.common-table td {
+  white-space: nowrap;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.common-table thead th {
+  background-color: unset;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+.common-table thead th,
+.common-table tbody td {
+  border: 1px solid var(--table-border);
+  border-left: unset;
+  border-right: unset;
+  padding: 0px 0px;
+  background-color: transparent;
+  font-size: 14px !important;
+}
+.common-table thead th:first-child,
+.common-table tbody td:first-child {
+  text-align: left;
+  padding: 1px 5px;
+  max-width: 100px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}

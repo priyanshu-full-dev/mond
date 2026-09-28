@@ -1,0 +1,62 @@
+.baccarat-wrapper {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+  /* padding: 10px; */
+}
+
+.baccarat-box {
+  border: 1px solid #ccc;
+  width: calc(50% - 2.5px);
+}
+
+.player-header {
+  padding-left: 5px;
+  font-weight: bold;
+  background-color: #f8f8f8;
+  border-bottom: 1px solid #ccc;
+}
+
+.baccarat-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.baccarat-table th,
+.baccarat-table td {
+  /* padding: 10px; */
+  border: 1px solid #ccc;
+  font-weight: bold;
+  width: 25% !important;
+}
+
+.cell.blue {
+  background-color: #80caff;
+}
+
+.bottom-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px;
+  align-items: center;
+}
+
+.suits {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.baccarat-wrapper .casino-table-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  border: 1px solid var(--table-border);
+  border-bottom: unset;
+}
+
+.teen-cursor-not-allowed {
+  cursor: not-allowed !important;
+  opacity: 0.6;
+}

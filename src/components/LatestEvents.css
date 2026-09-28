@@ -1,0 +1,62 @@
+.latest-event {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 4px;
+  background: var(--bg-primary);
+  background-color: transparent;
+  padding: 0;
+  align-items: flex-start;
+}
+.latest-event-item {
+  flex: 1;
+  max-width: 100%;
+  min-width: calc(20% - 4px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 4px;
+  background: var(--bg-secondary);
+  margin-right: 4px;
+  border-radius: 0;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+.latest-event-item a {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.latest-event-item a span {
+  margin-left: 5px;
+  white-space: nowrap;
+  height: auto;
+  max-width: calc(100% - 42px);
+  width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.blink_me {
+  animation: blinker 1s linear infinite;
+}
+@keyframes blinker {
+  1% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.icon-4:before {
+  content: "\e905";
+}

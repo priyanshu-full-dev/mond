@@ -1,0 +1,149 @@
+.sicbo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sicbo-title-box {
+  background-color: #666666;
+  color: #fff;
+  border-radius: 10px;
+  padding: 0 5px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  min-width: 70px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+.sicbo-middle {
+  display: flex;
+  flex-wrap: nowrap;
+  margin-top: 5px;
+  justify-content: space-between;
+}
+.sicbo-square-box {
+  text-transform: uppercase;
+  background-image: linear-gradient(
+    rgba(153, 146, 135, 0.7),
+    rgba(162, 142, 130, 0.7)
+  );
+  border-radius: 6px;
+  padding: 5px;
+  color: #1d1b2d;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 1px;
+  flex: 1 1 auto;
+  cursor: pointer;
+}
+.sicbo-middle-small,
+.sicbo-middle-big {
+  flex: unset;
+  min-width: 60px;
+}
+.sicbo-middle-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+}
+.sicbo-middle-middle-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 10px;
+  width: 100%;
+}
+.sicbo-cube-box-container {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  margin: 0 1px;
+}
+.sicbo-middle-middle-row .sicbo-cube-box-container {
+  flex: 1 auto;
+}
+.sicbo-cube-box-group {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+.sicbo-cube-double,
+.sicbo-cube-tripple {
+  position: relative;
+}
+.sicbo-cube-double img:first-child {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+}
+.sicbo-cube-double img {
+  height: 20px;
+  width: 20px;
+}
+.sicbo-cube-double img:last-child {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+}
+.sicbo-cube-box {
+  width: 50px;
+  height: 50px;
+}
+.sicbo-cube-tripple img:first-child {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+}
+.sicbo-cube-tripple img:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.sicbo-cube-tripple img:last-child {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+}
+.sicbo-cube-tripple img {
+  height: 13px;
+  width: 13px;
+}
+.sicbo-bottom .sicbo-cube-box {
+  flex: unset;
+  height: 60px;
+  justify-content: space-between;
+}
+.sicbo-cube-combination img {
+  height: 20px;
+  width: 20px;
+}
+.sicbo-bottom {
+  display: flex;
+  margin-top: 10px;
+}
+.sicbo-bottom .sicbo-cube-box-container {
+  margin: 0 auto;
+}
+.sicbo-middle-middle-row
+  .sicbo-cube-box-container:first-child
+  .sicbo-title-box {
+  display: flex;
+  justify-content: space-between;
+}
+.sicbo-middle-midle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: auto;
+}
+.sicbo-box-value {
+  font-weight: bold;
+}

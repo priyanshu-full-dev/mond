@@ -1,0 +1,91 @@
+.report-page {
+  width: 100%;
+}
+.report-page .card {
+  margin-bottom: 10px;
+  border-top: 0;
+  border-radius: 0 !important;
+  border: 0;
+}
+.card-body {
+  padding: 6px;
+}
+.card {
+  box-shadow: 0 0 5px #a4a4a4;
+  border: 0;
+}
+.card-header {
+  border-radius: 0 !important;
+}
+.card-header span {
+  font-size: 20px;
+  font-weight: 400 !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-control:hover,
+.form-select:hover,
+.form-control:active,
+.form-select:active {
+  box-shadow: none;
+  border-color: var(--input-border-hover) !important;
+}
+.report-page .table-responsive {
+  min-height: calc(100vh - 350px);
+}
+.secure-auth .nav-tabs {
+  border-bottom: 0;
+  width: 70%;
+  margin: 0 auto;
+  justify-content: center;
+}
+.secure-auth .nav-tabs .nav-link {
+  color: var(--bg-secondary);
+  background-color: transparent;
+  background-image: none;
+  border: 1px solid var(--bg-secondary) !important;
+  padding: 10px;
+  border-radius: 0px;
+  width: 100%;
+}
+.secure-auth .nav-tabs .nav-link.active {
+  background-color: var(--bg-secondary);
+  color: #fff;
+}
+.secure-auth .nav-tabs .nav-item {
+  padding: 10px 0;
+  flex: auto;
+}
+.secure-auth .verification-code {
+  border: 1px solid #f2f2f2;
+  width: auto;
+  font-size: 45px;
+  line-height: 1;
+  color: #585858;
+  background: #e4e4e4;
+  padding: 10px;
+  display: inline-block;
+}
+.report-page .secure-auth .btn {
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 auto;
+}
+.report-page .secure-auth .login-password {
+  display: flex;
+  justify-content: center;
+}
+.report-page .secure-auth .login-password {
+  display: flex;
+  justify-content: center;
+}
+.report-page .secure-auth .login-password button {
+  display: inline-block;
+  margin: 0 10px;
+  border-radius: 0px;
+}
+.report-page .secure-auth .login-password input {
+  width: auto;
+}

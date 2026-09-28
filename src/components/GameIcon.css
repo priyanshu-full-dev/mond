@@ -1,0 +1,31 @@
+.game-icons {
+  display: flex;
+  /* flex-wrap: wrap; */
+  justify-content: flex-end;
+  align-items: center;
+  /* width: 210px; */
+}
+.game-icon .active {
+  background-color: #28a745;
+  height: 12px;
+  width: 12px;
+  display: inline-block;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+}
+.game-icon {
+  width: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.game-icon i {
+  font-size: 14px;
+}
+.bet-nation-name .game-icons .game-icon img {
+  height: 12px;
+  width: auto;
+}

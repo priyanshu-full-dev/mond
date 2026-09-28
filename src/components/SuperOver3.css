@@ -1,0 +1,64 @@
+/* .Tie-table table tbody tr td:last-child {
+  width: 100px;
+} */
+/* .Tie-table table tbody tr td:first-child {
+  width: 60%;
+} */
+.superOver3 .th-col-1,
+.superOver3 .th-col-2,
+.superOver3 .th-col-3 {
+  width: 80px !important;
+}
+.superOver3 .td-col-1,
+.superOver3 .td-col-2,
+.superOver3 .td-col-3 {
+  width: 80px !important;
+}
+.superOver3 .th-col-1 {
+  background-color: #72bbef !important;
+}
+.superOver3 .th-col-2 {
+  background-color: #faa9ba !important;
+}
+.crickeTv3 .th-col-1,
+.crickeTv3 .th-col-2,
+.crickeTv3 .th-col-3 {
+  width: 80px;
+}
+.crickeTv3 .td-col-1,
+.crickeTv3 .td-col-2,
+.crickeTv3 .td-col-3 {
+  width: 80px;
+}
+.crickeTv3 .th-col-1 {
+  background-color: #72bbef !important;
+}
+.crickeTv3 .th-col-2 {
+  background-color: #faa9ba !important;
+}
+.superOver3 td {
+  vertical-align: top;
+}
+.superOver3 td:first-child,
+.superOver3 th {
+  padding: 0px 2px !important;
+}
+.superOver3 th .fancy-min-max-box {
+  padding: 0px !important;
+}
+.superOver3 table {
+  background-color: #f2f2f2;
+}
+
+.detail-page-container-crickeTv3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-content: flex-start;
+}
+.game-market {
+  background: var(--bg-table);
+  color: var(--text-table);
+  margin-top: 4px;
+}

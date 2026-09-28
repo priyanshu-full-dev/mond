@@ -1,0 +1,76 @@
+.report-page {
+  width: 100%;
+}
+.report-page .card {
+  margin-bottom: 10px;
+  border-top: 0;
+  border-radius: 0 !important;
+  border: 0;
+}
+.card-body {
+  padding: 6px;
+}
+.card {
+  box-shadow: 0 0 5px #a4a4a4;
+  border: 0;
+}
+.card-header {
+  border-radius: 0 !important;
+}
+.card-header span {
+  font-size: 20px;
+  font-weight: 400 !important;
+}
+
+.btn-primary {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--bg-primary);
+  border-radius: 0px;
+}
+.row.row10 {
+  margin-left: -10px;
+  margin-right: -10px;
+}
+.report-page .table td,
+.report-page .table th {
+  padding: 4px 8px;
+  font-size: 16px;
+}
+.report-page .round-id {
+  width: 150px;
+}
+.table {
+  background-color: var(--bg-table);
+  color: var(--text-table);
+  margin-bottom: 0;
+}
+.table tbody tr {
+  background-color: var(--bg-table-row);
+}
+.date-picker {
+  position: relative;
+  width: 100%;
+}
+.custom-datepicker-wrapper {
+  width: 100%;
+}
+.date-picker i {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.form-control:focus,
+.form-select:focus,
+.form-control:hover,
+.form-select:hover,
+.form-control:active,
+.form-select:active {
+  box-shadow: none;
+  border-color: var(--input-border-hover) !important;
+}
+.report-page .table-responsive {
+  min-height: calc(100vh - 350px);
+}

@@ -1,0 +1,51 @@
+.unique-teen-title {
+  text-align: center;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  font-size: 16px;
+  /* border-radius: 4px; */
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+.unique-teen20-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  padding: 0;
+  /* width: 100%; */
+  margin: 0 auto;
+  gap: 10px;
+}
+.unique-teen20-box .unique-teen20-card {
+  /* width: 10%; */
+  text-align: center;
+  margin: 5px 0;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.unique-teen20-box .unique-teen20-card .count-icon {
+  width: 30px !important;
+}
+.unique-teen20-box .unique-teen20-card .unique-teen20-image {
+  width: 80px;
+  height: auto;
+  cursor: pointer;
+  /* border: 3px solid; */
+}
+.unique-teen20.casino-table {
+  /* background-color: #00000029; */
+  padding: 20px;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.unique-teen20-card .selected-card{
+  border: 2px solid black;
+}

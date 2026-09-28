@@ -1,0 +1,17 @@
+.market-title {
+  background-color: var(--bg-secondary85);
+  color: var(--text-secondary);
+  padding: 4px;
+  font-size: 15px;
+  font-weight: bold;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.market-title a {
+  color: var(--text-secondary);
+  font-weight: 400;
+  align-items: center;
+  font-size: 14px;
+}

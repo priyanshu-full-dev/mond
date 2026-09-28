@@ -1,0 +1,195 @@
+"use client";
+import React, { useRef, useEffect, useState } from "react";
+import "./RunTable.css";
+import { renderMinMaxBox } from "@/libs/utils";
+
+const FancyBetsOneTable = ({
+  data,
+  onSelect,
+  spotsData,
+  isPart = true,
+  selectedBet,
+  stake,
+  bookBet,
+  bet_limit,
+}) => {
+  const prevOddsRef = useRef({});
+  const [blinkCells, setBlinkCells] = useState({});
+  const [isMobile, setIsMobile] = useState(false); // 👈 state for screen size
+  const grouped = [[], []];
+  // const minLimit = bet_limit?.min;
+  // const maxLimit = bet_limit?.max;
+  data.section.forEach((item, i) => {
+    if (!isMobile) {
+      grouped[i % 2].push(item);
+    } else {
+      grouped[0].push(item);
+    }
+  });
+
+  useEffect(() => {
+    let newBlinks = {};
+
+    data.section.forEach((item, rowIdx) => {
+      ["back", "lay"].forEach((type) => {
+        const oddsList = item.odds
+          ?.filter((o) => o.otype === type)
+          .sort((a, b) => a.tno - b.tno)
+          .slice(0, 3);
+
+        oddsList.forEach((o, idx) => {
+          const key = `${rowIdx}-${type}-${idx}`;
+          const prev = prevOddsRef.current[key];
+
+          if (prev !== undefined && Number(prev) !== Number(o.odds)) {
+            newBlinks[key] = true;
+          }
+
+          prevOddsRef.current[key] = o.odds;
+        });
+      });
+    });
+
+    if (Object.keys(newBlinks).length > 0) {
+      setBlinkCells(newBlinks);
+      const timer = setTimeout(() => setBlinkCells({}), 200);
+      return () => clearTimeout(timer);
+    }
+  }, [data]);
+  // 👇 handle screen resize
+  useEffect(() => {
+    const checkScreen = () => setIsMobile(window.innerWidth < 768);
+    checkScreen();
+    window.addEventListener("resize", checkScreen);
+    return () => window.removeEventListener("resize", checkScreen);
+  }, []);
+  const renderRow = (item, rowIdx) => {
+    const bets = (bookBet?.bets || []).filter((bet) => String(bet.sectionId) === String(item?.sid));
+    const profitLoss = bets.length > 0 ? bets.reduce((sum, bet) => sum + (bet.betType === "lay" ? -Number(bet.amount) : Number(bet.amount) * (parseFloat(bet.odds || bet.uRate || 0) - 1)), 0) : undefined;
+    const yesList = item.odds
+      ?.filter((o) => o.otype === "back")
+      .sort((a, b) => a.tno - b.tno);
+    const noList = item.odds
+      ?.filter((o) => o.otype === "lay")
+      .sort((a, b) => a.tno - b.tno);
+    const suspended =
+      item?.gstatus?.length > 0 && !["ACTIVE"].includes(item?.gstatus);
+
+    const renderOddsList = (list, type) => (
+      <div className={`multi-odds `}>
+        {list.slice(0, 3).map((o, idx) => {
+          const key = `${rowIdx}-${type}-${idx}`;
+          return (
+            <div
+              key={idx}
+              className={`odds-block ${blinkCells[key] ? "bet-blink" : ""} ${
+                type === "back" ? "bg-info text-dark" : "bg-pink"
+              }`}
+              onClick={() => !suspended && onSelect(item, o, data)}
+            >
+              <div className="market-odd">{o.odds || "-"}</div>
+              <div className="market-volume">{o.size || "-"}</div>
+            </div>
+          );
+        })}
+      </div>
+    );
+
+    return (
+      <React.Fragment key={item.sid}>
+        <tr>
+          <td className="p-0 vertical-align-unset">
+            <div className="common-market-nation-detail">
+              <div className="common-market-nation-detail-inner">
+                {item.nat}
+              </div>
+              <div className="market-nation-book common-market-nation-detail-result w-auto">
+                <span
+                  className={`${
+                    Number(profitLoss) >= 0 ? "text-success" : "text-danger"
+                  } market-book `}
+                >
+                  {profitLoss}
+                </span>
+
+              </div>
+            </div>
+          </td>
+          {suspended ? (
+            <td
+              colSpan={isMobile ? 2 : 3} // 👈 adjust colspan for mobile
+              className={`text-center text-danger ${isMobile ? "w-160" : ""}`}
+              style={{ background: "#373636d6" }}
+            >
+              <div
+                className="d-flex justify-content-center align-items-center"
+                style={{
+                  height: "40px",
+                  fontSize: "16px",
+                  color: "#ff0000",
+                }}
+              >
+                <b>{item.gstatus}</b>
+              </div>
+            </td>
+          ) : (
+            <>
+              <td className="text-center market-responsive-w-80 p-0">
+                {renderOddsList(yesList, "back")}
+              </td>
+              <td className="text-center market-responsive-w-80 p-0">
+                {renderOddsList(noList, "lay")}
+              </td>
+              {!isMobile && ( // 👈 hide on mobile
+                <td className="text-muted small text-center market-responsive-w-80 p-0">
+                  {renderMinMaxBox(item?.min, item?.max, false)}
+                </td>
+              )}
+            </>
+          )}
+        </tr>
+        {item?.rem && (
+          <tr>
+            <td colSpan={isMobile ? 3 : 4}>
+              <marquee scrollamount="3" className="market-remark-table">
+                {item?.rem}
+              </marquee>
+            </td>
+          </tr>
+        )}
+      </React.Fragment>
+    );
+  };
+
+  return (
+    <div className={`fancy-table FancyBetsOneTableNew`}>
+      {grouped
+        ?.filter((item) => item?.length > 0)
+        ?.map((col, colIdx) => (
+          <div key={colIdx} className="fancy-row">
+            <table className="common-table table table-bordered table-sm">
+              <thead>
+                <tr>
+                  <th> </th>
+                  <th className="text-center bg-info text-dark market-responsive-w-80">
+                    Back
+                  </th>
+                  <th className="text-center bg-pink text-dark market-responsive-w-80">
+                    Lay
+                  </th>
+                  {!isMobile && <th className="market-responsive-w-80"></th>}
+                </tr>
+              </thead>
+              <tbody>
+                {col.map((item, rowIdx) =>
+                  renderRow(item, colIdx * data.section.length + rowIdx)
+                )}
+              </tbody>
+            </table>
+          </div>
+        ))}
+    </div>
+  );
+};
+
+export default FancyBetsOneTable;

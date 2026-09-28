@@ -1,0 +1,251 @@
+.casino-result-modal .casino-result-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: 5px;
+}
+.casino-result-modal .casino-result-cards img {
+  height: 50px !important;
+  width: auto !important;
+  margin-right: 5px;
+}
+.casino-result-modal .casino-result-cards img:last-child {
+  margin-right: 0;
+}
+.casino-result-modal .result-title {
+  font-size: 20px;
+}
+.casino-winner-icon {
+  margin: 0 10px;
+}
+.casino-winner-icon i {
+  font-size: 26px;
+  box-shadow: 0 0 0 var(--bg-secondary);
+  animation: winnerbox 1.5s infinite;
+  border-radius: 50%;
+  color: #169733;
+}
+@keyframes winnerbox {
+  0% {
+    box-shadow: 0 0 0 0 rgba(29, 127, 30, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(29, 127, 30, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(29, 127, 30, 0);
+  }
+}
+.casino-result-desc {
+  display: flex;
+  display: -webkit-flex;
+  flex-wrap: wrap;
+  padding: 6px;
+  box-shadow: 0 0 4px -1px;
+  margin-top: 10px;
+}
+.casino-result-desc-item {
+  display: flex;
+  display: -webkit-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+.casino-result-desc-item div:first-child {
+  margin-right: 2%;
+  opacity: 0.6;
+  width: 30%;
+  text-align: right;
+}
+.casino-result-desc-item div:last-child {
+  word-break: break-all;
+  width: 60%;
+}
+.casino-result-modal .unique-teen20-box .unique-teen20-card {
+  /* width: 10%; */
+  text-align: center;
+  margin: 5px 0;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.casino-result-modal .unique-teen20-box .unique-teen20-card img:first-child {
+  width: 20px !important;
+  height: 20px !important;
+  margin: 0px !important;
+}
+.score-head {
+  background-color: var(--bg-secondary85);
+  padding: 10px;
+  color: var(--text-secondary);
+}
+.five-cricket-result h4 {
+  background-color: var(--bg-primary90);
+  color: var(--text-primary);
+  padding: 5px;
+  font-size: 20px;
+}
+.cricket20ballresult {
+  position: relative;
+  width: auto;
+  left: unset;
+  top: unset;
+  margin: 0;
+  display: inline-block;
+  animation: none;
+}
+.goal-result img {
+  height: 250px;
+  width: auto;
+}
+.goal-result span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-transform: uppercase;
+  top: unset;
+  left: 58%;
+  color: #000;
+  font-weight: bold;
+  bottom: -10px;
+  font-size: 15px;
+  width: 60%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  bottom: -10px;
+  justify-content: center;
+}
+.cricket20ballpopup span {
+  position: absolute;
+  top: 50%;
+  left: 40%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 26px;
+}
+.l-rotate img,
+img.l-rotate {
+  transform: rotate(270deg);
+}
+.l-rotate,
+.r-rotate {
+  margin-left: 5px !important;
+  margin-right: 10px !important;
+}
+.r-rotate > img,
+img.r-rotate {
+  transform: rotate(90deg);
+}
+.ab2-result-container {
+  align-items: center;
+}
+.ab2-result-container img {
+  height: 50px !important;
+  width: 40px !important;
+  margin-right: 5px;
+}
+.race-result-box {
+  width: 325px;
+  position: relative;
+}
+.race-result-box .casino-result-cards {
+  position: relative;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+.casino-result-cards span:nth-child(7) {
+  margin-left: 45px;
+}
+.race-result-box .video-winner-text {
+  color: var(--text-info);
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  width: 42px;
+  height: 100%;
+  border: 1px solid var(--text-info);
+  padding: 2px 12px;
+  background-color: var(--bg-body);
+  z-index: 100;
+}
+.race-result-box .casino-result-cards .k-image {
+  position: absolute;
+  right: -50px;
+}
+.race-result-box .casino-winner-icon {
+  right: -92px;
+  top: 15px;
+  position: absolute;
+}
+.casino-result-cards .slick-prev,
+.casino-result-cards .slick-next {
+  /* background-color: #000; */
+  border-radius: 100px;
+}
+.casino-result-cards .slick-next:before,
+.casino-result-cards .slick-prev:before {
+  color: #000;
+  /* font-size: 12px; */
+}
+.kbc-result-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.kbc-result-box .casino-box-row {
+  width: calc(16.66% - 4px);
+  margin-right: 4px;
+}
+.kbc-result-box .question-name {
+  width: 100%;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  color: var(--text-secondary);
+  padding: 6px;
+  border: 1px solid var(--text-fancy);
+  text-align: center;
+}
+.kbc-result-box .answer-name.false {
+  background-color: #fc4242;
+}
+.kbc-result-box .answer-name {
+  width: 80%;
+  padding: 6px;
+  margin: 0 auto;
+  color: #fff;
+  text-align: center;
+  border: 3px solid #72bbef;
+  border-top: 0;
+}
+.kbc-result-box .answer-name.true {
+  background-color: #03b37f;
+}
+.kbc-result-box .kbchf {
+  width: 100%;
+  text-align: center;
+  color: #fff;
+}
+.kbc-result-box .kbchf .kbc-result-box-half {
+  border: 1px solid #03b37f;
+  color: #03b37f;
+  padding: 5px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.ab-result-slider-bottom-result {
+  margin-left: 7%;
+  margin-right: 7%;
+  width: 84% !important;
+  display: block !important;
+}
