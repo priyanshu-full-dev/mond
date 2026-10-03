@@ -13,6 +13,8 @@
   .user-details {
     position: relative;
   }
+
+  
 }
 .header-top .logo-header .main-header-logo {
   max-height: 65px;
@@ -325,6 +327,10 @@
     align-items: center;
     position: relative;
   }
+
+
+
+
   .casino-title-header-mobile .nav-tabs {
     width: auto !important;
   }
@@ -1619,6 +1625,9 @@
   }
 }
 @media only screen and (max-width: 767px) {
+
+ 
+
   .doli-main .players-bet {
     width: 100%;
   }

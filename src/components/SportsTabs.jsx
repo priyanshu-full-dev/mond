@@ -332,7 +332,10 @@ const SportsTabs = ({ id }) => {
     const staticGame = {
       Game: (
         <div className="d-flex justify-content-space-between w-100">
-          <Link to="/casino/ballbyball" className="w-100 table-text-details">
+          <Link
+            to="/casino/ballbyball"
+            className="w-100 responsive-bold table-text-details"
+          >
             Ball by Ball
           </Link>
 
@@ -394,6 +397,10 @@ const SportsTabs = ({ id }) => {
                       ? "cricketv"
                       : "virtual-cricket"
                 }/${item?.etid}/${item?.gmid}`}
+                state={{
+                  ename: item?.ename,
+                  stime: item?.stime,
+                }}
                 className="w-100 table-text-details bet-nation-name-text"
               >
                 <span className="responsive-bold">{item?.ename}</span>
@@ -406,7 +413,6 @@ const SportsTabs = ({ id }) => {
                   )}
                 </span>
               </Link>
-
               <GameIcon
                 active={item?.iplay}
                 tv={item?.tv}

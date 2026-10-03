@@ -6,7 +6,7 @@ import CasinoHeader from "@/components/CasinoHeader";
 import Title from "@/components/Title";
 import CommonTable from "@/components/CommonTable";
 import PlaceBetBox from "@/components/PlaceBetBox";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   checkGameRequest,
   getButtonList,
@@ -64,6 +64,12 @@ const GameDetailPage = () => {
       setBookBet(bookBet);
     } catch (error) { }
   };
+
+ const location = useLocation();
+
+  const { ename, stime } = location.state || {};
+
+
   // const fetchSportScoreDeltas = async () => {
   //   try {
   //     const isStarted = cricketTvDetailsRef?.current?.stime
@@ -279,16 +285,16 @@ const fetchGameDeltas = async (user) => {
       fetchBookBet();
       fetchButtonList();
     }
-    const intervalGameScore = setInterval(() => {
-      fetchSportScoreDeltas();
-    }, 10000);
+    // const intervalGameScore = setInterval(() => {
+    //   fetchSportScoreDeltas();
+    // }, 10000);
     const interval = setInterval(() => {
       fetchGameData();
     }, 1000);
     fetchHighlightProductData();
     return () => {
       clearInterval(interval);
-      clearInterval(intervalGameScore);
+      // clearInterval(intervalGameScore);
       clearTimeout(checkTimeout);
       isMounted = false;
     };
@@ -346,7 +352,7 @@ const fetchGameDeltas = async (user) => {
         oRate: odds ?? selectedBet?.odds?.odds,
         amount: stake,
         betType: selectedBet?.odds?.otype,
-        eventName: gameDetailPrivate?.ename,
+        eventName: gameDetailPrivate?.ename || ename,
         marketName: selectedBet?.data?.mname,
         sectionName: selectedBet?.bet?.nat,
         gType: selectedBet?.data?.gtype,
@@ -433,10 +439,11 @@ const fetchGameDeltas = async (user) => {
       <div className="center-container">
         <div className="casino-page-container ball-by-ball">
           <CasinoHeader
-            title={gameDetailPrivate?.ename ?? ""}
+            title={gameDetailPrivate?.ename ?? ename}
             onClick={null}
-            showRoundId={false}
+            showRoundId={true}
             roundId={gameDetailPrivate?.stime ?? ""}
+            date={stime}
           />
           <CasinoTitleHeaderMobile
             activeTab={activeTab}
@@ -444,6 +451,7 @@ const fetchGameDeltas = async (user) => {
             gameTabLabel={"ODDS"}
             roundId={gameDetailPrivate?.stime ?? ""}
             onTabChange={setActiveTab}
+            cricketDesign={true}
           />
           <div className="d-xl-none">
             {gameDetailPrivate?.tv && (
