@@ -1,39 +1,89 @@
 import React, { useEffect, useMemo, useState } from "react";
+
 import "./SportsTabs.css";
+
 import Tabs from "./Tabs";
+
 import { Link } from "react-router-dom";
+
 import GameIcon from "./GameIcon";
+
 import OddEvenBlock from "./OddEvenBlock";
+
 import CasinoListItem from "./CasinoListItem";
 
 import { getActiveGames, getCasinoDataList } from "@/services/dashboard";
 
 import { getTabList } from "@/services/layout";
+
 import BetTable from "./BetTable";
+
 import moment from "moment";
+
 import { useUser } from "@/Context/UserProvider";
+
 import { getLocalStorage } from "@/libs/utils";
+
+import { showToast } from "@/libs/toast-utilis";
 
 const STORAGE_URL = import.meta.env.VITE_API_STORAGE;
 
-const SportsTabs = ({ id }) => {
+const SportsTabs = ({
+  id,
+  tabList: parentTabList,
+  activeTab: parentActiveTab,
+  selectedEId: parentSelectedEId,
+  onTabChange: parentOnTabChange,
+  sportsData = [],
+  loading: parentLoading = false,
+}) => {
   const { user } = useUser();
 
   // =========================================================
   // STATES
   // =========================================================
 
-  const [activeTab, setActiveTab] = useState(null);
+  const [activeTab, setActiveTab] = useState(parentActiveTab ?? null);
 
-  const [tabList, setTabList] = useState([]);
+  const [tabList, setTabList] = useState(parentTabList ?? []);
 
-  const [activeGame, setActiveGame] = useState([]);
+  const [activeGame, setActiveGame] = useState(sportsData ?? []);
 
   const [casinoData, setCasinoData] = useState([]);
 
-  const [selectedEId, setSelectedEId] = useState(id ?? 4);
+  const [selectedEId, setSelectedEId] = useState(parentSelectedEId ?? id ?? 4);
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(parentLoading);
+
+  // =========================================================
+  // SYNC PARENT DATA
+  // =========================================================
+
+  useEffect(() => {
+    if (Array.isArray(parentTabList)) {
+      setTabList(parentTabList);
+    }
+  }, [parentTabList]);
+
+  useEffect(() => {
+    if (parentActiveTab !== undefined) {
+      setActiveTab(parentActiveTab);
+    }
+  }, [parentActiveTab]);
+
+  useEffect(() => {
+    if (parentSelectedEId !== undefined && parentSelectedEId !== null) {
+      setSelectedEId(parentSelectedEId);
+    }
+  }, [parentSelectedEId]);
+
+  useEffect(() => {
+    setActiveGame(Array.isArray(sportsData) ? sportsData : []);
+  }, [sportsData]);
+
+  useEffect(() => {
+    setLoading(parentLoading);
+  }, [parentLoading]);
 
   // =========================================================
   // HELPERS
@@ -41,6 +91,7 @@ const SportsTabs = ({ id }) => {
 
   const getAuthUser = () => {
     const auth = getLocalStorage();
+
     return auth?.user || null;
   };
 
@@ -59,8 +110,6 @@ const SportsTabs = ({ id }) => {
       return `/casino-icons/lc/${game.imgpath}`;
     }
 
-    // Matrix API generally gives gtype.
-    // If your icons are named according to gtype:
     if (game?.gtype) {
       return `/casino-icons/lc/${game.gtype}.jpg`;
     }
@@ -153,9 +202,12 @@ const SportsTabs = ({ id }) => {
 
       const tabs = Array.isArray(getTabData) ? getTabData : [];
 
-      setTabList(tabs);
+      // Only update local tabs if parent isn't providing them
+      if (!parentTabList) {
+        setTabList(tabs);
+      }
 
-      if (tabs.length > 0) {
+      if (tabs.length > 0 && !parentActiveTab) {
         setActiveTab(
           tabs?.[0]?.name || tabs?.[0]?.ename || tabs?.[0]?.label || "Cricket",
         );
@@ -185,24 +237,6 @@ const SportsTabs = ({ id }) => {
         return;
       }
 
-      // Convert:
-      //
-      // {
-      //   teen20: {...},
-      //   superover: {...},
-      //   goal: {...}
-      // }
-      //
-      // into:
-      //
-      // [
-      //   {
-      //      key: "teen20",
-      //      gtype: "teen20",
-      //      ...
-      //   }
-      // ]
-
       const casinoGames = Object.entries(matrix)
         .map(([key, value]) => ({
           key,
@@ -220,11 +254,15 @@ const SportsTabs = ({ id }) => {
   };
 
   // =========================================================
-  // INITIAL SPORTS FETCH WHEN ID IS PROVIDED
+  // INITIAL SPORTS FETCH
   // =========================================================
 
   useEffect(() => {
-    if (!id) {
+    // Parent Dashboard is already handling sports API.
+    // Only fetch here when this component is used standalone
+    // with an id and parent sportsData isn't provided.
+
+    if (!id || Array.isArray(sportsData)) {
       return;
     }
 
@@ -236,6 +274,11 @@ const SportsTabs = ({ id }) => {
   // =========================================================
 
   useEffect(() => {
+    // Parent Dashboard handles sports polling.
+    if (parentSelectedEId !== undefined) {
+      return;
+    }
+
     let isMounted = true;
     let timeout = null;
 
@@ -264,7 +307,7 @@ const SportsTabs = ({ id }) => {
         clearTimeout(timeout);
       }
     };
-  }, [selectedEId]);
+  }, [selectedEId, parentSelectedEId]);
 
   // =========================================================
   // CASINO POLLING
@@ -311,6 +354,26 @@ const SportsTabs = ({ id }) => {
 
     if (etid !== undefined && etid !== null) {
       setSelectedEId(etid);
+    }
+
+    if (parentOnTabChange) {
+      parentOnTabChange(label, index, etid);
+    }
+  };
+
+  // =========================================================
+  // EVENT CLICK
+  // =========================================================
+
+  const handleGameClick = (e, item) => {
+    // Only normal sports games are allowed
+    if (item?.iscc !== 0) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      showToast.error("Locked by admin");
+
+      return;
     }
   };
 
@@ -386,21 +449,20 @@ const SportsTabs = ({ id }) => {
           (section) => section?.sno === 3,
         );
 
+        const isLocked = item?.iscc !== 0;
+
         return {
           Game: (
             <div className="d-flex justify-content-space-between w-100">
               <Link
-                to={`/${
-                  item?.iscc === 0
-                    ? "game-details"
-                    : item?.iscc === 1
-                      ? "cricketv"
-                      : "virtual-cricket"
-                }/${item?.etid}/${item?.gmid}`}
+                to={
+                  isLocked ? "#" : `/game-details/${item?.etid}/${item?.gmid}`
+                }
                 state={{
                   ename: item?.ename,
                   stime: item?.stime,
                 }}
+                onClick={(e) => handleGameClick(e, item)}
                 className="w-100 table-text-details bet-nation-name-text"
               >
                 <span className="responsive-bold">{item?.ename}</span>
@@ -413,6 +475,7 @@ const SportsTabs = ({ id }) => {
                   )}
                 </span>
               </Link>
+
               <GameIcon
                 active={item?.iplay}
                 tv={item?.tv}

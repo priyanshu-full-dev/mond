@@ -1,62 +1,128 @@
 .latest-event {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  width: 100%;
-  margin-bottom: 4px;
-  background: var(--bg-primary);
-  background-color: transparent;
-  padding: 0;
-  align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 4px;
+    background: var(--bg-primary);
+    background-color: transparent;
+    padding: 0;
+    align-items: flex-start
 }
+
 .latest-event-item {
-  flex: 1;
-  max-width: 100%;
-  min-width: calc(20% - 4px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  padding: 4px;
-  background: var(--bg-secondary);
-  margin-right: 4px;
-  border-radius: 0;
-  color: var(--text-secondary);
-  margin-bottom: 0;
+    flex: 1;
+    max-width: 100%;
+    min-width: calc(20% - 4px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 4px;
+    background: var(--bg-secondary);
+    margin-right: 4px;
+    border-radius: 0;
+    color: var(--text-secondary);
+    margin-bottom: 0
 }
+
 .latest-event-item a {
-  color: var(--text-secondary);
-  font-size: 14px;
-  font-weight: bold;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%
 }
+
 .latest-event-item a span {
-  margin-left: 5px;
-  white-space: nowrap;
-  height: auto;
-  max-width: calc(100% - 42px);
-  width: 100%;
-  text-overflow: ellipsis;
-  overflow: hidden;
+    margin-left: 5px;
+    white-space: nowrap;
+    height: auto;
+    max-width: calc(100% - 42px);
+    width: 100%;
+    text-overflow: ellipsis;
+    overflow: hidden
 }
+
 .blink_me {
-  animation: blinker 1s linear infinite;
+    animation: blinker 1s linear infinite
 }
+
 @keyframes blinker {
-  1% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
+    1% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
 }
+
 .icon-4:before {
-  content: "\e905";
+    content: ""
+}
+
+.crash-link {
+    display: inline-flex!important;
+    align-items: center;
+    justify-content: center
+}
+
+.crash-plane-svg {
+    height: 14px;
+    width: auto;
+    transform: rotate(10deg);
+    display: inline-block;
+    vertical-align: middle
+}
+
+.crash-plane-svg path {
+    animation: blinkmenu-crash 1.2s infinite ease-in-out
+}
+
+@keyframes blinkmenu-crash {
+    0% {
+        fill: currentColor
+    }
+
+    50% {
+        fill: #ff2a5f
+    }
+
+    to {
+        fill: currentColor
+    }
+}
+
+.menu-tabs-casino .nav-link {
+    font-size: 11.5px!important;
+    padding: 0 1px!important;
+    line-height: 1.15;
+    white-space: nowrap!important
+}
+
+.menu-tabs-casino .nav-item {
+    padding: 6px 0!important;
+    align-items: center
+}
+
+@media only screen and (max-width: 1199px) {
+    .menu-tabs-casino.menu-tabs.nav-tabs .nav-item .nav-link {
+        font-size:11.5px!important
+    }
+
+    .menu-tabs-casino.menu-tabs.nav-tabs .nav-item .nav-link:before {
+        height: 20px
+    }
+
+    .crash-plane-svg {
+        height: 14px
+    }
 }
