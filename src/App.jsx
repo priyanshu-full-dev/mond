@@ -231,7 +231,7 @@ function App() {
         <h2 className="text-xl font-semibold mb-2 text-red-600">
           Unable to load site configuration.
         </h2>
-        <p>Please try again later or contact +91 9748337898.</p>
+        <p>Please try again later or contact +63 9451469623</p>
       </div>
     );
   }
