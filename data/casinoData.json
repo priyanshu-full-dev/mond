@@ -1,0 +1,1687 @@
+[
+  {
+    "key": "goal2",
+    "gtype": "goal2",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 196260724160721,
+    "card": "",
+    "tvish": {
+      "lt": "25",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/goal2.jpg"
+  },
+  {
+    "key": "Matka Market",
+    "gtype": "worli3",
+    "data2": 200,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/worli3.gif"
+  },
+  {
+    "key": "dolidana",
+    "gtype": "dolidana",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 193260724160709,
+    "card": "",
+    "tvish": {
+      "lt": "8",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/dolidana.gif"
+  },
+  {
+    "key": "mogambo",
+    "gtype": "mogambo",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 192260724160619,
+    "card": "6DD,6HH,1",
+    "tvish": {
+      "lt": "9",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/mogambo.gif"
+  },
+  {
+    "key": "lucky5",
+    "gtype": "lucky5",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 191260724160651,
+    "card": "AHH",
+    "tvish": {
+      "lt": "0",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/lucky5.jpg"
+  },
+  {
+    "key": "roulette12",
+    "gtype": "roulette12",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "max",
+      "mid",
+      "min",
+      "remark",
+      "sub"
+    ],
+    "mid": 175260724160704,
+    "card": "",
+    "tvish": {
+      "lt": "0",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/roulette12.jpg"
+  },
+  {
+    "key": "roulette13",
+    "gtype": "roulette13",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "max",
+      "mid",
+      "min",
+      "remark",
+      "sub"
+    ],
+    "mid": 176260724160705,
+    "card": "",
+    "tvish": {
+      "lt": "0",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/roulette13.jpg"
+  },
+  {
+    "key": "roulette11",
+    "gtype": "roulette11",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "max",
+      "mid",
+      "min",
+      "remark",
+      "sub"
+    ],
+    "mid": 173260724160645,
+    "card": "20",
+    "tvish": {
+      "lt": "0",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/roulette11.jpg"
+  },
+  {
+    "key": "poison",
+    "gtype": "poison",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 174260724160658,
+    "card": "1,1,1,1,1,1,1",
+    "tvish": {
+      "lt": "0",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/poison.jpg"
+  },
+  {
+    "key": "teenunique",
+    "gtype": "teenunique",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 172260724160726,
+    "card": "1,1,1,1,1,1",
+    "tvish": {
+      "lt": "26",
+      "ft": "30"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teenunique.jpg"
+  },
+  {
+    "key": "poison20",
+    "gtype": "poison20",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 171260724160729,
+    "card": "1,1,1,1,1,1,1",
+    "tvish": {
+      "lt": "19",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/poison20.jpg"
+  },
+  {
+    "key": "joker120",
+    "gtype": "joker120",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 170260724160656,
+    "card": "2DD,KHH,1,1,1,1",
+    "tvish": {
+      "lt": "0",
+      "ft": "1"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/joker120.jpg"
+  },
+  {
+    "key": "joker20",
+    "gtype": "joker20",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 169260724160650,
+    "card": "JCC,6SS,7HH,6HH,1,1,1",
+    "tvish": {
+      "lt": "1",
+      "ft": "1"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/joker20.jpg"
+  },
+  {
+    "key": "joker1",
+    "gtype": "joker1",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 168260724160608,
+    "card": "ACC,2DD,8HH,9SS,1,1",
+    "tvish": {
+      "lt": "0",
+      "ft": "15"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/joker1.jpg"
+  },
+  {
+    "key": "teen20c",
+    "gtype": "teen20c",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 164260724160716,
+    "card": "1,1,1,1,1,1",
+    "tvish": {
+      "lt": "2",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen20c.jpg"
+  },
+  {
+    "key": "btable2",
+    "gtype": "btable2",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 165260724160649,
+    "card": "JCC",
+    "tvish": {
+      "lt": "0",
+      "ft": "30"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/btable2.jpg"
+  },
+  {
+    "key": "ourroullete",
+    "gtype": "ourroullete",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "max",
+      "mid",
+      "min",
+      "remark",
+      "sub",
+      "sub2"
+    ],
+    "mid": 163260724160716,
+    "card": "",
+    "tvish": {
+      "lt": "6",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/ourroullete.jpg"
+  },
+  {
+    "key": "superover3",
+    "gtype": "superover3",
+    "data2": 200,
+    "data2_keys": ["t1", "t2"],
+    "mid": null,
+    "card": null,
+    "has_t1": true,
+    "has_t2": true,
+    "cricketv": 200,
+    "cricketv_keys": ["t1", "t2"],
+    "cricketv_mid": null,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/superover3.jpg"
+  },
+  {
+    "key": "goal",
+    "gtype": "goal",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 162260724160702,
+    "card": "",
+    "tvish": {
+      "lt": "2",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/goal.jpg"
+  },
+  {
+    "key": "ab4",
+    "gtype": "ab4",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "child",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "remark",
+      "sub"
+    ],
+    "mid": 5260724160236,
+    "card": "JDD,2SS,AHH,JSS,3HH,ASS,KDD,QHH,8HH,QSS,",
+    "tvish": {
+      "lt": "1",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/ab4.jpg"
+  },
+  {
+    "key": "lucky15",
+    "gtype": "lucky15",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 161260724160716,
+    "card": "",
+    "tvish": {
+      "lt": "14",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/lucky15.jpg"
+  },
+  {
+    "key": "superover2",
+    "gtype": "superover2",
+    "data2": 200,
+    "data2_keys": ["t1", "t2"],
+    "mid": null,
+    "card": null,
+    "has_t1": true,
+    "has_t2": true,
+    "cricketv": 200,
+    "cricketv_keys": ["t1", "t2"],
+    "cricketv_mid": null,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/superover2.jpg"
+  },
+  {
+    "key": "teen41",
+    "gtype": "teen41",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 159260724160649,
+    "card": "QSS,4HH,JHH,KDD,9DD,2CC",
+    "tvish": {
+      "lt": "0",
+      "ft": "1"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen41.jpg"
+  },
+  {
+    "key": "teen42",
+    "gtype": "teen42",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 160260724160712,
+    "card": "JCC,1,10SS,1,8SS,1",
+    "tvish": {
+      "lt": "0",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen42.jpg"
+  },
+  {
+    "key": "sicbo2",
+    "gtype": "sicbo2",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 158260724160714,
+    "card": "1,1,1",
+    "tvish": {
+      "lt": "0",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/sicbo2.jpg"
+  },
+  {
+    "key": "teen33",
+    "gtype": "teen33",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 157260724160717,
+    "card": "9CC,9DD,8HH,5CC,6SS,1",
+    "tvish": {
+      "lt": "3",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen33.jpg"
+  },
+  {
+    "key": "sicbo",
+    "gtype": "sicbo",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 155260724160707,
+    "card": "1,1,1",
+    "tvish": {
+      "lt": "0",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/sicbo.jpg"
+  },
+  {
+    "key": "ballbyball",
+    "gtype": "ballbyball",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 5542557069893,
+    "card": "1",
+    "tvish": {
+      "lt": "0",
+      "ft": "15"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "cricketv": 200,
+    "cricketv_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "cricketv_mid": 5542557069893,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/ballbyball.jpg"
+  },
+  {
+    "key": "teen32",
+    "gtype": "teen32",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 154260724160738,
+    "card": "2HH,8HH,2SS,9HH,3CC,1",
+    "tvish": {
+      "lt": "23",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen32.jpg"
+  },
+  {
+    "key": "teen",
+    "gtype": "teen",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "lvl",
+      "mid",
+      "remark",
+      "sub",
+      "vv"
+    ],
+    "mid": 101260724160423,
+    "card": "10HH,4CC,JHH,6CC,9HH,1",
+    "tvish": {
+      "lt": "10",
+      "ft": "30"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen.jpg"
+  },
+  {
+    "key": "teen20",
+    "gtype": "teen20",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 102260724160638,
+    "card": "3HH,6SS,10HH,1,1,1",
+    "tvish": {
+      "lt": "0",
+      "ft": "1"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen20.jpg"
+  },
+  {
+    "key": "teen9",
+    "gtype": "teen9",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 112260724160644,
+    "card": "ADD,ACC,ASS,QHH,1,1,1,1,1",
+    "tvish": {
+      "lt": "1",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen9.jpg"
+  },
+  {
+    "key": "teen8",
+    "gtype": "teen8",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 103260724160633,
+    "card": "10HH,4DD,4HH,8SS,3HH,1,1,1,1,1,1,1,1,1,1",
+    "tvish": {
+      "lt": "1",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen8.jpg"
+  },
+  {
+    "key": "poker",
+    "gtype": "poker",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 108260724160534,
+    "card": "9HH,QDD,2DD,AHH,7DD,6CC,4DD,1,1",
+    "tvish": {
+      "lt": "18",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/poker.jpg"
+  },
+  {
+    "key": "poker20",
+    "gtype": "poker20",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 109260724160614,
+    "card": "3DD,8DD,10HH,KDD,QCC,4HH,9CC,1,1",
+    "tvish": {
+      "lt": "3",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/poker20.jpg"
+  },
+  {
+    "key": "poker6",
+    "gtype": "poker6",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 110260724160352,
+    "card": "6CC,JSS,9SS,7DD,KDD,10DD,KHH,3SS,ADD,QSS",
+    "tvish": {
+      "lt": "25",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/poker6.jpg"
+  },
+  {
+    "key": "baccarat",
+    "gtype": "baccarat",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 104260724160704,
+    "card": "7SS,6CC,7DD,5DD,9DD,4SS",
+    "tvish": {
+      "lt": "0",
+      "ft": "1"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/baccarat.jpg"
+  },
+  {
+    "key": "baccarat2",
+    "gtype": "baccarat2",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 105260724160744,
+    "card": "1,1,1,1,1,1",
+    "tvish": {
+      "lt": "17",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/baccarat2.jpg"
+  },
+  {
+    "key": "dt20",
+    "gtype": "dt20",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 116260724160647,
+    "card": "6CC,9SS",
+    "tvish": {
+      "lt": "0",
+      "ft": "1"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/dt20.jpg"
+  },
+  {
+    "key": "dt6",
+    "gtype": "dt6",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 118260724160655,
+    "card": "9DD,1",
+    "tvish": {
+      "lt": "5",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/dt6.jpg"
+  },
+  {
+    "key": "dtl20",
+    "gtype": "dtl20",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 119260724160735,
+    "card": "1,1,1",
+    "tvish": {
+      "lt": "8",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/dtl20.jpg"
+  },
+  {
+    "key": "dt202",
+    "gtype": "dt202",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 117260724160703,
+    "card": "9HH,5HH",
+    "tvish": {
+      "lt": "0",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/dt202.jpg"
+  },
+  {
+    "key": "card32",
+    "gtype": "card32",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 113260724160704,
+    "card": "6CC,9SS,6SS,10HH,1,1,1,1,1,1,1,1,1,1,1,1",
+    "tvish": {
+      "lt": "1",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/card32.jpg"
+  },
+  {
+    "key": "card32eu",
+    "gtype": "card32eu",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 114260724160724,
+    "card": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,",
+    "tvish": {
+      "lt": "4",
+      "ft": "30"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/card32eu.jpg"
+  },
+  {
+    "key": "ab20",
+    "gtype": "ab20",
+    "data2": 200,
+    "data2_keys": [
+      "aall",
+      "ares",
+      "ball",
+      "bres",
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "remark",
+      "sub"
+    ],
+    "mid": 123260724160715,
+    "card": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,",
+    "tvish": {
+      "lt": "21",
+      "ft": "30"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/ab20.jpg"
+  },
+  {
+    "key": "abj",
+    "gtype": "abj",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 124260724160505,
+    "card": "2DD,QDD,6HH,3DD,10DD,QHH,4DD,5HH,JCC,ASS",
+    "tvish": {
+      "lt": "1",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/abj.jpg"
+  },
+  {
+    "key": "lucky7",
+    "gtype": "lucky7",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 106260724160743,
+    "card": "1",
+    "tvish": {
+      "lt": "12",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/lucky7.jpg"
+  },
+  {
+    "key": "lucky7eu",
+    "gtype": "lucky7eu",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 107260724160730,
+    "card": "1",
+    "tvish": {
+      "lt": "0",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/lucky7eu.jpg"
+  },
+  {
+    "key": "3cardj",
+    "gtype": "3cardj",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 128260724160734,
+    "card": "1,1,1",
+    "tvish": {
+      "lt": "2",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/3cardj.jpg"
+  },
+  {
+    "key": "worli",
+    "gtype": "worli",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 126260724160702,
+    "card": "1,1,1",
+    "tvish": {
+      "lt": "41",
+      "ft": "60"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/worli.jpg"
+  },
+  {
+    "key": "worli2",
+    "gtype": "worli2",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 127260724160806,
+    "card": "1,1,1",
+    "tvish": {
+      "lt": "2",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/worli2.jpg"
+  },
+  {
+    "key": "aaa",
+    "gtype": "aaa",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 121260724160742,
+    "card": "1",
+    "tvish": {
+      "lt": "4",
+      "ft": "30"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/aaa.jpg"
+  },
+  {
+    "key": "btable",
+    "gtype": "btable",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 120260724160749,
+    "card": "1",
+    "tvish": {
+      "lt": "10",
+      "ft": "30"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/btable.jpg"
+  },
+  {
+    "key": "lottcard",
+    "gtype": "lottcard",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 133260724160651,
+    "card": "8DD,ADD,10SS",
+    "tvish": {
+      "lt": "1",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/lottcard.jpg"
+  },
+  {
+    "key": "cricketv3",
+    "gtype": "cricketv3",
+    "data2": 200,
+    "data2_keys": ["t1", "t2"],
+    "mid": null,
+    "card": null,
+    "has_t1": true,
+    "has_t2": true,
+    "cricketv": 200,
+    "cricketv_keys": ["t1", "t2"],
+    "cricketv_mid": null,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/cricketv3.jpg"
+  },
+  {
+    "key": "cmatch20",
+    "gtype": "cmatch20",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "remark",
+      "score",
+      "sub"
+    ],
+    "mid": 125260724160653,
+    "card": "5HH",
+    "tvish": {
+      "lt": "0",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "cricketv": 200,
+    "cricketv_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "remark",
+      "score",
+      "sub"
+    ],
+    "cricketv_mid": 125260724160653,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/cmatch20.jpg"
+  },
+  {
+    "key": "teen20v1",
+    "gtype": "teen20v1",
+    "data2": 200,
+    "data2_keys": [
+      "bet",
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "remark",
+      "sub"
+    ],
+    "mid": 166260724160707,
+    "card": "1,1,1,1,1,1",
+    "tvish": {
+      "lt": "10",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen20v1.jpg"
+  },
+  {
+    "key": "queen",
+    "gtype": "queen",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 131260724160733,
+    "card": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "tvish": {
+      "lt": "0",
+      "ft": "40"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/queen.jpg"
+  },
+  {
+    "key": "race20",
+    "gtype": "race20",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 130260724160636,
+    "card": "8HH,10CC,10DD,9CC,QHH,9SS,6DD,1,1,1,1,1,",
+    "tvish": {
+      "lt": "0",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/race20.jpg"
+  },
+  {
+    "key": "lucky7eu2",
+    "gtype": "lucky7eu2",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 134260724160750,
+    "card": "1",
+    "tvish": {
+      "lt": "0",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/lucky7eu2.jpg"
+  },
+  {
+    "key": "superover",
+    "gtype": "superover",
+    "data2": 200,
+    "data2_keys": ["t1", "t2"],
+    "mid": null,
+    "card": null,
+    "has_t1": true,
+    "has_t2": true,
+    "cricketv": 200,
+    "cricketv_keys": ["t1", "t2"],
+    "cricketv_mid": null,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/superover.jpg"
+  },
+  {
+    "key": "trap",
+    "gtype": "trap",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "lvl",
+      "mid",
+      "remark",
+      "sub"
+    ],
+    "mid": 135260724160721,
+    "card": "QSS,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "tvish": {
+      "lt": "4",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/trap.jpg"
+  },
+  {
+    "key": "patti2",
+    "gtype": "patti2",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 136260724160704,
+    "card": "2DD,1,1,1",
+    "tvish": {
+      "lt": "5",
+      "ft": "35"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/patti2.jpg"
+  },
+  {
+    "key": "teensin",
+    "gtype": "teensin",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "lvl",
+      "mid",
+      "remark",
+      "sub"
+    ],
+    "mid": 137260724160713,
+    "card": "3DD,8CC,2HH,5SS,4SS,1",
+    "tvish": {
+      "lt": "3",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teensin.jpg"
+  },
+  {
+    "key": "teenmuf",
+    "gtype": "teenmuf",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 138260724160741,
+    "card": "7HH,5CC,10HH,1,1,1",
+    "tvish": {
+      "lt": "2",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teenmuf.jpg"
+  },
+  {
+    "key": "race17",
+    "gtype": "race17",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "lvl",
+      "mid",
+      "remark",
+      "sub"
+    ],
+    "mid": 139260724160712,
+    "card": "9DD,1,1,1,1",
+    "tvish": {
+      "lt": "0",
+      "ft": "30"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/race17.jpg"
+  },
+  {
+    "key": "teen20b",
+    "gtype": "teen20b",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 140260724160823,
+    "card": "1,1,1,1,1,1",
+    "tvish": {
+      "lt": "20",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen20b.jpg"
+  },
+  {
+    "key": "trio",
+    "gtype": "trio",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 141260724160754,
+    "card": "1,1,1",
+    "tvish": {
+      "lt": "7",
+      "ft": "35"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/trio.jpg"
+  },
+  {
+    "key": "notenum",
+    "gtype": "notenum",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 142260724160633,
+    "card": "AHH,2HH,1,1,1,1",
+    "tvish": {
+      "lt": "22",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/notenum.jpg"
+  },
+  {
+    "key": "teen120",
+    "gtype": "teen120",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 146260724160806,
+    "card": "1,1",
+    "tvish": {
+      "lt": "0",
+      "ft": "15"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen120.jpg"
+  },
+  {
+    "key": "teen1",
+    "gtype": "teen1",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 145260724160815,
+    "card": "1,1",
+    "tvish": {
+      "lt": "11",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen1.jpg"
+  },
+  {
+    "key": "ab3",
+    "gtype": "ab3",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "child",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "remark",
+      "sub"
+    ],
+    "mid": 4260724160205,
+    "card": "JDD,9HH,10HH,2DD,5DD,8HH,6HH,5SS,QHH,ASS",
+    "tvish": {
+      "lt": "19",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/ab3.jpg"
+  },
+  {
+    "key": "aaa2",
+    "gtype": "aaa2",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 149260724160748,
+    "card": "1",
+    "tvish": {
+      "lt": "0",
+      "ft": "30"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/aaa2.jpg"
+  },
+  {
+    "key": "race2",
+    "gtype": "race2",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 151260724160827,
+    "card": "1,1,1,1",
+    "tvish": {
+      "lt": "30",
+      "ft": "30"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/race2.jpg"
+  },
+  {
+    "key": "teen3",
+    "gtype": "teen3",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "ft",
+      "grp",
+      "gtype",
+      "lt",
+      "mid",
+      "remark",
+      "sub",
+      "vv"
+    ],
+    "mid": 150260724160732,
+    "card": "KSS,8SS,QHH,9CC,10DD,3CC",
+    "tvish": {
+      "lt": "0",
+      "ft": "25"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/teen3.jpg"
+  },
+  {
+    "key": "dum10",
+    "gtype": "dum10",
+    "data2": 200,
+    "data2_keys": [
+      "card",
+      "csum",
+      "ft",
+      "grp",
+      "gtype",
+      "lcard",
+      "lt",
+      "mid",
+      "rdesc",
+      "remark",
+      "sub"
+    ],
+    "mid": 152260724160807,
+    "card": "1",
+    "tvish": {
+      "lt": "0",
+      "ft": "20"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/dum10.jpg"
+  },
+  {
+    "key": "cmeter1",
+    "gtype": "cmeter1",
+    "data2": 200,
+    "data2_keys": ["card", "ft", "grp", "gtype", "lt", "mid", "remark", "sub"],
+    "mid": 153260724160729,
+    "card": "10CC,ASS",
+    "tvish": {
+      "lt": "0",
+      "ft": "3"
+    },
+    "has_sub": true,
+    "has_ft": true,
+    "has_lt": true,
+    "results": 200,
+    "book": 400,
+    "img": "/casino-icons/lc/cmeter1.jpg"
+  }
+]

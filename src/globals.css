@@ -938,6 +938,15 @@ a {
   width: 100%;
 }
 
+
+.center-container .nav.sports-tab .nav-item,
+.center-container .nav.casino-tab .nav-item,
+.center-container .nav.casino-sub-tab .nav-item.our-casino-nav {
+  width: auto;
+}
+
+
+
 .casino-sub-tab .nav-link {
   height: 34px;
   background-color: transparent;

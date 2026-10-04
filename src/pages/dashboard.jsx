@@ -1,73 +1,38 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import LatestEvents from "@/components/LatestEvents";
 import SportsTabs from "@/components/SportsTabs";
 
 import { getActiveGames } from "@/services/dashboard";
-import { getTabList } from "@/services/layout";
 import { getLocalStorage } from "@/libs/utils";
 
 function Dashboard() {
-  // =========================================
-  // STATES
-  // =========================================
-
-  const [tabList, setTabList] = useState([]);
-  const [activeTab, setActiveTab] = useState(null);
-
-  // Default active sport = Cricket
-  const [selectedEId, setSelectedEId] = useState(4);
-
   const [sportsData, setSportsData] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // =========================================
-  // SPORT API ORDER
-  // =========================================
-  // 4 = Cricket
-  // 2 = Tennis
-  // 1 = Soccer
-
-  const SPORT_IDS = [4, 2, 1];
+  const SPORT_IDS = [4, 1, 2];
 
   // =========================================
-  // GET TABS
+  // SPORT PRIORITY
   // =========================================
 
-  const fetchTabs = async () => {
-    try {
-      const data = await getTabList();
-
-      const tabs = Array.isArray(data) ? data : [];
-
-      setTabList(tabs);
-
-      // Default active tab = Cricket
-      if (tabs.length > 0) {
-        setActiveTab(
-          tabs?.[0]?.name ||
-            tabs?.[0]?.ename ||
-            tabs?.[0]?.label ||
-            "Cricket"
-        );
-      } else {
-        setActiveTab("Cricket");
-      }
-    } catch (error) {
-      console.error("Error fetching tabs:", error);
-
-      setTabList([]);
-      setActiveTab("Cricket");
-    }
+  const SPORT_PRIORITY = {
+    4: 1, // Cricket
+    1: 2, // Soccer
+    2: 3, // Tennis
   };
 
   // =========================================
-  // GET ALL SPORTS DATA
+  // CHECK INPLAY
   // =========================================
-  // Order:
-  // 4 → Cricket
-  // 2 → Tennis
-  // 1 → Soccer
+
+  const isInplay = (item) => {
+    return item?.iplay === true || item?.iplay === 1 || item?.iplay === "1";
+  };
+
+  // =========================================
+  // FETCH SPORTS DATA
+  // =========================================
 
   const fetchSportsData = async (showLoading = false) => {
     try {
@@ -80,10 +45,6 @@ function Dashboard() {
 
       const allRecords = [];
 
-      // =========================================
-      // SEQUENTIAL API CALL
-      // =========================================
-
       for (const etid of SPORT_IDS) {
         try {
           const payload = {
@@ -91,54 +52,49 @@ function Dashboard() {
             type: "all",
           };
 
+          // =====================================
+          // PARENT
+          // =====================================
+
           if (currentUser?.parent) {
             payload.parent = currentUser.parent;
           }
 
-      
-
           const data = await getActiveGames(payload);
 
-          // =========================================
-          // CONVERT RESPONSE TO ARRAY
-          // =========================================
+          // =====================================
+          // RESPONSE TO ARRAY
+          // =====================================
 
           if (data && typeof data === "object") {
             const records = Object.values(data)
               .flat()
-              .filter(Boolean);
+              .filter(Boolean)
+              .map((item) => ({
+                ...item,
+
+                // Agar API record me etid nahi hai
+                // to current API etid use hoga
+                etid:
+                  item?.etid !== undefined && item?.etid !== null
+                    ? item.etid
+                    : etid,
+              }));
 
             allRecords.push(...records);
           }
         } catch (error) {
-          console.error(
-            `Error fetching sports data for etid ${etid}:`,
-            error
-          );
-
-          // Agar ek sport fail ho jaye,
-          // baaki sports continue rahenge.
+          console.error(`Error fetching sports data for etid ${etid}:`, error);
         }
       }
 
-      // =========================================
-      // SORT ALL SPORTS DATA
-      // =========================================
-
       const sortedRecords = allRecords.sort((a, b) => {
-        // =========================================
-        // INPLAY FIRST
-        // =========================================
+        // =====================================
+        // INPLAY PRIORITY
+        // =====================================
 
-        const aInplay =
-          a?.iplay === true ||
-          a?.iplay === 1 ||
-          a?.iplay === "1";
-
-        const bInplay =
-          b?.iplay === true ||
-          b?.iplay === 1 ||
-          b?.iplay === "1";
+        const aInplay = isInplay(a);
+        const bInplay = isInplay(b);
 
         if (aInplay && !bInplay) {
           return -1;
@@ -148,28 +104,39 @@ function Dashboard() {
           return 1;
         }
 
-        // =========================================
-        // THEN START TIME
-        // =========================================
+        // =====================================
+        // SPORT PRIORITY
+        // =====================================
 
-        return (
-          new Date(a?.stime || 0) -
-          new Date(b?.stime || 0)
-        );
+        const aEtid = Number(a?.etid);
+        const bEtid = Number(b?.etid);
+
+        const aPriority = SPORT_PRIORITY[aEtid] ?? 999;
+
+        const bPriority = SPORT_PRIORITY[bEtid] ?? 999;
+
+        if (aPriority !== bPriority) {
+          return aPriority - bPriority;
+        }
+
+        // =====================================
+        // START TIME
+        // =====================================
+
+        const aTime = new Date(a?.stime || 0).getTime();
+
+        const bTime = new Date(b?.stime || 0).getTime();
+
+        return aTime - bTime;
       });
 
       // =========================================
-      // SET FINAL DATA
+      // SET SPORTS DATA
       // =========================================
 
       setSportsData(sortedRecords);
-
-    
     } catch (error) {
-      console.error(
-        "Error fetching all sports data:",
-        error
-      );
+      console.error("Error fetching all sports data:", error);
 
       setSportsData([]);
     } finally {
@@ -179,13 +146,14 @@ function Dashboard() {
     }
   };
 
+  const inplayData = sportsData.filter((item) => isInplay(item));
+
   // =========================================
-  // INITIAL TABS
+  // LOG INPLAY DATA
   // =========================================
 
   useEffect(() => {
-    fetchTabs();
-  }, []);
+  }, [inplayData]);
 
   // =========================================
   // SPORTS API POLLING
@@ -196,37 +164,18 @@ function Dashboard() {
     let timeout = null;
 
     const runFetch = async (isFirst = false) => {
-      // =========================================
-      // API ORDER:
-      // 4 → Cricket
-      // 2 → Tennis
-      // 1 → Soccer
-      // =========================================
-
       await fetchSportsData(isFirst);
 
       if (!isMounted) {
         return;
       }
 
-      // =========================================
-      // NEXT CALL AFTER 30 SECONDS
-      // =========================================
-
       timeout = setTimeout(() => {
         runFetch(false);
       }, 30000);
     };
 
-    // =========================================
-    // FIRST API CALL
-    // =========================================
-
     runFetch(true);
-
-    // =========================================
-    // CLEANUP
-    // =========================================
 
     return () => {
       isMounted = false;
@@ -238,47 +187,15 @@ function Dashboard() {
   }, []);
 
   // =========================================
-  // TAB CHANGE
-  // =========================================
-
-  const handleTabChange = (label, index, etid) => {
-    setActiveTab(label);
-
-    if (etid !== undefined && etid !== null) {
-      setSelectedEId(etid);
-    }
-  };
-
-  // =========================================
-  // RENDER
+  // UI
   // =========================================
 
   return (
     <div className="home-page main-home-page">
       <div className="center-container">
+        <LatestEvents sportsData={inplayData} />
 
-        {/* =====================================
-            LATEST EVENTS
-        ===================================== */}
-
-        <LatestEvents
-          sportsData={sportsData}
-          loading={loading}
-        />
-
-        {/* =====================================
-            SPORTS TABS + SPORTS DATA
-        ===================================== */}
-
-        <SportsTabs
-          tabList={tabList}
-          activeTab={activeTab}
-          selectedEId={selectedEId}
-          onTabChange={handleTabChange}
-          sportsData={sportsData}
-          loading={loading}
-        />
-
+        <SportsTabs sportsData={sportsData} />
       </div>
     </div>
   );

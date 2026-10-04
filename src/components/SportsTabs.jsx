@@ -12,9 +12,9 @@ import OddEvenBlock from "./OddEvenBlock";
 
 import CasinoListItem from "./CasinoListItem";
 
-import { getActiveGames, getCasinoDataList } from "@/services/dashboard";
+import { getActiveGames } from "@/services/dashboard";
 
-import { getTabList } from "@/services/layout";
+import casinoMatrix from "../../data/casinoData.json";
 
 import BetTable from "./BetTable";
 
@@ -26,68 +26,18 @@ import { getLocalStorage } from "@/libs/utils";
 
 import { showToast } from "@/libs/toast-utilis";
 
-const STORAGE_URL = import.meta.env.VITE_API_STORAGE;
-
-const SportsTabs = ({
-  id,
-  tabList: parentTabList,
-  activeTab: parentActiveTab,
-  selectedEId: parentSelectedEId,
-  onTabChange: parentOnTabChange,
-  sportsData = [],
-  loading: parentLoading = false,
-}) => {
+const SportsTabs = ({ id }) => {
   const { user } = useUser();
 
-  // =========================================================
-  // STATES
-  // =========================================================
+  const [activeTab, setActiveTab] = useState(null);
 
-  const [activeTab, setActiveTab] = useState(parentActiveTab ?? null);
-
-  const [tabList, setTabList] = useState(parentTabList ?? []);
-
-  const [activeGame, setActiveGame] = useState(sportsData ?? []);
+  const [activeGame, setActiveGame] = useState([]);
 
   const [casinoData, setCasinoData] = useState([]);
 
-  const [selectedEId, setSelectedEId] = useState(parentSelectedEId ?? id ?? 4);
+  const [selectedEId, setSelectedEId] = useState(id ?? 4);
 
-  const [loading, setLoading] = useState(parentLoading);
-
-  // =========================================================
-  // SYNC PARENT DATA
-  // =========================================================
-
-  useEffect(() => {
-    if (Array.isArray(parentTabList)) {
-      setTabList(parentTabList);
-    }
-  }, [parentTabList]);
-
-  useEffect(() => {
-    if (parentActiveTab !== undefined) {
-      setActiveTab(parentActiveTab);
-    }
-  }, [parentActiveTab]);
-
-  useEffect(() => {
-    if (parentSelectedEId !== undefined && parentSelectedEId !== null) {
-      setSelectedEId(parentSelectedEId);
-    }
-  }, [parentSelectedEId]);
-
-  useEffect(() => {
-    setActiveGame(Array.isArray(sportsData) ? sportsData : []);
-  }, [sportsData]);
-
-  useEffect(() => {
-    setLoading(parentLoading);
-  }, [parentLoading]);
-
-  // =========================================================
-  // HELPERS
-  // =========================================================
+  const [loading, setLoading] = useState(false);
 
   const getAuthUser = () => {
     const auth = getLocalStorage();
@@ -101,21 +51,11 @@ const SportsTabs = ({
     );
   };
 
-  const getCasinoImage = (game) => {
-    if (game?.imgUrl) {
-      return `${STORAGE_URL}${game.imgUrl}`;
-    }
-
-    if (game?.imgpath) {
-      return `/casino-icons/lc/${game.imgpath}`;
-    }
-
-    if (game?.gtype) {
-      return `/casino-icons/lc/${game.gtype}.jpg`;
-    }
-
-    return "/casino-icons/default.png";
-  };
+  const getCasinoImage = (game) =>
+    game?.img ||
+    (game?.gtype
+      ? `/casino-icons/lc/${game.gtype}.jpg`
+      : "/casino-icons/lc/default.jpg");
 
   const getCasinoLink = (game) => {
     const gameId = game?.gmid || game?.gtype || game?.key;
@@ -127,10 +67,6 @@ const SportsTabs = ({
     return `/casino/${gameId}`;
   };
 
-  // =========================================================
-  // FETCH SPORTS TABLE LIST
-  // =========================================================
-
   const fetchTableList = async (etid = 4, showLoading = false) => {
     try {
       if (showLoading) {
@@ -141,6 +77,7 @@ const SportsTabs = ({
 
       const payload = {
         etid,
+
         type: "all",
       };
 
@@ -154,10 +91,12 @@ const SportsTabs = ({
 
       if (data && typeof data === "object") {
         record = Object.values(data)
+
           .flat()
+
           .filter(Boolean)
+
           .sort((a, b) => {
-            // Inplay first
             if (a?.iplay && !b?.iplay) {
               return -1;
             }
@@ -166,7 +105,6 @@ const SportsTabs = ({
               return 1;
             }
 
-            // Then by start time
             return new Date(a?.stime || 0) - new Date(b?.stime || 0);
           });
       }
@@ -183,103 +121,34 @@ const SportsTabs = ({
     }
   };
 
-  // =========================================================
-  // FETCH CASINO DATA
-  // =========================================================
+  const fetchCasinoData = () => {
+    if (id) return;
 
-  const fetchCasinoData = async () => {
-    try {
-      // Casino section only on home page
-      if (id) {
-        return;
-      }
+    const casinoGames = Array.isArray(casinoMatrix)
+      ? casinoMatrix
+          .map((game) => ({
+            ...game,
+            key: game?.key || game?.gtype,
+            gtype: game?.gtype || game?.key,
+            img: getCasinoImage(game),
+          }))
+          .filter((game) => game?.gtype)
+      : [];
 
-      // -----------------------------------------------------
-      // CASINO TABS
-      // -----------------------------------------------------
-
-      const getTabData = await getTabList();
-
-      const tabs = Array.isArray(getTabData) ? getTabData : [];
-
-      // Only update local tabs if parent isn't providing them
-      if (!parentTabList) {
-        setTabList(tabs);
-      }
-
-      if (tabs.length > 0 && !parentActiveTab) {
-        setActiveTab(
-          tabs?.[0]?.name || tabs?.[0]?.ename || tabs?.[0]?.label || "Cricket",
-        );
-      }
-
-      // -----------------------------------------------------
-      // CASINO MATRIX
-      // -----------------------------------------------------
-
-      const currentUser = getAuthUser();
-
-      const param = {
-        gmid: 35,
-        ismob: 1,
-      };
-
-      if (currentUser?.parent) {
-        param.parent = currentUser.parent;
-      }
-
-      const casino = await getCasinoDataList(param);
-
-      const matrix = casino?.matrix;
-
-      if (!matrix || typeof matrix !== "object" || Array.isArray(matrix)) {
-        setCasinoData([]);
-        return;
-      }
-
-      const casinoGames = Object.entries(matrix)
-        .map(([key, value]) => ({
-          key,
-          ...(value || {}),
-          gtype: value?.gtype || key,
-        }))
-        .filter((game) => game?.gtype);
-
-      setCasinoData(casinoGames);
-    } catch (error) {
-      console.error("Error fetching casino data:", error);
-
-      setCasinoData([]);
-    }
+    setCasinoData(casinoGames);
   };
 
-  // =========================================================
-  // INITIAL SPORTS FETCH
-  // =========================================================
-
   useEffect(() => {
-    // Parent Dashboard is already handling sports API.
-    // Only fetch here when this component is used standalone
-    // with an id and parent sportsData isn't provided.
-
-    if (!id || Array.isArray(sportsData)) {
+    if (!id) {
       return;
     }
 
     fetchTableList(id, true);
   }, [id]);
 
-  // =========================================================
-  // SPORTS POLLING
-  // =========================================================
-
   useEffect(() => {
-    // Parent Dashboard handles sports polling.
-    if (parentSelectedEId !== undefined) {
-      return;
-    }
-
     let isMounted = true;
+
     let timeout = null;
 
     const runFetch = async (isFirst = false) => {
@@ -307,47 +176,11 @@ const SportsTabs = ({
         clearTimeout(timeout);
       }
     };
-  }, [selectedEId, parentSelectedEId]);
-
-  // =========================================================
-  // CASINO POLLING
-  // =========================================================
+  }, [selectedEId]);
 
   useEffect(() => {
-    // Don't fetch casino on sports detail pages
-    if (id) {
-      return;
-    }
-
-    let isMounted = true;
-    let timeout = null;
-
-    const runFetch = async () => {
-      await fetchCasinoData();
-
-      if (!isMounted) {
-        return;
-      }
-
-      timeout = setTimeout(() => {
-        runFetch();
-      }, 30000);
-    };
-
-    runFetch();
-
-    return () => {
-      isMounted = false;
-
-      if (timeout) {
-        clearTimeout(timeout);
-      }
-    };
+    fetchCasinoData();
   }, [id]);
-
-  // =========================================================
-  // TAB CHANGE
-  // =========================================================
 
   const handleTabChange = (label, index, etid) => {
     setActiveTab(label);
@@ -355,20 +188,12 @@ const SportsTabs = ({
     if (etid !== undefined && etid !== null) {
       setSelectedEId(etid);
     }
-
-    if (parentOnTabChange) {
-      parentOnTabChange(label, index, etid);
-    }
   };
 
-  // =========================================================
-  // EVENT CLICK
-  // =========================================================
-
   const handleGameClick = (e, item) => {
-    // Only normal sports games are allowed
     if (item?.iscc !== 0) {
       e.preventDefault();
+
       e.stopPropagation();
 
       showToast.error("Locked by admin");
@@ -377,21 +202,9 @@ const SportsTabs = ({
     }
   };
 
-  // =========================================================
-  // SPORTS TABLE COLUMNS
-  // =========================================================
-
   const columns = ["Game", "1", "X", "2"];
 
-  // =========================================================
-  // SPORTS TABLE ROWS
-  // =========================================================
-
   const rows = useMemo(() => {
-    // -------------------------------------------------------
-    // BALL BY BALL
-    // -------------------------------------------------------
-
     const staticGame = {
       Game: (
         <div className="d-flex justify-content-space-between w-100">
@@ -413,10 +226,6 @@ const SportsTabs = ({
       2: <OddEvenBlock oddValue="-" evenValue="-" lock={true} />,
     };
 
-    // -------------------------------------------------------
-    // GOAL
-    // -------------------------------------------------------
-
     const staticFootballGame = {
       Game: (
         <div className="d-flex justify-content-space-between w-100">
@@ -434,10 +243,6 @@ const SportsTabs = ({
 
       2: <OddEvenBlock oddValue="-" evenValue="-" lock={true} />,
     };
-
-    // -------------------------------------------------------
-    // ACTIVE SPORTS GAMES
-    // -------------------------------------------------------
 
     const activeGameRow =
       activeGame?.map((item) => {
@@ -460,6 +265,7 @@ const SportsTabs = ({
                 }
                 state={{
                   ename: item?.ename,
+
                   stime: item?.stime,
                 }}
                 onClick={(e) => handleGameClick(e, item)}
@@ -467,7 +273,7 @@ const SportsTabs = ({
               >
                 <span className="responsive-bold">{item?.ename}</span>
 
-                <span className="d-none d-md-inline-block">&nbsp;/&nbsp;</span>
+                <span className="d-none d-md-inline-block"> / </span>
 
                 <span>
                   {moment(item?.stime, "M/D/YYYY hh:mm:ss A").format(
@@ -487,10 +293,6 @@ const SportsTabs = ({
             </div>
           ),
 
-          // -------------------------------------------------
-          // 1
-          // -------------------------------------------------
-
           1: (
             <OddEvenBlock
               oddValue={
@@ -503,10 +305,6 @@ const SportsTabs = ({
             />
           ),
 
-          // -------------------------------------------------
-          // X
-          // -------------------------------------------------
-
           X: (
             <OddEvenBlock
               oddValue={
@@ -518,10 +316,6 @@ const SportsTabs = ({
               lock={sectionTwo?.gstatus === "SUSPENDED"}
             />
           ),
-
-          // -------------------------------------------------
-          // 2
-          // -------------------------------------------------
 
           2: (
             <OddEvenBlock
@@ -540,10 +334,6 @@ const SportsTabs = ({
           ),
         };
       }) || [];
-
-    // -------------------------------------------------------
-    // TAB BASED STATIC ROW
-    // -------------------------------------------------------
 
     const currentId = String(id ?? selectedEId ?? "");
 
@@ -565,34 +355,18 @@ const SportsTabs = ({
     return activeGameRow;
   }, [activeGame, activeTab, id, selectedEId]);
 
-  // =========================================================
-  // RENDER
-  // =========================================================
-
   return (
     <>
-      {/* =====================================================
-          SPORTS / CASINO TABS
-      ===================================================== */}
-
       <Tabs
-        tabs={tabList || []}
+        tabs={[]}
         activeTab={activeTab}
         onTabClick={handleTabChange}
         className="sports-tab"
       />
 
-      {/* =====================================================
-          SPORTS TABLE
-      ===================================================== */}
-
       <div className="tab-content-section mt-1">
         <BetTable columns={columns} rows={rows} loading={loading} />
       </div>
-
-      {/* =====================================================
-          CASINO LIST
-      ===================================================== */}
 
       {!id && (
         <div className="home-page-casino-list">
@@ -605,7 +379,7 @@ const SportsTabs = ({
                   <CasinoListItem
                     key={gameKey}
                     name={getCasinoName(game)}
-                    image={getCasinoImage(game)}
+                    image={game.img}
                     link={getCasinoLink(game)}
                     isLock={!user?.role?.length}
                     errorMessage="Please login to access!"

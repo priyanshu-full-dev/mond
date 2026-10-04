@@ -34,7 +34,7 @@ const CasinoListItem = ({
               backgroundImage: `url("${image}"), url("/casino-icons/default.jpg")`,
             }}
           />
-          {name && <div className="casino-list-name">{name}</div>}
+          {/* {name && <div className="casino-list-name">{name}</div>} */}
         </a>
       )}
     </div>
