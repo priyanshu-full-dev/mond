@@ -149,10 +149,10 @@ const CasinoPage = () => {
 
       cricketTvDetailsRef.current = data.t1;
       setGameData(data);
-      setIsLoading(false);
+      // setIsLoading(false);
     } catch (error) {
       console.error("Error fetching game deltas:", error);
-      setIsLoading(false);
+      // setIsLoading(false);
     }
   };
 
@@ -181,62 +181,132 @@ const CasinoPage = () => {
       }
     }
   };
+  // useEffect(() => {
+  //   setIsLoading(true);
+  //   if (!id && !id?.length > 0) {
+  //     // update logic here or redirect to list
+  //     // notFound();
+  //   }
+  //   fetchGameDeltas();
+  //   if (
+  //     [
+  //       "teen20c",
+  //       "teen20",
+  //       "teen20v1",
+  //       "pteen20",
+  //       "tteen20",
+  //       "teen8",
+  //       "poker",
+  //       "patti2",
+  //       "teensin",
+  //       "teen20b",
+  //       "teenmuf",
+  //     ].includes(id)
+
+  //   ) {
+  //     fetchCasinoRule();
+  //   }
+  //   let isMounted = true;
+  //   let checkTimeout;
+
+  //   const runFetch = async () => {
+  //     await checkGame();
+  //     if (isMounted) {
+  //       checkTimeout = setTimeout(runFetch, 30000);
+  //     }
+  //   };
+
+  //   runFetch();
+  //   fetchButtonList();
+  //   fetchGameData(true);
+  //   let intervalGameScore;
+  //   if (["superover3", "superover", "cricketv3"].includes(id)) {
+  //     fetchSportScoreDeltas();
+  //     intervalGameScore = setInterval(() => {
+  //       fetchSportScoreDeltas();
+  //     }, 10000);
+  //   }
+
+  //   const interval = setInterval(() => {
+  //     fetchGameData();
+  //   }, 1000);
+
+  //   return () => {
+  //     clearInterval(interval);
+  //     clearTimeout(checkTimeout);
+  //     isMounted = false;
+  //     if (intervalGameScore) clearInterval(intervalGameScore);
+  //   };
+  // }, [id]);
+ 
+ 
   useEffect(() => {
-    setIsLoading(true);
-    if (!id && !id?.length > 0) {
-      // update logic here or redirect to list
-      // notFound();
-    }
-    fetchGameDeltas();
-    if (
-      [
-        "teen20c",
-        "teen20",
-        "teen20v1",
-        "pteen20",
-        "tteen20",
-        "teen8",
-        "poker",
-        "patti2",
-        "teensin",
-        "teen20b",
-        "teenmuf",
-      ].includes(id)
-    ) {
-      fetchCasinoRule();
-    }
-    let isMounted = true;
-    let checkTimeout;
+  if (!id && !id?.length > 0) {
+    // update logic here or redirect to list
+    // notFound();
+  }
 
-    const runFetch = async () => {
-      await checkGame();
-      if (isMounted) {
-        checkTimeout = setTimeout(runFetch, 30000);
-      }
-    };
+  fetchGameDeltas();
 
-    runFetch();
-    fetchButtonList();
-    fetchGameData(true);
-    let intervalGameScore;
-    if (["superover3", "superover", "cricketv3"].includes(id)) {
+  if (
+    [
+      "teen20c",
+      "teen20",
+      "teen20v1",
+      "pteen20",
+      "tteen20",
+      "teen8",
+      "poker",
+      "patti2",
+      "teensin",
+      "teen20b",
+      "teenmuf",
+    ].includes(id)
+  ) {
+    fetchCasinoRule();
+  }
+
+  let isMounted = true;
+  let checkTimeout;
+
+  const runFetch = async () => {
+    await checkGame();
+
+    if (isMounted) {
+      checkTimeout = setTimeout(runFetch, 30000);
+    }
+  };
+
+  runFetch();
+
+  fetchButtonList();
+  fetchGameData(true);
+
+  let intervalGameScore;
+
+  if (["superover3", "superover", "cricketv3"].includes(id)) {
+    fetchSportScoreDeltas();
+
+    intervalGameScore = setInterval(() => {
       fetchSportScoreDeltas();
-      intervalGameScore = setInterval(() => {
-        fetchSportScoreDeltas();
-      }, 10000);
+    }, 10000);
+  }
+
+  const interval = setInterval(() => {
+    fetchGameData();
+  }, 1000);
+
+  return () => {
+    clearInterval(interval);
+    clearTimeout(checkTimeout);
+    isMounted = false;
+
+    if (intervalGameScore) {
+      clearInterval(intervalGameScore);
     }
-
-    const interval = setInterval(() => {
-      fetchGameData();
-    }, 1000);
-
-    return () => {
-      clearInterval(interval);
-      clearTimeout(checkTimeout);
-      isMounted = false;
-      if (intervalGameScore) clearInterval(intervalGameScore);
-    };
-  }, [id]);
+  };
+}, [id]);
+ 
   useEffect(() => {
     // Function to check screen width
     const handleResize = () => {
