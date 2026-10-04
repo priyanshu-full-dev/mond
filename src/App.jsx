@@ -10,6 +10,7 @@ import useSecurity from "./hook/useSecurity";
 
 // Lazy load all pages
 const Dashboard = lazy(() => import("./pages/dashboard"));
+const AviatorList = lazy(() => import("./pages/aviator-list/page"));
 const Login = lazy(() => import("./pages/login/page"));
 const WithdrawStatement = lazy(() => import("./pages/withdraw-statement/page"));
 const DepositStatement = lazy(() => import("./pages/deposit-statement/page"));
@@ -70,6 +71,11 @@ const routes = [
   {
     path: "/casino-list/LC/:typeId/:casinoId",
     element: <CasinoListPage />,
+    private: false,
+  },
+   {
+    path: "/aviator-list",
+    element: <AviatorList />,
     private: false,
   },
   {
