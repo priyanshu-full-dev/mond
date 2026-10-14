@@ -24,6 +24,9 @@ const VideoStreaming = ({
     (item) => item?.mid === roundId,
   );
 
+
+  
+
   return (
     <div
       className={`casino-video ${
@@ -51,14 +54,24 @@ const VideoStreaming = ({
         </div>
       )}
       <div className={hideLeftSection ? "" : "video-box-container"}>
-        <div className="casino-video-box">
+        {/* <div className="casino-video-box">
           {!isInactive && url ? (
             <iframe
-              src={url}
+              src={`https://casino.diamondcricketid.com/swiftdizire/?id=${gameEtId}`}
               allowFullScreen
               style={{ width: "100%", height: "100%" }}
             ></iframe>
           ) : null}
+        </div> */}
+
+           <div className="casino-video-box">
+
+            <iframe
+              src={`https://casino.diamondcricketid.com/swiftdizire/?id=${gameEtId}`}
+              allowFullScreen
+              style={{ width: "100%", height: "100%" }}
+            ></iframe>
+
         </div>
       </div>
 
