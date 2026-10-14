@@ -113,6 +113,8 @@ export const getCasinoGameData = async (payload) => {
       encrypt: true,
       decrypt: true,
     });
+    console.log(res);
+    
     return res.data;
   } catch (err) {
     throw err.response?.data;

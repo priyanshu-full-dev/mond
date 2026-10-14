@@ -1,0 +1,251 @@
+/* Goal2 market layout */
+.goal2-main {
+  width: 100%;
+  font-family: "Roboto Condensed", Arial, sans-serif;
+  color: #333;
+}
+.goal2-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+.goal2-panel {
+  min-width: 0;
+  width: 100%;
+  margin: 0 0 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.goal2-heading {
+  background: #495b6a;
+  color: #fff;
+  padding: 7px 8px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.goal2-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 0;
+}
+.goal2-table th,
+.goal2-table td {
+  border: 1px solid #c8c8c8;
+  padding: 0;
+  vertical-align: middle;
+}
+.goal2-table thead th {
+  height: 42px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+.goal2-name-head {
+  background: #f1f1f1;
+  width: 44%;
+}
+.goal2-back-head {
+  background: #72bbef;
+  width: 20%;
+}
+.goal2-lay-head {
+  background: #faa9ba;
+  width: 20%;
+}
+.goal2-limits-head {
+  background: #f1f1f1;
+  width: 16%;
+}
+.goal2-name {
+  background: #f1f1f1;
+  padding: 5px 8px !important;
+  font-size: 19px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.goal2-odds-wrap {
+  height: 53px;
+}
+.goal2-odds {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  height: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.goal2-back {
+  background: #72bbef;
+  color: #263b49;
+}
+.goal2-lay {
+  background: #faa9ba;
+  color: #49313a;
+}
+.goal2-odds strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.15;
+}
+.goal2-odds small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.1;
+  color: #52636d;
+}
+.goal2-lock-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.goal2-lock-overlay .lock-img {
+  width: 25px;
+  height: 28px;
+  background: transparent;
+}
+.goal2-limits {
+  background: #f1f1f1;
+  color: #07809b;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 13px;
+  padding: 4px 6px !important;
+}
+.goal2-limits strong {
+  display: block;
+  line-height: 1.5;
+}
+.goal2-combination-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+.goal2-combo-table .goal2-name-head {
+  width: 75%;
+}
+.goal2-combo-table .goal2-back-head {
+  width: 25%;
+}
+.goal2-combo-table .goal2-name {
+  font-size: 16px;
+}
+.goal2-combo-table .goal2-odds {
+  min-height: 45px;
+}
+.goal2-combo-table .goal2-limits-head,
+.goal2-combo-table .goal2-limits {
+  display: none;
+}
+
+
+
+.goal2-nation-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.goal2-nation-name {
+  overflow-wrap: anywhere;
+}
+
+.goal2-profit-loss {
+  display: block;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.goal2-odds-wrap {
+  padding: 0 !important;
+}
+
+.goal2-odds {
+  position: relative;
+  min-height: 49px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.goal2-odds.is-suspended {
+  cursor: not-allowed;
+}
+
+.goal2-odds.goal2-back.is-suspended {
+  background: #414d57 !important;
+}
+
+.goal2-odds.goal2-lay.is-suspended {
+  background: #59494d !important;
+}
+
+.goal2-lock-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+}
+
+
+@media (max-width: 767px) {
+  .goal2-top-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .goal2-heading {
+    font-size: 13px;
+    padding: 6px;
+  }
+  .goal2-table thead th {
+    height: 28px;
+    font-size: 16px;
+  }
+  .goal2-name {
+    font-size: 14px;
+    padding: 5px !important;
+  }
+  .goal2-odds,
+  .goal2-odds-wrap {
+    min-height: 36px;
+    height: 36px;
+  }
+  .goal2-odds strong {
+    font-size: 15px;
+  }
+  .goal2-odds small {
+    font-size: 11px !important; 
+  }
+  .goal2-limits {
+    font-size: 10px;
+    padding: 3px !important;
+  }
+  .goal2-combination-grid {
+    gap: 4px;
+  }
+  .goal2-combo-table .goal2-name-head {
+    width: 72%;
+  }
+  .goal2-combo-table .goal2-back-head {
+    width: 28%;
+  }
+  .goal2-combo-table .goal2-name {
+    font-size: 12px;
+    padding: 5px !important;
+  }
+}

@@ -9,6 +9,7 @@ const Teen20C = lazy(() => import("@/components/Teen20C"));
 const BollywoodTable = lazy(() => import("@/components/BollywoodTable"));
 const SuperOver3 = lazy(() => import("@/components/SuperOver3"));
 const Goal = lazy(() => import("@/components/Goal"));
+const Goal2 = lazy(() => import("@/components/Goal2"));
 const AndarBahar = lazy(() => import("@/components/AndarBahar"));
 const Teen9 = lazy(() => import("@/components/Teen9"));
 const Teen8 = lazy(() => import("@/components/Teen8"));
@@ -183,6 +184,12 @@ export const casinoComponentMap = {
   },
   goal: {
     component: Goal,
+    displayValue: {
+      all: { label: "R", color: "#ffff33" },
+    },
+  },
+    goal2: {
+    component: Goal2,
     displayValue: {
       all: { label: "R", color: "#ffff33" },
     },
