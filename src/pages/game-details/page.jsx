@@ -96,9 +96,9 @@ const fetchDmdScore = async () => {
       return;
     }
 
+    const storageBase = (import.meta.env.VITE_API_STORAGE || "http://localhost:8080").replace(/\/$/, "");
     const endpoints = [
-      `https://api.professor.monster/api2/v4/dmd-score/${gameEtId}/${gameId}`,
-      `${import.meta.env.VITE_API_STORAGE || "http://localhost:8080"}/api2/v4/dmd-score/${gameEtId}/${gameId}`,
+      `${storageBase}/api2/v4/dmd-score/${gameEtId}/${gameId}`,
     ];
 
     for (const url of endpoints) {
@@ -135,7 +135,8 @@ const fetchDmdTv = async () => {
       return;
     }
 
-    const url = `https://api.professor.monster/api2/v4/dmd-tv/${gameEtId}/${gameId}`;
+    const storageBase = (import.meta.env.VITE_API_STORAGE || "http://localhost:8080").replace(/\/$/, "");
+    const url = `${storageBase}/api2/v4/dmd-tv/${gameEtId}/${gameId}`;
 
     console.log("DMD TV URL:", url);
 

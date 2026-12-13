@@ -59,54 +59,75 @@
 .scorecard-bb {
   overflow: hidden;
   width: 100%;
-  max-width: calc(100% - 6px);
+  max-width: 100%;
   margin: 0 auto;
   background-color: #ffffff;
 }
 
 .bb-match {
-  padding: 4px;
+  padding: 6px 4px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
-  line-height: 1.35;
+  gap: 4px;
+  line-height: 1.25;
   color: #222;
 }
 
 .bb-team {
   display: grid;
-  gap: 0;
+  gap: 2px;
   justify-items: center;
   align-self: flex-start;
+  min-width: 0;
+  width: 100%;
 }
 
 .bb-team-name {
-  font-weight: 900;
-  font-size: clamp(10px, 1.7vw, 14px);
+  font-weight: 700;
+  font-size: clamp(9.5px, 2.4vw, 13px);
   text-align: center;
   line-height: 1.15;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .bb-team-form {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: 4px;
-  margin-top: 5px;
+  gap: 3px;
+  margin-top: 3px;
+  max-width: 100%;
 }
 
 .bb-team-form .dot {
-  width: 24px;
-  height: 24px;
+  width: 18px;
+  height: 18px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(0, 0, 0, 0.16);
   border: 1px solid rgba(0, 0, 0, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
-  font-weight: bold;
+  font-size: 11px;
+  font-weight: 700;
   color: #222;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 768px) {
+  .bb-team-form {
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .bb-team-form .dot {
+    width: 22px;
+    height: 22px;
+    font-size: 13px;
+  }
 }
 
 .bb-team-form .dot.wicket {
@@ -139,18 +160,19 @@
 .bb-inning {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   color: #d97706;
-  font-size: 12px;
+  font-size: clamp(10px, 2.3vw, 12px);
   font-weight: 900;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .bb-score {
-  font-size: clamp(18px, 5.2vw, 26px);
-  font-weight: 950;
-  letter-spacing: 0.6px;
+  font-size: clamp(16px, 4.2vw, 24px);
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  line-height: 1.1;
   color: #222;
 }
 
@@ -159,11 +181,27 @@
 }
 
 .bb-mini {
-  margin-top: 4px;
+  margin-top: 3px;
   display: flex;
-  gap: 16px;
+  gap: 8px;
   justify-content: center;
   color: #333;
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.2;
   text-align: center;
+  padding: 0 6px;
+}
+
+.video-box-container.bb-video {
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+.bb-video .live-tv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding-bottom: 0 !important;
 }

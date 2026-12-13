@@ -1,10 +1,11 @@
 import { Navigate } from "react-router-dom";
-// import { useUser } from "./Context/UserProvider";
+import { useUser } from "./Context/UserProvider";
 import { getLocalStorage } from "./libs/utils";
 
 const PrivateRoute = ({ children, role }) => {
+  const { user: ctxUser } = useUser();
   const data = getLocalStorage();
-  const user = data?.user;
+  const user = ctxUser?.role ? ctxUser : data?.user;
   if (!user?.role || !role?.includes(user?.role)) {
     return <Navigate to="/" replace />;
   }

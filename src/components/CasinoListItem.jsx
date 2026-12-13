@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { Link } from "react-router-dom";
 import "./CasinoListItem.css";
 import { showToast } from "@/libs/toast-utilis";
 
@@ -27,7 +28,7 @@ const CasinoListItem = ({
           {name && <div className="casino-list-name">{name}</div>}
         </div>
       ) : (
-        <a href={link}>
+        <Link to={link}>
           <div
             className="casino-list-item-banner"
             style={{
@@ -35,7 +36,7 @@ const CasinoListItem = ({
             }}
           />
           {/* {name && <div className="casino-list-name">{name}</div>} */}
-        </a>
+        </Link>
       )}
     </div>
   );

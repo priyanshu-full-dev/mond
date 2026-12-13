@@ -84,6 +84,9 @@ export default ({ mode }) => {
       strictPort: true,
       host: '0.0.0.0',
     },
+    esbuild: {
+      drop: mode === "production" ? ["console", "debugger"] : [],
+    },
     build: {
       sourcemap: false,
       chunkSizeWarningLimit: 1600,
