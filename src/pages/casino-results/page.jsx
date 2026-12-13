@@ -107,7 +107,12 @@ const CasinoResultsPage = () => {
         dtype: "cs",
       });
 
-      let bookBet = await getCasinoPlaceBet(item?.mid, selectCasino, false, false);
+      let bookBet = null;
+      try {
+        bookBet = await getCasinoPlaceBet(item?.mid, selectCasino, false, false);
+      } catch {
+        bookBet = null;
+      }
       const totalProfit = bookBet?.bets?.reduce(
         (sum, bet) => sum + (bet.profit || 0),
         0

@@ -5,8 +5,7 @@ import "./casino-bottom-result.css";
 const Goal = ({ data }) => {
   if (!data) return null; // safeguard if no data is passed
 
-  // rdesc is "Cristiano Ronaldo#Shot Goal"
-  const [player, action] = data.rdesc.split("#");
+  const [player = "", action = ""] = (data?.rdesc || "").split("#");
 
   return (
     <div className="row mt-2">
@@ -19,7 +18,7 @@ const Goal = ({ data }) => {
             height={250}
           />
           <span>
-            {action} by {player}
+            {action ? (player ? `${action} by ${player}` : action) : player}
           </span>
         </div>
       </div>

@@ -4,33 +4,37 @@ import "./casino-bottom-result.css";
 const label = {
   lottcard: ["Result"],
   worli2: ["Pana", "Ocada"],
+  worli3: ["Market", "Result"],
   worli: ["Pana", "Ocada"],
   "3cardj": ["Result"],
 };
 const ThreeCards = ({ data, gameType }) => {
-  const cards = data.card.split(",").map((c) => c.trim());
+  if (!data) return null;
+  const cards = (data?.card || "").split(",").map((c) => c.trim()).filter((c) => c && c !== "1");
 
   // Result description (already "3  4  6")
-  const result = data.rdesc.split("#");
+  const result = (data?.rdesc || "").split("#");
 
   return (
     <div>
-      <div className="row mt-2">
-        <div className="col-md-12 text-center">
-          <div className="casino-result-cards d-flex justify-center gap-3">
-            {cards.map((card, index) => (
-              <img
-                key={index}
-                src={`/v91/static/front/img/cards/${card}.jpg`}
-                alt={card}
-                width={90}
-                height={120}
-                className="rounded"
-              />
-            ))}
+      {cards.length > 0 && (
+        <div className="row mt-2">
+          <div className="col-md-12 text-center">
+            <div className="casino-result-cards d-flex justify-center gap-3">
+              {cards.map((card, index) => (
+                <img
+                  key={index}
+                  src={`/v91/static/front/img/cards/${card}.jpg`}
+                  alt={card}
+                  width={90}
+                  height={120}
+                  className="rounded"
+                />
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Result Section */}
       <div className="row mt-2 justify-content-center">

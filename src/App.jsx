@@ -177,17 +177,29 @@ const PageLoader = () => (
   </div>
 );
 
+function getCachedDomainCfg() {
+  try {
+    const raw = sessionStorage.getItem("__d247_domcfg");
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 function App() {
   useSecurity(); // Enable runtime security measures
   const { user } = useUser();
-  const [domainConfig, setDomainConfig] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [domainConfig, setDomainConfig] = useState(() => getCachedDomainCfg());
+  const [loading, setLoading] = useState(() => !getCachedDomainCfg());
   const [error, setError] = useState(false);
 
   async function fetchDomainConfigs() {
-    setLoading(true);
+    if (!domainConfig) setLoading(true);
     try {
       const config = await fetchDomainConfig();
+      try {
+        if (config?.title) sessionStorage.setItem("__d247_domcfg", JSON.stringify(config));
+      } catch {}
       document.title = config?.title || "Loading...";
 
       if (!config?.title) {

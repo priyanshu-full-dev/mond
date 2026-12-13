@@ -180,7 +180,7 @@ const Goal2 = ({ data, onSelect, bookBet, bet_limit }) => {
   // Direct API object, array aur nested t2 support.
   const apiMarkets = Array.isArray(data)
     ? data
-    : Array.isArray(data?.t2)
+    : Array.isArray(data?.t2) && data.t2.length > 0
       ? data.t2
       : data
         ? [data]

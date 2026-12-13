@@ -185,3 +185,148 @@
   align-items: flex-start;
   padding: 5px;
 }
+.matka-markets-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  overflow-x: auto;
+  padding: 4px 2px 6px;
+  background-color: var(--bg-table, #f7f7f7);
+  width: 100%;
+}
+.matka-market-box {
+  flex: 0 0 auto;
+  min-width: 112px;
+  border: 0;
+  padding: 5px 8px;
+  text-align: center;
+  background-color: #2c3b4c;
+  color: #ffffff;
+  cursor: pointer;
+  line-height: 1.25;
+}
+.matka-market-box.active {
+  background-color: var(--bg-primary, #0088cc);
+}
+.matka-market-name {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.matka-market-timer {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-fancy, #fdcf13);
+  margin: 1px 0;
+  white-space: nowrap;
+}
+.matka-market-time {
+  font-size: 10px;
+  white-space: nowrap;
+}
+.worli-table.matka-table {
+  flex-direction: column;
+  width: 100%;
+  margin-top: 2px;
+  background-color: var(--bg-table, #f7f7f7);
+}
+.matka-coin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  background-color: #e6e6e6;
+  border-bottom: 1px solid #d0d0d0;
+  width: 100%;
+}
+.matka-coin-label {
+  background-color: #cfcfcf;
+  color: #000000;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 4px 8px;
+  text-align: center;
+}
+.matka-reset-btn {
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+}
+.matka-chip-sep {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333333;
+  line-height: 1;
+}
+.matka-coin-bar .bet-chip-holder {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+}
+.matka-coin-bar .bet-chip-amount text {
+  font-size: 36px;
+}
+.matka-board {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  background-color: #ffffff;
+}
+.matka-sidebar {
+  flex: 0 0 92px;
+  width: 92px;
+  background-color: var(--bg-sidebar, #cccccc);
+}
+.matka-sidebar .nav-link {
+  width: 100%;
+  border-radius: 0;
+  border-bottom: 1px solid #d4d4d4;
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sidebar, #000000);
+  background-color: #ececec;
+  text-align: center;
+}
+.matka-sidebar .nav-link.active {
+  background-color: #3b3e42;
+  color: #ffffff;
+}
+.matka-content {
+  flex: 1;
+  min-width: 0;
+}
+.matka-jodi-grid {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.matka-jodi-row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  width: 100%;
+}
+.matka-jodi-cell {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  cursor: pointer;
+  user-select: none;
+}
+.matka-jodi-cell:last-child {
+  border-right: 0;
+}
+.matka-jodi-cell.selected {
+  background-color: var(--bg-success, #086f3f) !important;
+  color: #ffffff;
+}

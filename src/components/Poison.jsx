@@ -6,8 +6,8 @@ const Poison = ({ onSelect, data, type, bookBet }) => {
   const spotsData = bookBet?.spotsData?.find((item) => item?.mid == data?.mid);
   const getBet = (nat) => {
     const item = bets?.find((b) => b?.nat === nat);
-    const bets = (bookBet?.bets || []).filter((bet) => bet.sectionId == item?.sid);
-    const profitLoss = bets.length > 0 ? bets.reduce((sum, bet) => sum + (bet.betType === "lay" ? -Number(bet.amount) : Number(bet.amount) * (parseFloat(bet.odds || bet.uRate || 0) - 1)), 0) : undefined;
+    const matchedBets = (bookBet?.bets || []).filter((bet) => bet.sectionId == item?.sid);
+    const profitLoss = matchedBets.length > 0 ? matchedBets.reduce((sum, bet) => sum + (bet.betType === "lay" ? -Number(bet.amount) : Number(bet.amount) * (parseFloat(bet.odds || bet.uRate || 0) - 1)), 0) : undefined;
     return { ...item, profitLoss };
   };
   return (

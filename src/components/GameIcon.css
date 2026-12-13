@@ -29,3 +29,17 @@
   height: 12px;
   width: auto;
 }
+.game-icon .badge-e {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #d5dce4;
+  color: #333;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: lowercase;
+}

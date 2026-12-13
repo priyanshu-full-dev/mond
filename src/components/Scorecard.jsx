@@ -68,6 +68,85 @@ import "./Scorecard.css";
 const Scorecard = ({ scoreboard }) => {
   if (!scoreboard) return null;
 
+  if (scoreboard?.teams?.team1 && scoreboard?.teams?.team2) {
+    const t1 = scoreboard.teams.team1;
+    const t2 = scoreboard.teams.team2;
+    const dotClass = (b) => {
+      const s = String(b ?? "").trim().toLowerCase();
+      if (s === "4") return "dot four";
+      if (s === "6") return "dot six";
+      if (s === "w" || s === "ww") return "dot wicket";
+      return "dot";
+    };
+
+    return (
+      <div className="scorecard-bb mb-1">
+        <div className="bb-match">
+          <div className="bb-team">
+            <div className="bb-score">
+              <span className={scoreboard?.inPlay === "team1" ? "bb-current" : ""}>
+                {t1?.score}
+              </span>
+            </div>
+            <div className="bb-team-name">{t1?.name}</div>
+            <div className="bb-team-form">
+              {Array.isArray(t1?.balls) &&
+                t1.balls.map((b, i) => (
+                  <span key={`t1-${i}`} className={dotClass(b)}>
+                    {b}
+                  </span>
+                ))}
+            </div>
+          </div>
+
+          <div className="bb-scorebox">
+            <div className="bb-inning">
+              <span>{scoreboard?.matchStatus}</span>
+            </div>
+            <div className="bb-mini d-none d-md-flex">
+              <span>{scoreboard?.commentaryMessage}</span>
+            </div>
+          </div>
+
+          <div className="bb-team">
+            <div className="bb-score">
+              <span className={scoreboard?.inPlay === "team2" ? "bb-current" : ""}>
+                {t2?.score}
+              </span>
+            </div>
+            <div className="bb-team-name">{t2?.name}</div>
+            <div className="bb-team-form">
+              {Array.isArray(t2?.balls) &&
+                t2.balls.map((b, i) => (
+                  <span key={`t2-${i}`} className={dotClass(b)}>
+                    {b}
+                  </span>
+                ))}
+            </div>
+          </div>
+        </div>
+        {scoreboard?.commentaryMessage && (
+          <div className="bb-mini d-md-none pb-1">
+            <span>{scoreboard.commentaryMessage}</span>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (scoreboard?.embedUrl && !scoreboard?.spnnation1 && !scoreboard?.teams) {
+    return (
+      <div className="mb-1 w-100" style={{ background: "#14181f", borderRadius: 2, overflow: "hidden" }}>
+        <iframe
+          src={scoreboard.embedUrl}
+          title="Live Scoreboard"
+          style={{ width: "100%", height: "152px", border: 0, display: "block" }}
+          scrolling="no"
+        />
+      </div>
+    );
+  }
+
   // Monster API data
   const {
     spnnation1,

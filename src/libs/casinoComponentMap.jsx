@@ -427,6 +427,10 @@ export const casinoComponentMap = {
     component: Worli,
     displayValue: { all: { label: "R", color: "#ffff33" } },
   },
+  worli3: {
+    component: Worli,
+    displayValue: { all: { label: "R", color: "#ffff33" } },
+  },
   "3cardj": {
     component: ThreeCardJ,
     displayValue: { all: { label: "R", color: "#ffff33" } },

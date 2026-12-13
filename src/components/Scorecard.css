@@ -55,3 +55,115 @@
   text-align: center;
   margin-right: 4px;
 }
+
+.scorecard-bb {
+  overflow: hidden;
+  width: 100%;
+  max-width: calc(100% - 6px);
+  margin: 0 auto;
+  background-color: #ffffff;
+}
+
+.bb-match {
+  padding: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  line-height: 1.35;
+  color: #222;
+}
+
+.bb-team {
+  display: grid;
+  gap: 0;
+  justify-items: center;
+  align-self: flex-start;
+}
+
+.bb-team-name {
+  font-weight: 900;
+  font-size: clamp(10px, 1.7vw, 14px);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.bb-team-form {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.bb-team-form .dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #222;
+}
+
+.bb-team-form .dot.wicket {
+  background: #ff00009e !important;
+  border: #ff0000b0 !important;
+  color: #fff !important;
+}
+
+.bb-team-form .dot.four {
+  background: #004cff85 !important;
+  border: #004cffb0 !important;
+  color: #fff !important;
+}
+
+.bb-team-form .dot.six {
+  background: #f700ff9e !important;
+  border: #f700ffb0 !important;
+  color: #fff !important;
+}
+
+.bb-scorebox {
+  text-align: center;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.bb-inning {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #d97706;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.bb-score {
+  font-size: clamp(18px, 5.2vw, 26px);
+  font-weight: 950;
+  letter-spacing: 0.6px;
+  color: #222;
+}
+
+.bb-score .bb-current {
+  color: green;
+}
+
+.bb-mini {
+  margin-top: 4px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  color: #333;
+  font-size: 12px;
+  text-align: center;
+}

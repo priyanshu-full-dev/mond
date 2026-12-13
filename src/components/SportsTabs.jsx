@@ -26,12 +26,14 @@ import { getLocalStorage } from "@/libs/utils";
 
 import { showToast } from "@/libs/toast-utilis";
 
+const sportsTabCache = new Map();
+
 const SportsTabs = ({ id }) => {
   const { user } = useUser();
 
   const [activeTab, setActiveTab] = useState(null);
 
-  const [activeGame, setActiveGame] = useState([]);
+  const [activeGame, setActiveGame] = useState(() => sportsTabCache.get(Number(id ?? 4)) || []);
 
   const [casinoData, setCasinoData] = useState([]);
 
@@ -68,6 +70,11 @@ const SportsTabs = ({ id }) => {
   };
 
   const fetchTableList = async (etid = 4, showLoading = false) => {
+    const cachedForTab = sportsTabCache.get(Number(etid));
+    if (showLoading && cachedForTab && cachedForTab.length > 0) {
+      setActiveGame(cachedForTab);
+      showLoading = false;
+    }
     try {
       if (showLoading) {
         setLoading(true);
@@ -90,30 +97,50 @@ const SportsTabs = ({ id }) => {
       let record = [];
 
       if (data && typeof data === "object") {
-        record = Object.values(data)
+        // Match Diamond D247 live indexing: in-play matches (t2) with eCricket (iscc === 4) & today's live events first, then upcoming (t1)
+        const inPlayList = Array.isArray(data?.t2) ? data.t2 : [];
+        const upcomingList = Array.isArray(data?.t1) ? data.t1 : [];
+        const combined = inPlayList.length || upcomingList.length
+          ? [...inPlayList, ...upcomingList]
+          : Object.values(data).flat();
 
-          .flat()
+        const dayKey = (s) => {
+          const d = new Date(s || 0);
+          return isNaN(d.getTime()) ? 0 : new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+        };
 
+        record = combined
           .filter(Boolean)
-
           .sort((a, b) => {
-            if (a?.iplay && !b?.iplay) {
-              return -1;
-            }
+            if (a?.iplay && !b?.iplay) return -1;
+            if (!a?.iplay && b?.iplay) return 1;
 
-            if (!a?.iplay && b?.iplay) {
-              return 1;
+            if (a?.iplay && b?.iplay) {
+              const aIsE = Number(a?.iscc) === 4;
+              const bIsE = Number(b?.iscc) === 4;
+              if (aIsE !== bIsE) return aIsE ? -1 : 1;
+
+              const aDay = dayKey(a?.stime);
+              const bDay = dayKey(b?.stime);
+              if (aDay !== bDay) return bDay - aDay;
+              return new Date(a?.stime || 0) - new Date(b?.stime || 0);
             }
 
             return new Date(a?.stime || 0) - new Date(b?.stime || 0);
           });
       }
 
-      setActiveGame(record);
+      if (record.length > 0 || !cachedForTab?.length) {
+        if (record.length > 0) {
+          sportsTabCache.set(Number(etid), record);
+        }
+        setActiveGame(record);
+      }
     } catch (error) {
       console.error("Error fetching table data:", error);
-
-      setActiveGame([]);
+      if (!cachedForTab?.length) {
+        setActiveGame((prev) => (prev.length > 0 ? prev : []));
+      }
     } finally {
       if (showLoading) {
         setLoading(false);
@@ -164,7 +191,7 @@ const SportsTabs = ({ id }) => {
 
       timeout = setTimeout(() => {
         runFetch(false);
-      }, 30000);
+      }, 4000);
     };
 
     runFetch(true);
@@ -191,7 +218,7 @@ const SportsTabs = ({ id }) => {
   };
 
   const handleGameClick = (e, item) => {
-    if (item?.iscc !== 0) {
+    if (item?.iscc !== 0 && item?.iscc !== 4) {
       e.preventDefault();
 
       e.stopPropagation();
@@ -209,13 +236,13 @@ const SportsTabs = ({ id }) => {
       Game: (
         <div className="d-flex justify-content-space-between w-100">
           <Link
-            to="/casino/ballbyball"
+            to="/casino/superover2"
             className="w-100 responsive-bold table-text-details"
           >
-            Ball by Ball
+            Super Over2
           </Link>
 
-          <GameIcon active={true} tv={true} f={true} />
+          <GameIcon active={true} tv={true} f={true} bm={true} />
         </div>
       ),
 
@@ -254,7 +281,7 @@ const SportsTabs = ({ id }) => {
           (section) => section?.sno === 3,
         );
 
-        const isLocked = item?.iscc !== 0;
+        const isLocked = item?.iscc !== 0 && item?.iscc !== 4;
 
         return {
           Game: (
@@ -289,6 +316,7 @@ const SportsTabs = ({ id }) => {
                 bm={item?.bm}
                 poker={item?.iscc === 1}
                 game={item?.iscc === 2}
+                e={item?.iscc === 4}
               />
             </div>
           ),

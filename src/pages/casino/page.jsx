@@ -61,6 +61,7 @@ const CasinoPage = () => {
   const [casinoRule, setCasinoRule] = useState(null);
   const [gameDetailPrivate, setGameDetailPrivate] = useState(null);
   const [gameData, setGameData] = useState(null);
+  const [selectedMatkaMid, setSelectedMatkaMid] = useState(null);
   const [lastResultData, setLastResultData] = useState(null);
   const [gameSportScoreDeltas, setGameSportScoreDeltas] = useState(null);
   const cricketTvDetailsRef = useRef(null);
@@ -147,8 +148,17 @@ const CasinoPage = () => {
         lastResultCount.current = 0;
       }
 
-      cricketTvDetailsRef.current = data.t1;
-      setGameData(data);
+      const hasValidCasinoData =
+        data &&
+        typeof data === "object" &&
+        (Boolean(data?.mid || data?.t1?.mid || data?.t1?.oldgmid) ||
+          (Array.isArray(data?.sub) && data.sub.length > 0) ||
+          (Array.isArray(data?.t2) && data.t2.length > 0));
+
+      if (hasValidCasinoData) {
+        cricketTvDetailsRef.current = data?.t1;
+        setGameData(data);
+      }
       setIsLoading(false);
     } catch (error) {
       console.error("Error fetching game deltas:", error);
@@ -226,9 +236,14 @@ const CasinoPage = () => {
       }, 10000);
     }
 
+    let inFlight = false;
     const interval = setInterval(() => {
-      fetchGameData();
-    }, 1000);
+      if (inFlight) return;
+      inFlight = true;
+      Promise.resolve(fetchGameData()).finally(() => {
+        inFlight = false;
+      });
+    }, 250);
 
     return () => {
       clearInterval(interval);
@@ -305,14 +320,14 @@ const CasinoPage = () => {
     } else if (
       ["superover3", "superover2", "superover", "cricketv3"].includes(gameEtId)
     ) {
-      setStake(0);
+      setStake(bet?.stake > 0 ? bet.stake : 0);
       setSelectedBet({ bet, odds: data, data: gameData, selected });
     } else {
       const odds = bet?.otype === "lay" ? bet?.l : bet?.b;
       if (bet.gstatus === "SUSPENDED" || !odds > 0) {
         return;
       }
-      setStake(0);
+      setStake(bet?.stake > 0 ? bet.stake : 0);
       setSelectedBet({
         bet,
         data,
@@ -515,7 +530,7 @@ const CasinoPage = () => {
     "roulette11",
     "ourroullete",
   ].includes(gameEtId);
-  const hideLeftSection = ["superover2"].includes(gameEtId);
+  const hideLeftSection = ["superover2", "worli3"].includes(gameEtId);
   const onReconnect = () => {
     setIsInactive(false);
   };
@@ -540,17 +555,53 @@ const CasinoPage = () => {
               lastResultData?.res1?.cname ?? lastResultData?.g?.cname ?? ""
             }
             onClick={!isExcludedGame ? handleRulesClick : null}
-            showRoundId={true}
+            showRoundId={gameEtId !== "worli3"}
             roundId={
-              (gameData ?? gameData?.t1)?.mid ?? gameData?.t1?.oldgmid ?? ""
+              gameEtId === "worli3"
+                ? ""
+                : (gameData ?? gameData?.t1)?.mid ?? gameData?.t1?.oldgmid ?? ""
             }
           />
+          {gameEtId === "worli3" &&
+            Array.isArray(gameData?.sub) &&
+            gameData.sub.length > 0 && (
+              <div className="matka-markets-strip">
+                {gameData.sub.map((mkt, idx) => {
+                  const activeMid =
+                    selectedMatkaMid ?? gameData.sub[0]?.mid;
+                  const isActive = String(mkt.mid) === String(activeMid);
+                  return (
+                    <button
+                      type="button"
+                      key={mkt.mid ?? idx}
+                      className={`matka-market-box ${isActive ? "active" : ""}`}
+                      onClick={() => setSelectedMatkaMid(mkt.mid)}
+                    >
+                      <div className="matka-market-name">
+                        {String(mkt.mname || "").toUpperCase()}
+                      </div>
+                      <div className="matka-market-timer">
+                        <i className="far fa-clock me-1" />
+                        {mkt.ptime || "00:00:00"}
+                      </div>
+                      <div className="matka-market-time">
+                        {String(mkt.mtime || "").toUpperCase()}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           <CasinoTitleHeaderMobile
             activeTab={activeTab}
             placedBetCount={bookBet?.bets?.length ?? 0}
-            roundId={`Round ID: ${
-              (gameData ?? gameData?.t1)?.mid ?? gameData?.t1?.oldgmid ?? ""
-            }`}
+            roundId={
+              gameEtId === "worli3"
+                ? ""
+                : `Round ID: ${
+                    (gameData ?? gameData?.t1)?.mid ?? gameData?.t1?.oldgmid ?? ""
+                  }`
+            }
             onTabChange={setActiveTab}
             gameTabLabel={GameConfig?.title || "Game"}
           />
@@ -571,7 +622,7 @@ const CasinoPage = () => {
               }
             >
               <VideoStreaming
-                isTimer={true}
+                isTimer={gameEtId !== "worli3"}
                 roundId={
                   (gameData ?? gameData?.t1)?.mid ?? gameData?.t1?.oldgmid ?? ""
                 }
@@ -617,6 +668,7 @@ const CasinoPage = () => {
                         bookBet={bookBet}
                         setStake={setStake}
                         gameEtId={gameEtId}
+                        selectedMarketMid={selectedMatkaMid}
                         // bet_limit={gameRecord?.bet_limit?.casino}
                         {...(GameConfig?.extraProps ?? {})}
                       />
@@ -643,22 +695,26 @@ const CasinoPage = () => {
                               });
 
                               let bookBet = null;
-                              if (
-                                [
-                                  "superover3",
-                                  "superover2",
-                                  "superover",
-                                  "cricketv3",
-                                ].includes(gameEtId)
-                              ) {
-                                bookBet = await getPlaceBet(marketId);
-                              } else {
-                                bookBet = await getCasinoPlaceBet(
-                                  marketId,
-                                  gameEtId,
-                                  false,
-                                  false,
-                                );
+                              try {
+                                if (
+                                  [
+                                    "superover3",
+                                    "superover2",
+                                    "superover",
+                                    "cricketv3",
+                                  ].includes(gameEtId)
+                                ) {
+                                  bookBet = await getPlaceBet(marketId);
+                                } else {
+                                  bookBet = await getCasinoPlaceBet(
+                                    marketId,
+                                    gameEtId,
+                                    false,
+                                    false,
+                                  );
+                                }
+                              } catch {
+                                bookBet = null;
                               }
                               const totalProfit = bookBet?.bets?.reduce(
                                 (sum, bet) => sum + (bet.profit || 0),

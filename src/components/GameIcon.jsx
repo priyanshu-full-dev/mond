@@ -8,6 +8,7 @@ const GameIcon = ({
   bm = false,
   game = false,
   poker = false,
+  e = false,
 }) => {
   return (
     <div className="game-icons">
@@ -44,6 +45,7 @@ const GameIcon = ({
             height={40}
           />
         )}
+        {e && <span className="badge-e">e</span>}
       </div>
     </div>
   );

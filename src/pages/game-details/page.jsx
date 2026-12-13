@@ -96,30 +96,32 @@ const fetchDmdScore = async () => {
       return;
     }
 
-    const url = `https://api.professor.monster/api2/v4/dmd-score/${gameEtId}/${gameId}`;
+    const endpoints = [
+      `https://api.professor.monster/api2/v4/dmd-score/${gameEtId}/${gameId}`,
+      `${import.meta.env.VITE_API_STORAGE || "http://localhost:8080"}/api2/v4/dmd-score/${gameEtId}/${gameId}`,
+    ];
 
-    console.log("DMD SCORE URL:", url);
+    for (const url of endpoints) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 1800);
+        const response = await fetch(url, {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          signal: ctrl.signal,
+        });
+        clearTimeout(timer);
 
-    const response = await fetch(url, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error(`DMD Score API failed: ${response.status}`);
+        if (!response.ok) continue;
+        const result = await response.json();
+        if (result?.ok && result?.scorecard?.data) {
+          setGameSportScoreDeltas(result.scorecard.data);
+          return;
+        }
+      } catch {}
     }
 
-    const result = await response.json();
-
-    console.log("DMD SCORE RESPONSE:", result);
-
-    if (result?.ok && result?.scorecard?.data) {
-      setGameSportScoreDeltas(result.scorecard.data);
-    } else {
-      setGameSportScoreDeltas(null);
-    }
+    setGameSportScoreDeltas(null);
   } catch (error) {
     console.error("DMD SCORE ERROR:", error);
     setGameSportScoreDeltas(null);
@@ -167,28 +169,30 @@ const fetchDmdTv = async () => {
 
     if (result?.ok && tvUrl) {
       setLiveTvUrl(tvUrl);
-    } else {
-      setLiveTvUrl(null);
     }
   } catch (error) {
     console.error("DMD TV ERROR:", error);
-    setLiveTvUrl(null);
   }
 };
 
 const fetchGameDeltas = async (user) => {
   try {
-    // ==============================
-    // MONSTER SCORECARD
-    // ==============================
-    await fetchDmdScore();
-
-    // ==============================
-    // MONSTER LIVE TV
-    // ==============================
+    const tasks = [
+      fetchDmdScore(),
+      getGamePrivateData({ etid: gameEtId, gmid: gameId }, true)
+        .then((res) => {
+          const item = Array.isArray(res) ? res[0] : res;
+          if (item) {
+            cricketTvDetailsRef.current = item;
+            setGameDetailPrivate(item);
+          }
+        })
+        .catch(() => {}),
+    ];
     if (user?.role === "user") {
-      await fetchDmdTv();
+      tasks.push(fetchDmdTv());
     }
+    await Promise.all(tasks);
   } catch (error) {
     console.error("Error fetching Monster game data:", error);
   }
@@ -216,14 +220,11 @@ const fetchGameDeltas = async (user) => {
         vir: true,
       };
       const data = await getGamePrivateRecords(payload);
-      // if (gameType === "cricketv") {
-      //   const cricketTvData = await getCricketTvData({
-      //     gtype: "cricketv2",
-      //     gmid: gameId,
-      //   });
-      //   setCricketTvData(cricketTvData);
-      // }
-      setGameData(data);
+      if (Array.isArray(data) && data.length > 0) {
+        setGameData(data);
+      } else {
+        setGameData((prev) => (Array.isArray(prev) && prev.length > 0 ? prev : data));
+      }
       setIsLoading(false);
     } catch (error) {
       console.error("Error fetching game deltas:", error);
@@ -233,10 +234,15 @@ const fetchGameDeltas = async (user) => {
 
   const fetchLiveGraphicTvUrl = async () => {
     try {
+      if (!cricketTvDetailsRef?.current?.gtv) {
+        setGraphicLiveTv(null);
+        return;
+      }
       const payload = {
         id: "graphic",
       };
       const response = await getGraphicIv(payload);
+      if (!response?.url) return;
       const count = response?.url.includes("playg2") ? "8" : "5";
       setGraphicLiveTv(
         `${response?.url}/${cricketTvDetailsRef?.current?.gtv}/${count}`,
@@ -288,9 +294,14 @@ const fetchGameDeltas = async (user) => {
     // const intervalGameScore = setInterval(() => {
     //   fetchSportScoreDeltas();
     // }, 10000);
+    let oddsInFlight = false;
     const interval = setInterval(() => {
-      fetchGameData();
-    }, 1000);
+      if (oddsInFlight) return;
+      oddsInFlight = true;
+      Promise.resolve(fetchGameData()).finally(() => {
+        oddsInFlight = false;
+      });
+    }, 250);
     fetchHighlightProductData();
     return () => {
       clearInterval(interval);
@@ -299,6 +310,79 @@ const fetchGameDeltas = async (user) => {
       isMounted = false;
     };
   }, [gameId]);
+
+  useEffect(() => {
+    const scard = Number(gameDetailPrivate?.scard || 0);
+    const iscc = Number(gameDetailPrivate?.iscc || 0);
+    const oldgmid = gameDetailPrivate?.oldgmid;
+    if (!oldgmid || (scard !== 1 && iscc !== 4)) return;
+
+    const providerId = iscc === 4 ? "7" : "1";
+    let closed = false;
+    let pingTimer = null;
+    let ws = null;
+
+    const connect = () => {
+      if (closed) return;
+      try {
+        ws = new WebSocket("wss://dimclscore.external247services.com/socket.io/?EIO=4&transport=websocket");
+        ws.onmessage = (ev) => {
+          const msg = String(ev.data || "");
+          if (msg.startsWith("0")) {
+            let pingMs = 25000;
+            try {
+              const hs = JSON.parse(msg.slice(1));
+              if (hs?.pingInterval) pingMs = hs.pingInterval;
+            } catch {}
+            if (pingTimer) clearInterval(pingTimer);
+            pingTimer = setInterval(() => {
+              if (ws?.readyState === WebSocket.OPEN) ws.send("3");
+            }, pingMs);
+            ws.send("40");
+          } else if (msg.startsWith("40")) {
+            ws.send(
+              "42" +
+                JSON.stringify([
+                  "subscribe_event",
+                  { eventId: String(oldgmid), providerId },
+                ])
+            );
+          } else if (msg === "2") {
+            ws.send("3");
+          } else if (msg.startsWith("42")) {
+            try {
+              const parsed = JSON.parse(msg.slice(2));
+              if (!Array.isArray(parsed)) return;
+              const [evName, payload] = parsed;
+              if (
+                (evName === "summary_snapshot" || evName === "summary_update") &&
+                payload?.summary
+              ) {
+                const sum = payload.summary;
+                if (providerId === "7" || sum.teams) {
+                  setGameSportScoreDeltas(sum);
+                } else {
+                  setGameSportScoreDeltas(
+                    sum.data && typeof sum.data === "object" ? sum.data : sum
+                  );
+                }
+                if (String(sum?.matchStatus || "").toLowerCase() === "finished") {
+                  try { ws.close(); } catch {}
+                }
+              }
+            } catch {}
+          }
+        };
+      } catch {}
+    };
+
+    connect();
+    return () => {
+      closed = true;
+      if (pingTimer) clearInterval(pingTimer);
+      try { ws?.close(); } catch {}
+    };
+  }, [gameDetailPrivate?.oldgmid, gameDetailPrivate?.scard, gameDetailPrivate?.iscc]);
   useEffect(() => {
     // Function to check screen width
     const handleResize = () => {
@@ -391,10 +475,10 @@ const fetchGameDeltas = async (user) => {
                   ? `${import.meta.env.VITE_FLUX_URL}/${gameEtId}/${
                       gameDetailPrivate?.oldgmid ?? gameDetailPrivate?.gmid
                     }`
-                : `${import.meta.env.VITE_API_SPORTS_VIDEO_STREAMING_URL}/livestream/${gameDetailPrivate?.gmid}`
+                : `${import.meta.env.VITE_API_SPORTS_VIDEO_STREAMING_URL}/livestream/${gameDetailPrivate?.gmid ?? gameId}?etid=${gameEtId}`
               : "/v91/static/front/img/live-tv.jpg"
           }
-          allow="autoplay"
+          allow="autoplay; encrypted-media; fullscreen"
           style={{ width: "100%", border: "0px" }}
         ></iframe>
       </div>
@@ -453,27 +537,43 @@ const fetchGameDeltas = async (user) => {
             onTabChange={setActiveTab}
             cricketDesign={true}
           />
+          {(gameSportScoreDeltas || (Number(gameDetailPrivate?.scard) === 2 && String(gameEtId) === "4")) && (
+            <Scorecard
+              scoreboard={
+                gameSportScoreDeltas || {
+                  embedUrl: `https://dzfytm4o128av.cloudfront.net/embed/${gameId}?theme=dark`,
+                }
+              }
+            />
+          )}
           <div className="d-xl-none">
-            {gameDetailPrivate?.tv && (
-              <div className="sidebar-box">
-                <Title
-                  label="Live Match"
-                  className="mt-0 cursor-pointer"
-                  onClick={() => {
-                    if (liveTvUrl) {
-                      setLiveTvUrl(null);
-                    } else {
-                      setLiveTvUrl(true);
-                    }
-                  }}
-                />
-                {liveTvIframe}
+            {Number(gameDetailPrivate?.iscc) === 4 ? (
+              <div className="casino-video">
+                <div className="video-box-container bb-video">
+                  <div className="casino-video-box">
+                    {user?.role === "user" && liveTvIframe ? liveTvIframe : null}
+                  </div>
+                </div>
               </div>
+            ) : (
+              (gameDetailPrivate?.tv || liveTvUrl) && (
+                <div className="sidebar-box">
+                  <Title
+                    label="Live Match"
+                    className="mt-0 cursor-pointer"
+                    onClick={() => {
+                      if (liveTvUrl) {
+                        setLiveTvUrl(null);
+                      } else {
+                        setLiveTvUrl(true);
+                      }
+                    }}
+                  />
+                  {liveTvIframe}
+                </div>
+              )
             )}
           </div>
-          {gameSportScoreDeltas && (
-            <Scorecard scoreboard={gameSportScoreDeltas} />
-          )}
           {graphicLiveTv?.length > 0 ? (
             <div className="scorestats">
               <iframe
@@ -682,7 +782,7 @@ const fetchGameDeltas = async (user) => {
             </Link>
           ))}
 
-        {gameDetailPrivate?.tv && (
+        {(gameDetailPrivate?.tv || liveTvUrl) && (
           <div className="sidebar-box">
             <Title
               label="Live Match"

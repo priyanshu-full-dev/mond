@@ -162,6 +162,12 @@ export const casinoLeftResultComponentMap = {
       layout: "d-flex gap-1",
     },
   },
+  worli3: {
+    component: CricketTv, // flex
+    extraProps: {
+      layout: "d-flex gap-1",
+    },
+  },
   teen8: {
     component: Player,
     extraProps: {
@@ -385,6 +391,9 @@ export const casinoResultComponentMap = {
     component: Roulette,
   },
   goal: {
+    component: Goal,
+  },
+  goal2: {
     component: Goal,
   },
   lucky15: {

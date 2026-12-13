@@ -1,10 +1,47 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Tab, Nav } from "react-bootstrap";
 import "./Worli.css";
+import "./Roulette.css";
 import { getWorliMatkaData } from "@/services/dashboard";
 import BetLock from "./BetLock";
-import { useEffect } from "react";
 import { checkPannaType } from "@/libs/utils";
+
+const MatkaCoinChip = ({ label, color = "#127185", isSelected = false, onClick }) => (
+  <div
+    className={`casino-coin ${isSelected ? "active" : ""}`}
+    onClick={onClick}
+  >
+    <div
+      className="bet-chip-holder"
+      style={{ "--g-chip-inner-color": color }}
+    >
+      <div className="bet-chip">
+        <div className="bet-chip-front"></div>
+        <div className="bet-chip-top"></div>
+        <div className="bet-chip-amount">
+          <svg
+            className="bet-chip-amount-in"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 108 108"
+          >
+            <text
+              className="bet-chip-amount-label"
+              x="50%"
+              y="53.5%"
+              dominantBaseline="middle"
+              textAnchor="middle"
+              fill="#fff"
+              fontWeight={700}
+            >
+              {label}
+            </text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+);
 const tabList = [
   { key: "1", label: "Single", data: ["single", "multi"] },
   { key: "2", label: "Pana", data: ["dp", "sp", "tp"] },
@@ -21,11 +58,18 @@ const tabList = [
   { key: "13", label: "Color DP", data: ["sp"] },
 ];
 
-const Worli = ({ data, gameEtId, onSelect }) => {
+const Worli = ({ data, gameEtId, onSelect, selectedMarketMid: externalMarketMid }) => {
   const [selected, setSelected] = useState(null);
   const [activeKey, setActiveKey] = useState(1);
-  const [gameData, setGameData] = useState(null);
+  const [gameData, setGameData] = useState({ single: 9.5, multi: 9.5, sp: 140, dp: 240, tp: 700, jodi: 95 });
+  const [matkaTab, setMatkaTab] = useState("jodi");
+  const [selectedCoin, setSelectedCoin] = useState(0);
   const selectedCards = data?.card?.split(",")?.every((item) => item === "1");
+
+  const isMatkaMarket =
+    gameEtId === "worli3" ||
+    data?.gtype === "worli3" ||
+    (Array.isArray(data?.sub) && data.sub.length > 0 && data.sub[0]?.mname !== undefined && data.sub[0]?.sid === undefined);
 
   useEffect(() => {
     if (!selectedCards) {
@@ -35,7 +79,9 @@ const Worli = ({ data, gameEtId, onSelect }) => {
   const fetchApi = async (sid) => {
     try {
       const res = await getWorliMatkaData({ sid: sid, gType: gameEtId });
-      setGameData(res?.Table?.[0]);
+      if (res?.Table?.[0]) {
+        setGameData((prev) => ({ ...prev, ...res.Table[0] }));
+      }
       setSelected(null);
     } catch (error) {}
   };
@@ -1256,6 +1302,139 @@ const Worli = ({ data, gameEtId, onSelect }) => {
         );
     }
   };
+  if (isMatkaMarket) {
+    const matkaMarkets = Array.isArray(data?.sub) ? data.sub : [];
+    const activeMarket =
+      matkaMarkets.find((m) => String(m.mid) === String(externalMarketMid)) ||
+      matkaMarkets[0] ||
+      null;
+    const matkaTabs = [
+      { key: "jodi", label: "Jodi", sid: 0 },
+      { key: "1", label: "Single", sid: 1 },
+      { key: "2", label: "Pana", sid: 2 },
+      { key: "3", label: "SP", sid: 3 },
+      { key: "4", label: "DP", sid: 4 },
+      { key: "5", label: "Trio", sid: 5 },
+    ];
+    const activeTabObj = matkaTabs.find((t) => t.key === matkaTab) || matkaTabs[0];
+    const marketItem = {
+      sid: activeTabObj.sid,
+      gstatus: "OPEN",
+      min: 25,
+      max: 50000,
+      subtype: "worli3",
+      mid: activeMarket?.mid ?? data?.mid,
+      mname: activeMarket?.mname || "Matka",
+    };
+    const marketDataCtx = { ...data, mid: activeMarket?.mid ?? data?.mid };
+    const coinValues = [25, 50, 100, 200, 500, 1000];
+
+    return (
+      <div className="worli-table matka-table">
+        <div className="matka-coin-bar">
+          <div className="matka-coin-label">
+            SET YOUR COIN AMOUNT<br />AND START 1-CLICK BET!
+          </div>
+          <button
+            type="button"
+            className="btn btn-danger btn-sm matka-reset-btn"
+            onClick={() => {
+              setSelectedCoin(0);
+              setSelected(null);
+            }}
+          >
+            Reset
+          </button>
+          <MatkaCoinChip
+            label={selectedCoin === 1000 ? "1K" : selectedCoin || 0}
+            color="#6f3b8c"
+            isSelected={false}
+            onClick={() => {}}
+          />
+          <span className="matka-chip-sep">=</span>
+          {coinValues.map((coin, idx) => (
+            <React.Fragment key={coin}>
+              {idx > 0 && <span className="matka-chip-sep">+</span>}
+              <MatkaCoinChip
+                label={coin === 1000 ? "1K" : coin}
+                color="#127185"
+                isSelected={selectedCoin === coin}
+                onClick={() => setSelectedCoin(coin)}
+              />
+            </React.Fragment>
+          ))}
+        </div>
+
+        <div className="matka-board">
+          <div className="matka-sidebar">
+            <Nav variant="pills" className="flex-column">
+              {matkaTabs.map((t) => (
+                <Nav.Item key={t.key} className="w-100">
+                  <Nav.Link
+                    as="button"
+                    type="button"
+                    className={matkaTab === t.key ? "active" : ""}
+                    onClick={async () => {
+                      setMatkaTab(t.key);
+                      if (t.sid > 0) await fetchApi(t.sid);
+                      setSelected(null);
+                    }}
+                  >
+                    {t.label}
+                  </Nav.Link>
+                </Nav.Item>
+              ))}
+            </Nav>
+          </div>
+
+          <div className="matka-content">
+            {matkaTab === "jodi" ? (
+              <div className="matka-jodi-grid">
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((row) => (
+                  <div className="matka-jodi-row" key={row}>
+                    {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((col) => {
+                      const code = `${row}-${col}`;
+                      const isSel = selected?.value?.includes(code);
+                      return (
+                        <div
+                          key={code}
+                          className={`matka-jodi-cell back ${isSel ? "selected" : ""}`}
+                          onClick={() => {
+                            const selectedData = {
+                              value: [code],
+                              clear: () => setSelected(null),
+                            };
+                            setSelected(selectedData);
+                            onSelect(
+                              {
+                                ...marketItem,
+                                otype: "back",
+                                nat: `${activeMarket?.mname ? `${activeMarket.mname} ` : ""}${code} Jodi`,
+                                b: gameData?.jodi ?? 95,
+                                ...(selectedCoin > 0 ? { stake: selectedCoin } : {}),
+                              },
+                              marketDataCtx,
+                              null,
+                              selectedData
+                            );
+                          }}
+                        >
+                          {code}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              renderContent(activeTabObj.sid, marketItem)
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="worli-table">
       <Tab.Container
