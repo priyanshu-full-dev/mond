@@ -118,12 +118,17 @@ const MatchTable = ({
             const backOdds = getOdds(item, "back");
             const layOdds = getOdds(item, "lay");
 
+            const isMarketClosed =
+              Number(data?.gscode) === 0 ||
+              (data?.status === "SUSPENDED" && Number(data?.gscode) !== 1);
+            const itemStatusUpper = String(item?.gstatus || "").trim().toUpperCase();
             const isSuspended =
-              (item?.gstatus?.length > 0 &&
-                !["ACTIVE", "OPEN"].includes(item?.gstatus)) ||
-              data?.status === "SUSPENDED";
+              isMarketClosed ||
+              Number(item?.gscode) === 0 ||
+              (itemStatusUpper.length > 0 &&
+                !["ACTIVE", "OPEN"].includes(itemStatusUpper));
             const itemStatus =
-              data?.status === "SUSPENDED" ? data.status : item.gstatus;
+              isMarketClosed ? "SUSPENDED" : (item?.gstatus || "SUSPENDED");
 
             /** profitLoss (existing book aggregated for this runner) */
 

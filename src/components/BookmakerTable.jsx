@@ -66,8 +66,14 @@ const BookmakerTable = ({
             const back = getOdd("back", "back1");
             const lay = getOdd("lay", "lay1");
 
+            const gStatusUpper = String(item?.gstatus || "").trim().toUpperCase();
+            const isMarketClosed =
+              Number(data?.gscode) === 0 ||
+              (data?.status === "SUSPENDED" && Number(data?.gscode) !== 1);
             const isSuspended =
-              item?.gstatus?.length > 0 && !["ACTIVE"].includes(item?.gstatus);
+              isMarketClosed ||
+              Number(item?.gscode) === 0 ||
+              (gStatusUpper.length > 0 && !["ACTIVE", "OPEN"].includes(gStatusUpper));
             const profitLoss =
               spotsData?.sdata?.find((data) => String(data?.sid) === String(item?.sid))
                 ?.amount ?? 0;

@@ -302,7 +302,7 @@ const fetchGameDeltas = async (user) => {
       Promise.resolve(fetchGameData()).finally(() => {
         oddsInFlight = false;
       });
-    }, 250);
+    }, 120);
     fetchHighlightProductData();
     return () => {
       clearInterval(interval);
@@ -721,7 +721,7 @@ const fetchGameDeltas = async (user) => {
                           bookBet={bookBet}
                           // bet_limit={gameRecord?.bet_limit?.[item?.gtype]}
                         />
-                      ) : item?.gtype === "match" ? (
+                      ) : item?.gtype === "match" || item?.gtype === "fancy2" ? (
                         <MatchTable
                           data={item}
                           onSelect={handleBetSelect}

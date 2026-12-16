@@ -191,7 +191,7 @@ const SportsTabs = ({ id }) => {
 
       timeout = setTimeout(() => {
         runFetch(false);
-      }, 4000);
+      }, 2000);
     };
 
     runFetch(true);
@@ -329,7 +329,11 @@ const SportsTabs = ({ id }) => {
               evenValue={
                 sectionOne?.odds?.[1]?.odds > 0 ? sectionOne.odds[1].odds : "-"
               }
-              lock={sectionOne?.gstatus === "SUSPENDED"}
+              lock={
+                Number(item?.gscode) === 0 ||
+                Number(sectionOne?.gscode) === 0 ||
+                sectionOne?.gstatus === "SUSPENDED"
+              }
             />
           ),
 
@@ -341,7 +345,11 @@ const SportsTabs = ({ id }) => {
               evenValue={
                 sectionTwo?.odds?.[1]?.odds > 0 ? sectionTwo.odds[1].odds : "-"
               }
-              lock={sectionTwo?.gstatus === "SUSPENDED"}
+              lock={
+                Number(item?.gscode) === 0 ||
+                Number(sectionTwo?.gscode) === 0 ||
+                sectionTwo?.gstatus === "SUSPENDED"
+              }
             />
           ),
 
@@ -357,7 +365,11 @@ const SportsTabs = ({ id }) => {
                   ? sectionThree.odds[1].odds
                   : "-"
               }
-              lock={sectionThree?.gstatus === "SUSPENDED"}
+              lock={
+                Number(item?.gscode) === 0 ||
+                Number(sectionThree?.gscode) === 0 ||
+                sectionThree?.gstatus === "SUSPENDED"
+              }
             />
           ),
         };

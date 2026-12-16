@@ -82,8 +82,11 @@ const FancyBetsTable = ({
       ?.filter((o) => o.otype === "lay")
       .sort((a, b) => a.tno - b.tno);
 
+    const gStatusUpper = String(item?.gstatus || "").trim().toUpperCase();
     const suspended =
-      item?.gstatus?.length > 0 && !["ACTIVE"].includes(item?.gstatus);
+      Number(data?.gscode) === 0 ||
+      Number(item?.gscode) === 0 ||
+      (gStatusUpper.length > 0 && !["ACTIVE", "OPEN"].includes(gStatusUpper));
 
     const renderOddsList = (list, type) => (
       <div className={`multi-odds`}>

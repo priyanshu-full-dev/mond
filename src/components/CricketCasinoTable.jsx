@@ -44,8 +44,11 @@ const CricketCasinoTable = ({ data, onSelect, spotsData, bet_limit, bookBet }) =
         <tbody>
           {data.section.map((item, idx) => {
             const back = item.odds?.find((o) => o.otype === "back");
+            const gStatusUpper = String(item?.gstatus || "").trim().toUpperCase();
             const isSuspended =
-              item?.gstatus?.length > 0 && !["ACTIVE"].includes(item?.gstatus);
+              Number(data?.gscode) === 0 ||
+              Number(item?.gscode) === 0 ||
+              (gStatusUpper.length > 0 && !["ACTIVE", "OPEN"].includes(gStatusUpper));
             const bets = (bookBet?.bets || []).filter((bet) => String(bet.sectionId) === String(item?.sid));
     const profitLoss = bets.length > 0 ? bets.reduce((sum, bet) => sum + (bet.betType === "lay" ? -Number(bet.amount) : Number(bet.amount) * (parseFloat(bet.odds || bet.uRate || 0) - 1)), 0) : undefined;
             return (
