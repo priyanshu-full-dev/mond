@@ -83,8 +83,9 @@ export default function AviatorListPage() {
     }
     const gid = String(game?.code || game?.id || "").trim();
     const gname = String(game?.name || "Crash Game").trim();
+    const provider = isVimaanGame(game) ? "vimaan" : "nexorng";
     navigate(
-      `/slot-lobby?provider=nexorng&gameId=${encodeURIComponent(gid)}&name=${encodeURIComponent(gname)}&from=${encodeURIComponent("/aviator-list")}`
+      `/slot-lobby?provider=${provider}&gameId=${encodeURIComponent(gid)}&name=${encodeURIComponent(gname)}&from=${encodeURIComponent("/aviator-list")}`
     );
   };
 

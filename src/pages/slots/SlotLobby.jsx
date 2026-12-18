@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUser } from "@/Context/UserProvider";
 import { launchSlotGame } from "@/services/slots";
 import { launchVirtualCasinoGame } from "@/services/virtualCasino";
+import { launchVimaanGame } from "@/services/vimaan";
 import "./slots.css";
 
 function getSafeReturnPath(raw) {
@@ -74,7 +75,11 @@ const SlotLobby = () => {
     setLaunchUrl("");
 
     const launcher =
-      provider === "nexorng" ? launchVirtualCasinoGame : launchSlotGame;
+      provider === "vimaan"
+        ? launchVimaanGame
+        : provider === "nexorng"
+        ? launchVirtualCasinoGame
+        : launchSlotGame;
 
     launcher({
       gameId,
@@ -121,7 +126,8 @@ const SlotLobby = () => {
         e.origin &&
         e.origin !== expectedOrigin &&
         e.origin !== "https://slots.igambliglobal.us" &&
-        e.origin !== "https://launch.nexorng.cc"
+        e.origin !== "https://launch.nexorng.cc" &&
+        e.origin !== "https://vimaan.professor.monster"
       ) {
         return;
       }
