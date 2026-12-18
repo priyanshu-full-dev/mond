@@ -29,7 +29,7 @@
   font-size: 13px;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 11px 18px;
+  padding: 12px 20px;
   white-space: nowrap;
   cursor: pointer;
   letter-spacing: 0.2px;
@@ -49,25 +49,22 @@
 .slots-sub-tabs-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px;
   width: 100%;
   background-color: var(--bg-primary65);
   padding: 6px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.slots-sub-tabs-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .slots-sub-tabs {
   display: flex;
   align-items: center;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  flex: 1 1 auto;
-}
-
-.slots-sub-tabs::-webkit-scrollbar {
-  display: none;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .slots-sub-tab-btn {
@@ -76,10 +73,10 @@
   border-radius: 999px;
   background: transparent;
   color: var(--text-primary);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 6px 14px;
+  padding: 7px 16px;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -90,24 +87,7 @@
   color: var(--text-primary);
 }
 
-.slots-search-input {
-  width: 170px;
-  max-width: 100%;
-  height: 30px;
-  font-size: 12px;
-  border-radius: 999px;
-  border: 1px solid var(--bg-primary);
-  background-color: var(--bg-body);
-  color: var(--text-body);
-  padding: 0 12px;
-}
-
-.slots-search-input:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--bg-primary65);
-}
-
-/* Game grid — 2-column crisp rectangular cards on mobile matching screenshot */
+/* Game grid — 2-column crisp rectangular cards on mobile matching reference */
 .slots-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -198,31 +178,6 @@
   50% {
     opacity: 1;
   }
-}
-
-.slots-history-card {
-  margin: 6px;
-  background-color: var(--bg-body);
-  color: var(--text-body);
-}
-
-.slots-history-btn {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  border: 0;
-  border-radius: 999px;
-  padding: 0 14px;
-  height: 30px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.slots-history-table thead th {
-  background-color: var(--bg-secondary);
-  color: var(--text-secondary);
-  font-size: 12px;
-  white-space: nowrap;
 }
 
 .slot-lobby-fullscreen {

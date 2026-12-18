@@ -127,7 +127,7 @@ const SlotLobby = () => {
           <div className="d-flex gap-2">
             <button
               type="button"
-              className="btn btn-warning fw-bold btn-sm"
+              className="btn btn-primary fw-bold btn-sm"
               onClick={() => setRetryCount((c) => c + 1)}
             >
               Retry
@@ -151,9 +151,8 @@ const SlotLobby = () => {
           className="slot-lobby-iframe"
         />
       ) : (
-        <div className="slot-lobby-error">
-          <div className="spinner-border text-warning mb-2" role="status" />
-          <small>Loading {gameName}...</small>
+        <div className="loader-overlay">
+          <i className="fas fa-spinner fa-spin"></i>
         </div>
       )}
     </div>
