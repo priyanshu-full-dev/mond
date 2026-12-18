@@ -92,12 +92,6 @@ export default function AviatorListPage() {
     <div className="slots-page-wrapper">
       <MenuTabs />
 
-      <div className="slots-main-tabs">
-        <button type="button" className="slots-main-tab-btn active">
-          NexoRNG Crash
-        </button>
-      </div>
-
       {loading ? (
         <div className="slots-grid">
           {Array.from({ length: 10 }).map((_, idx) => (
