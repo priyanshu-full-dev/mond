@@ -69,26 +69,20 @@ function VimaanCanvas({
 
   useEffect(() => {
     const srcs = [
-      "/vimaan/plane_f0.png",
-      "/vimaan/plane_f1.png",
-      "/vimaan/plane_f2.png",
+      "/vimaan-assets/plane_f0.png",
+      "/vimaan-assets/plane_f1.png",
+      "/vimaan-assets/plane_f2.png",
     ];
-    let loaded = 0;
     const frames = srcs.map((src) => {
       const img = new Image();
       img.src = src;
-      img.onload = () => {
-        loaded += 1;
-        if (loaded === srcs.length) {
-          animRef.current.planeFrames = frames;
-          animRef.current.planesReady = true;
-        }
-      };
       return img;
     });
+    animRef.current.planeFrames = frames;
+    animRef.current.planesReady = true;
 
     const circle = new Image();
-    circle.src = "/vimaan/circleanimation.svg";
+    circle.src = "/vimaan-assets/circleanimation.svg";
     circle.onload = () => {
       animRef.current.circleImg = circle;
       animRef.current.circleReady = true;
@@ -229,22 +223,20 @@ function VimaanCanvas({
         ctx.lineCap = "round";
         ctx.stroke();
 
-        // Draw plane sprite
+        // Draw plane sprite (use any already-loaded frame immediately)
         const planeW = w < 520 ? 64 : 84;
         const planeH = planeW * 0.56;
         const frameIdx = Math.floor(a.time / 4) % 3;
+        const planeImg =
+          a.planeFrames[frameIdx]?.complete && a.planeFrames[frameIdx]?.naturalWidth > 0
+            ? a.planeFrames[frameIdx]
+            : a.planeFrames.find((im) => im?.complete && im?.naturalWidth > 0);
         const slope = Math.atan2(endY - cpY, endX - cpX);
         ctx.save();
         ctx.translate(endX, endY);
         ctx.rotate(Math.max(-0.48, Math.min(-0.12, slope)));
-        if (a.planesReady && a.planeFrames[frameIdx]) {
-          ctx.drawImage(
-            a.planeFrames[frameIdx],
-            -planeW * 0.25,
-            -planeH * 0.78,
-            planeW,
-            planeH
-          );
+        if (planeImg) {
+          ctx.drawImage(planeImg, -planeW * 0.25, -planeH * 0.78, planeW, planeH);
         } else {
           ctx.fillStyle = "#e50539";
           ctx.beginPath();
@@ -262,18 +254,16 @@ function VimaanCanvas({
         const planeW = w < 520 ? 64 : 84;
         const planeH = planeW * 0.56;
         const frameIdx = Math.floor(a.time / 3) % 3;
+        const planeImg =
+          a.planeFrames[frameIdx]?.complete && a.planeFrames[frameIdx]?.naturalWidth > 0
+            ? a.planeFrames[frameIdx]
+            : a.planeFrames.find((im) => im?.complete && im?.naturalWidth > 0);
         ctx.save();
         ctx.globalAlpha = Math.max(0, 1 - a.flyAway);
         ctx.translate(flyX, flyY);
         ctx.rotate(-0.35);
-        if (a.planesReady && a.planeFrames[frameIdx]) {
-          ctx.drawImage(
-            a.planeFrames[frameIdx],
-            -planeW * 0.25,
-            -planeH * 0.78,
-            planeW,
-            planeH
-          );
+        if (planeImg) {
+          ctx.drawImage(planeImg, -planeW * 0.25, -planeH * 0.78, planeW, planeH);
         }
         ctx.restore();
       } else if (gs === "WAITING") {
@@ -281,17 +271,15 @@ function VimaanCanvas({
         const planeW = w < 520 ? 60 : 76;
         const planeH = planeW * 0.56;
         const frameIdx = Math.floor(a.time / 5) % 3;
+        const planeImg =
+          a.planeFrames[frameIdx]?.complete && a.planeFrames[frameIdx]?.naturalWidth > 0
+            ? a.planeFrames[frameIdx]
+            : a.planeFrames.find((im) => im?.complete && im?.naturalWidth > 0);
         const idleY = originY - 12 + Math.sin(a.time * 0.08) * 2.5;
         ctx.save();
         ctx.translate(originX + 18, idleY);
-        if (a.planesReady && a.planeFrames[frameIdx]) {
-          ctx.drawImage(
-            a.planeFrames[frameIdx],
-            0,
-            -planeH * 0.85,
-            planeW,
-            planeH
-          );
+        if (planeImg) {
+          ctx.drawImage(planeImg, 0, -planeH * 0.85, planeW, planeH);
         }
         ctx.restore();
       }
@@ -437,8 +425,10 @@ function BetPanelCard({
     <div className="vimaan-bet-card">
       <div className="vimaan-bet-card-head">
         <span className="vimaan-slot-badge">Bet Panel {slot}</span>
-        <label className="vimaan-auto-wrap">
+        <label className="vimaan-auto-wrap" htmlFor={`vimaan-auto-${slot}`}>
           <input
+            id={`vimaan-auto-${slot}`}
+            name={`vimaanAuto${slot}`}
             type="checkbox"
             checked={autoEnabled}
             disabled={isLocked}
@@ -446,6 +436,8 @@ function BetPanelCard({
           />
           <span>Auto Cashout</span>
           <input
+            id={`vimaan-auto-target-${slot}`}
+            name={`vimaanAutoTarget${slot}`}
             type="number"
             min="1.01"
             max="100"
@@ -470,6 +462,8 @@ function BetPanelCard({
               −
             </button>
             <input
+              id={`vimaan-amount-${slot}`}
+              name={`vimaanAmount${slot}`}
               type="number"
               min="10"
               max="100000"
