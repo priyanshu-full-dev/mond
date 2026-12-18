@@ -168,7 +168,7 @@ const SlotsPage = () => {
     const gid = String(game?.gameId || game?.id || "").trim();
     const gname = String(game?.name || "Slot Game").trim();
     navigate(
-      `/slot-lobby?gameId=${encodeURIComponent(gid)}&name=${encodeURIComponent(gname)}`
+      `/slot-lobby?gameId=${encodeURIComponent(gid)}&name=${encodeURIComponent(gname)}&from=${encodeURIComponent("/slots")}`
     );
   };
 

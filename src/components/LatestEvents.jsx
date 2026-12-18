@@ -10,12 +10,12 @@ import "./LatestEvents.css";
 
 const LOCKED_TABS = [
   // "Crash",
-  "Lottery",
+  // "Lottery",
   // "Sports",
   // "Our Casino",
   // "Live Casino",
   // "Slots",
-  "Fantasy",
+  // "Fantasy",
 ];
 
 // =========================================
@@ -127,7 +127,7 @@ export const MenuTabs = () => {
       <li className="nav-item">
         <LockedTabLink
           tabName="Lottery"
-          to="/"
+          to="/lottery"
           className="nav-link p-0"
           style={{ fontSize: "11.5px" }}
         >
@@ -163,19 +163,7 @@ export const MenuTabs = () => {
         </LockedTabLink>
       </li>
 
-      {/* =========================================
-          LIVE CASINO
-      ========================================= */}
-      <li className="nav-item">
-        <LockedTabLink
-          tabName="Live Casino"
-          to="/live-casino-list/CS/24"
-          className="nav-link p-0"
-          style={{ fontSize: "11.5px" }}
-        >
-          Live Casino
-        </LockedTabLink>
-      </li>
+      {/* LIVE CASINO hidden per requirement */}
 
       {/* =========================================
           SLOTS
@@ -197,7 +185,7 @@ export const MenuTabs = () => {
       <li className="nav-item">
         <LockedTabLink
           tabName="Fantasy"
-          to="/"
+          to="/fantasy-list"
           className="nav-link p-0"
           style={{ fontSize: "11.5px" }}
         >

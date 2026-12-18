@@ -1,8 +1,16 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUser } from "@/Context/UserProvider";
 import { launchSlotGame } from "@/services/slots";
 import "./slots.css";
+
+function getSafeReturnPath(raw) {
+  const value = String(raw || "").trim();
+  if (!value || !value.startsWith("/") || value.startsWith("//")) {
+    return "/slots";
+  }
+  return value;
+}
 
 const SlotLobby = () => {
   const [searchParams] = useSearchParams();
@@ -11,10 +19,12 @@ const SlotLobby = () => {
 
   const gameId = searchParams.get("gameId") || "";
   const gameName = searchParams.get("name") || "Slot Game";
+  const fromPath = getSafeReturnPath(searchParams.get("from"));
 
   const [launchUrl, setLaunchUrl] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [retryCount, setRetryCount] = useState(0);
+  const exitingRef = useRef(false);
 
   const syncWallet = useCallback(() => {
     if (typeof fetchUser === "function") {
@@ -23,9 +33,11 @@ const SlotLobby = () => {
   }, [fetchUser]);
 
   const goBack = useCallback(() => {
+    if (exitingRef.current) return;
+    exitingRef.current = true;
     syncWallet();
-    navigate("/slots", { replace: true });
-  }, [navigate, syncWallet]);
+    navigate(fromPath, { replace: true });
+  }, [navigate, syncWallet, fromPath]);
 
   useEffect(() => {
     if (!user?._id) {
@@ -49,18 +61,19 @@ const SlotLobby = () => {
   useEffect(() => {
     let active = true;
     if (!gameId) {
-      setErrorMsg("Game ID is missing. Please select a slot game again.");
+      setErrorMsg("Game ID is missing. Please select a game again.");
       return () => {
         active = false;
       };
     }
 
+    exitingRef.current = false;
     setErrorMsg("");
     setLaunchUrl("");
 
     launchSlotGame({
       gameId,
-      returnUrl: `${window.location.origin}/slots`,
+      returnUrl: `${window.location.origin}${fromPath}`,
     })
       .then((res) => {
         if (!active) return;
@@ -76,16 +89,16 @@ const SlotLobby = () => {
         setErrorMsg(
           err?.message ||
             err?.response?.data?.message ||
-            "Unable to launch slot game. Please try again."
+            "Unable to launch game. Please try again."
         );
       });
 
     return () => {
       active = false;
     };
-  }, [gameId, retryCount]);
+  }, [gameId, retryCount, fromPath]);
 
-  // Real-time postMessage bridge per NexoRNG Slots spec
+  // Real-time postMessage bridge + exit/back interception so NexoRNG returns straight to JSK page
   useEffect(() => {
     let expectedOrigin = "";
     if (launchUrl) {
@@ -97,7 +110,7 @@ const SlotLobby = () => {
     }
 
     const handleMessage = (e) => {
-      if (!e?.data || !e.data.type) return;
+      if (!e?.data) return;
       if (
         expectedOrigin &&
         e.origin &&
@@ -107,9 +120,28 @@ const SlotLobby = () => {
         return;
       }
 
-      const { type } = e.data;
+      const rawType =
+        typeof e.data === "string" ? e.data : e.data?.type || e.data?.action || "";
+      const type = String(rawType).toUpperCase();
+
       if (type === "NEXO_BALANCE_UPDATE" || type === "NEXO_ROUND_RESULT") {
         syncWallet();
+        return;
+      }
+
+      if (
+        type === "NEXO_EXIT" ||
+        type === "NEXO_BACK" ||
+        type === "NEXO_HOME" ||
+        type === "NEXO_CLOSE" ||
+        type === "NEXO_RETURN" ||
+        type === "EXIT" ||
+        type === "BACK" ||
+        type === "HOME" ||
+        type === "CLOSE" ||
+        type === "LOBBY"
+      ) {
+        goBack();
       }
     };
 
@@ -117,7 +149,22 @@ const SlotLobby = () => {
     return () => {
       window.removeEventListener("message", handleMessage);
     };
-  }, [launchUrl, syncWallet]);
+  }, [launchUrl, syncWallet, goBack]);
+
+  // If the iframe navigates back to our own origin (returnUrl), exit iframe to the exact JSK page
+  const handleIframeLoad = useCallback(
+    (e) => {
+      try {
+        const href = e.currentTarget?.contentWindow?.location?.href;
+        if (href && href.startsWith(window.location.origin)) {
+          goBack();
+        }
+      } catch {
+        // Cross-origin iframe while playing — ignore SecurityError
+      }
+    },
+    [goBack]
+  );
 
   return (
     <div className="slot-lobby-fullscreen">
@@ -137,7 +184,7 @@ const SlotLobby = () => {
               className="btn btn-outline-light btn-sm"
               onClick={goBack}
             >
-              Back to Slots
+              Back
             </button>
           </div>
         </div>
@@ -149,6 +196,7 @@ const SlotLobby = () => {
           title={gameName}
           allow="autoplay; fullscreen; screen-wake-lock"
           className="slot-lobby-iframe"
+          onLoad={handleIframeLoad}
         />
       ) : (
         <div className="loader-overlay">

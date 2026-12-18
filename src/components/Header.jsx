@@ -35,6 +35,9 @@ const navLinks = [
   { label: "Poker", href: "/casino-list/LC/4/21" },
   { label: "Lucky 7", href: "/casino-list/LC/4/27" },
   { label: "Slots", href: "/slots" },
+  { label: "Fantasy", href: "/fantasy-list" },
+  { label: "Crash", href: "/aviator-list" },
+  { label: "Lottery", href: "/lottery" },
 ];
 const STORAGE_URL = getEnv("VITE_API_STORAGE");
 const Logo = ({ headerLogo }) => (
