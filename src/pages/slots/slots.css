@@ -41,10 +41,11 @@
   border-radius: 0;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 12px 20px;
+  padding: 7px 14px;
+  line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
   letter-spacing: 0.2px;
@@ -68,7 +69,7 @@
   min-width: 0;
   box-sizing: border-box;
   background-color: var(--bg-primary65);
-  padding: 6px 8px;
+  padding: 4px 6px;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
@@ -93,10 +94,11 @@
   border-radius: 999px;
   background: transparent;
   color: var(--text-primary);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 7px 16px;
+  padding: 4px 12px;
+  line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
