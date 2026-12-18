@@ -37,11 +37,22 @@ function resolveSlotCardImages(game) {
   };
 }
 
+function isScratchGame(game) {
+  return (
+    /scratch/i.test(String(game?.name || "")) ||
+    /scratch/i.test(String(game?.slug || ""))
+  );
+}
+
 const SlotsPage = () => {
   const navigate = useNavigate();
   const { user } = useUser();
 
-  const [activeTab, setActiveTab] = useState("games"); // "games" | "history"
+  // Top bar: "games" | "history"
+  const [activeMainTab, setActiveMainTab] = useState("games");
+  // Second pill bar: "all" | "slot" | "scratch"
+  const [activeCategory, setActiveCategory] = useState("all");
+
   const [games, setGames] = useState([]);
   const [loadingGames, setLoadingGames] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -89,16 +100,27 @@ const SlotsPage = () => {
   };
 
   useEffect(() => {
-    if (activeTab === "history" && user?._id) {
+    if (activeMainTab === "history" && user?._id) {
       fetchRounds(1, historySearch);
     }
-  }, [activeTab, user?._id]);
+  }, [activeMainTab, user?._id]);
+
+  const categoryCounts = useMemo(() => {
+    const scratch = games.filter(isScratchGame).length;
+    return {
+      all: games.length,
+      slot: games.length - scratch,
+      scratch,
+    };
+  }, [games]);
 
   const filteredGames = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return games.filter((g) => {
       const gid = String(g?.gameId || g?.id || "").trim();
       if (!gid) return false;
+      if (activeCategory === "scratch" && !isScratchGame(g)) return false;
+      if (activeCategory === "slot" && isScratchGame(g)) return false;
       if (!q) return true;
       return (
         String(g?.name || "").toLowerCase().includes(q) ||
@@ -106,7 +128,7 @@ const SlotsPage = () => {
         gid.toLowerCase().includes(q)
       );
     });
-  }, [games, searchQuery]);
+  }, [games, searchQuery, activeCategory]);
 
   const handleGameClick = (game) => {
     if (!user?._id) {
@@ -137,60 +159,105 @@ const SlotsPage = () => {
     <div className="slots-page-wrapper">
       <MenuTabs />
 
-      <div className="slots-toolbar mt-1">
-        <div className="slots-toolbar-tabs">
+      {/* Top main tab bar (dynamic --bg-secondary / --bg-primary) */}
+      <div className="slots-main-tabs">
+        <button
+          type="button"
+          className={`slots-main-tab-btn ${activeMainTab === "games" && activeCategory === "all" ? "active" : ""}`}
+          onClick={() => {
+            setActiveMainTab("games");
+            setActiveCategory("all");
+          }}
+        >
+          Slots ({categoryCounts.all})
+        </button>
+        <button
+          type="button"
+          className={`slots-main-tab-btn ${activeMainTab === "games" && activeCategory === "scratch" ? "active" : ""}`}
+          onClick={() => {
+            setActiveMainTab("games");
+            setActiveCategory("scratch");
+          }}
+        >
+          Scratch ({categoryCounts.scratch})
+        </button>
+        {user?._id && (
           <button
             type="button"
-            className={`slots-tab-btn ${activeTab === "games" ? "active" : ""}`}
-            onClick={() => setActiveTab("games")}
+            className={`slots-main-tab-btn ${activeMainTab === "history" ? "active" : ""}`}
+            onClick={() => setActiveMainTab("history")}
           >
-            All Slots ({filteredGames.length})
+            Bet History
           </button>
-          {user?._id && (
-            <button
-              type="button"
-              className={`slots-tab-btn ${activeTab === "history" ? "active" : ""}`}
-              onClick={() => setActiveTab("history")}
-            >
-              Bet History
-            </button>
-          )}
-        </div>
+        )}
+      </div>
 
-        {activeTab === "games" ? (
-          <input
-            type="search"
-            className="form-control slots-search-input"
-            placeholder="Search slot game..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
+      {/* Second rounded-pill sub-tab bar (dynamic --bg-primary65 / --bg-primary) */}
+      <div className="slots-sub-tabs-bar">
+        {activeMainTab === "games" ? (
+          <>
+            <div className="slots-sub-tabs">
+              <button
+                type="button"
+                className={`slots-sub-tab-btn ${activeCategory === "all" ? "active" : ""}`}
+                onClick={() => setActiveCategory("all")}
+              >
+                All Games
+              </button>
+              <button
+                type="button"
+                className={`slots-sub-tab-btn ${activeCategory === "slot" ? "active" : ""}`}
+                onClick={() => setActiveCategory("slot")}
+              >
+                Slot Game
+              </button>
+              <button
+                type="button"
+                className={`slots-sub-tab-btn ${activeCategory === "scratch" ? "active" : ""}`}
+                onClick={() => setActiveCategory("scratch")}
+              >
+                Scratch Game
+              </button>
+            </div>
+            <input
+              type="search"
+              className="slots-search-input"
+              placeholder="Search game..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </>
         ) : (
           <form
-            className="d-flex gap-2"
+            className="d-flex align-items-center justify-content-between w-100 gap-2"
             onSubmit={(e) => {
               e.preventDefault();
               fetchRounds(1, historySearch);
             }}
           >
-            <input
-              type="search"
-              className="form-control slots-search-input"
-              placeholder="Search game / round ID..."
-              value={historySearch}
-              onChange={(e) => setHistorySearch(e.target.value)}
-            />
-            <button type="submit" className="btn btn-warning btn-sm fw-bold">
-              Search
-            </button>
+            <div className="slots-sub-tabs">
+              <span className="slots-sub-tab-btn active">Slot Bet History</span>
+            </div>
+            <div className="d-flex align-items-center gap-2">
+              <input
+                type="search"
+                className="slots-search-input"
+                placeholder="Search game / round ID..."
+                value={historySearch}
+                onChange={(e) => setHistorySearch(e.target.value)}
+              />
+              <button type="submit" className="slots-history-btn">
+                Search
+              </button>
+            </div>
           </form>
         )}
       </div>
 
-      {activeTab === "games" ? (
+      {activeMainTab === "games" ? (
         loadingGames ? (
           <div className="slots-grid">
-            {Array.from({ length: 12 }).map((_, idx) => (
+            {Array.from({ length: 10 }).map((_, idx) => (
               <div key={idx} className="slots-skeleton" />
             ))}
           </div>
@@ -208,12 +275,13 @@ const SlotsPage = () => {
                   key={game.gameId || game.id || idx}
                   className="slots-card"
                   onClick={() => handleGameClick(game)}
+                  title={game.name || "Slot Game"}
                   aria-label={`Play ${game.name || "Slot Game"}`}
                 >
                   <img
                     src={imgs.primary}
                     alt={game.name || "Slot Game"}
-                    loading={idx < 12 ? "eager" : "lazy"}
+                    loading={idx < 10 ? "eager" : "lazy"}
                     decoding="async"
                     onError={(e) => {
                       if (e.currentTarget.dataset.fallbackApplied) return;
@@ -224,10 +292,7 @@ const SlotsPage = () => {
                     }}
                   />
                   <div className="slots-card-play">
-                    <span>PLAY</span>
-                  </div>
-                  <div className="slots-card-overlay">
-                    {game.name || "Slot Game"}
+                    <span>Play</span>
                   </div>
                 </button>
               );
@@ -235,10 +300,10 @@ const SlotsPage = () => {
           </div>
         )
       ) : (
-        <div className="card">
+        <div className="slots-history-card card">
           <div className="card-body p-2">
             <div className="table-responsive">
-              <table className="table table-bordered table-striped mb-2">
+              <table className="table table-bordered table-striped mb-2 slots-history-table">
                 <thead>
                   <tr>
                     <th>Date</th>
@@ -269,7 +334,11 @@ const SlotsPage = () => {
                           </td>
                           <td>{row?.eventName || "Slot Game"}</td>
                           <td>
-                            <code>{row?.cresult?.roundId || row?.selected || row?.marketId}</code>
+                            <code>
+                              {row?.cresult?.roundId ||
+                                row?.selected ||
+                                row?.marketId}
+                            </code>
                           </td>
                           <td className="text-end">{betAmt.toFixed(2)}</td>
                           <td className="text-end">{winAmt.toFixed(2)}</td>
