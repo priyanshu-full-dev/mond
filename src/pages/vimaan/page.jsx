@@ -108,6 +108,11 @@ function VimaanCanvas({
 
     resize();
     window.addEventListener("resize", resize);
+    let ro;
+    if (typeof ResizeObserver !== "undefined" && containerRef.current) {
+      ro = new ResizeObserver(resize);
+      ro.observe(containerRef.current);
+    }
 
     const draw = () => {
       if (!containerRef.current) {
@@ -291,6 +296,7 @@ function VimaanCanvas({
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
+      if (ro) ro.disconnect();
     };
   }, []);
 

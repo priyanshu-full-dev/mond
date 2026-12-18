@@ -1,4 +1,7 @@
 .vimaan-page {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   min-height: calc(100dvh - 56px);
   background: #0e0e0e;
   color: #bbbfc5;
@@ -7,6 +10,12 @@
   max-width: 1480px;
   margin: 0 auto;
   overflow-x: hidden;
+}
+
+.vimaan-page *,
+.vimaan-page *::before,
+.vimaan-page *::after {
+  box-sizing: border-box;
 }
 
 .vimaan-topbar {
@@ -196,6 +205,8 @@
 
 /* Main Grid Layout */
 .vimaan-layout {
+  width: 100%;
+  min-width: 0;
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
   gap: 10px;
@@ -522,6 +533,8 @@
 
 /* Live Bets Sidebar */
 .vimaan-bets-panel {
+  width: 100%;
+  min-width: 0;
   background: #1b1c1d;
   border: 1px solid #2e3034;
   border-radius: 12px;
