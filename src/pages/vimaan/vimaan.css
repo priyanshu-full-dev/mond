@@ -1,0 +1,678 @@
+.vimaan-page {
+  min-height: calc(100dvh - 56px);
+  background: #0e0e0e;
+  color: #bbbfc5;
+  font-family: "Inter", "Roboto Condensed", system-ui, -apple-system, sans-serif;
+  padding: 8px 10px 24px;
+  max-width: 1480px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+.vimaan-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #1b1c1d;
+  border: 1px solid #2b2d30;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.vimaan-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vimaan-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2b2d30;
+  color: #ffffff;
+  border: 1px solid #414148;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.vimaan-back-btn:hover {
+  background: #3a3d42;
+}
+
+.vimaan-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.vimaan-brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e50539;
+  box-shadow: 0 0 8px rgba(229, 5, 57, 0.85);
+}
+
+.vimaan-wallet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #111315;
+  border: 1px solid #30343a;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: #d6d9df;
+}
+
+.vimaan-wallet-pill strong {
+  color: #28a745;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* History Bar */
+.vimaan-history-wrap {
+  position: relative;
+  margin-bottom: 8px;
+  z-index: 20;
+}
+
+.vimaan-history-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #161719;
+  border: 1px solid #26282c;
+  border-radius: 10px;
+  padding: 6px 10px;
+  min-height: 36px;
+}
+
+.vimaan-history-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.vimaan-history-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.vimaan-pill {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vimaan-pill--blue {
+  color: #34b4ff;
+}
+
+.vimaan-pill--purple {
+  color: #913ef8;
+}
+
+.vimaan-pill--pink {
+  color: #c017b4;
+}
+
+.vimaan-history-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  background: #1b1c1d;
+  border: 1px solid #414148;
+  color: #e50539;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.vimaan-history-modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #252830;
+  border: 1px solid #3c4048;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  z-index: 30;
+}
+
+.vimaan-history-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  background: #1b1c1d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #eeeeee;
+  text-transform: uppercase;
+}
+
+.vimaan-history-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 12px;
+}
+
+.vimaan-history-grid .vimaan-pill {
+  text-align: center;
+  background: #0e1115;
+  padding: 4px 4px;
+  font-size: 11px;
+}
+
+/* Main Grid Layout */
+.vimaan-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+/* Canvas Area */
+.vimaan-stage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vimaan-canvas-card {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0d12;
+  border: 1px solid #2b2d30;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65);
+}
+
+.vimaan-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vimaan-center-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding: 16px;
+  text-align: center;
+}
+
+.vimaan-waiting-label {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  margin-bottom: 12px;
+}
+
+.vimaan-progress-track {
+  width: 220px;
+  max-width: 75%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.vimaan-progress-fill {
+  height: 100%;
+  background: #e50539;
+  border-radius: 999px;
+  transition: width 0.06s linear;
+}
+
+.vimaan-countdown-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: #d6d9df;
+  font-variant-numeric: tabular-nums;
+}
+
+.vimaan-multiplier-text {
+  font-size: clamp(44px, 7vw, 76px);
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+}
+
+.vimaan-multiplier-text--crashed {
+  color: #e50539;
+  text-shadow: 0 0 24px rgba(229, 5, 57, 0.55);
+}
+
+.vimaan-flew-away {
+  font-size: 19px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.vimaan-toast-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #123524;
+  border: 1px solid #28a745;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 15;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.vimaan-toast-banner--win .vimaan-toast-amt {
+  color: #4ade80;
+}
+
+/* Betting Panels */
+.vimaan-bet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vimaan-bet-card {
+  background: #1b1c1d;
+  border: 1px solid #2e3034;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vimaan-bet-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vimaan-slot-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+}
+
+.vimaan-auto-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #d1d5db;
+}
+
+.vimaan-auto-input {
+  width: 60px;
+  background: #0e1013;
+  border: 1px solid #3a3d42;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.vimaan-auto-input:disabled {
+  opacity: 0.45;
+}
+
+.vimaan-bet-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.vimaan-amount-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vimaan-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0b0c0e;
+  border: 1px solid #383b40;
+  border-radius: 999px;
+  padding: 3px 6px;
+}
+
+.vimaan-stepper-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid #414148;
+  background: #1f2125;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.vimaan-stepper-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.vimaan-amount-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.vimaan-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.vimaan-preset-btn {
+  background: #141619;
+  border: 1px solid #2e3238;
+  color: #cbd5e1;
+  border-radius: 6px;
+  padding: 4px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.vimaan-preset-btn:hover:not(:disabled) {
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.vimaan-preset-btn.active {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.vimaan-preset-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vimaan-action-btn {
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 8px;
+  text-transform: uppercase;
+  transition: transform 0.1s ease, filter 0.15s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.vimaan-action-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.vimaan-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.vimaan-action-btn--bet {
+  background: linear-gradient(180deg, #28a909 0%, #1d8105 100%);
+  border: 1px solid #48d126;
+}
+
+.vimaan-action-btn--cancel {
+  background: linear-gradient(180deg, #d82739 0%, #a51423 100%);
+  border: 1px solid #ff5f6d;
+}
+
+.vimaan-action-btn--cashout {
+  background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  border: 1px solid #fde68a;
+  color: #111827;
+}
+
+.vimaan-action-label {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.vimaan-action-sub {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.95;
+}
+
+/* Live Bets Sidebar */
+.vimaan-bets-panel {
+  background: #1b1c1d;
+  border: 1px solid #2e3034;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 540px;
+}
+
+.vimaan-bets-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: #111214;
+  padding: 6px;
+}
+
+.vimaan-bets-tab {
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.vimaan-bets-tab.active {
+  background: #2c2f36;
+  color: #ffffff;
+}
+
+.vimaan-bets-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid #2b2d30;
+  font-size: 12px;
+}
+
+.vimaan-bets-summary span {
+  color: #9ca3af;
+}
+
+.vimaan-bets-summary strong {
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.vimaan-bets-head {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 0.7fr 0.9fr;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8b929d;
+  border-bottom: 1px solid #26282c;
+}
+
+.vimaan-bets-list {
+  overflow-y: auto;
+  flex: 1;
+  padding: 4px 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vimaan-bet-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 0.7fr 0.9fr;
+  align-items: center;
+  padding: 5px 6px;
+  border-radius: 6px;
+  background: #141517;
+  font-size: 11px;
+  color: #d1d5db;
+  font-variant-numeric: tabular-nums;
+}
+
+.vimaan-bet-row--won {
+  background: rgba(24, 121, 78, 0.28);
+  border: 1px solid rgba(40, 167, 69, 0.45);
+  color: #ffffff;
+}
+
+.vimaan-bet-row--me {
+  border-left: 3px solid #3b82f6;
+}
+
+.vimaan-bet-row--lost {
+  background: rgba(229, 5, 57, 0.14);
+}
+
+.vimaan-bet-mult {
+  font-weight: 700;
+  color: #913ef8;
+}
+
+.vimaan-bet-win {
+  text-align: right;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+.vimaan-bet-loss {
+  text-align: right;
+  font-weight: 700;
+  color: #f87171;
+}
+
+.vimaan-empty {
+  text-align: center;
+  color: #8b929d;
+  font-size: 12px;
+  padding: 28px 12px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .vimaan-layout {
+    grid-template-columns: 1fr;
+  }
+  .vimaan-stage-col {
+    order: 1;
+  }
+  .vimaan-bets-panel {
+    order: 2;
+    max-height: 360px;
+  }
+  .vimaan-canvas-card {
+    height: 250px;
+  }
+}
+
+@media (max-width: 640px) {
+  .vimaan-page {
+    padding: 6px 6px 20px;
+  }
+  .vimaan-bet-grid {
+    grid-template-columns: 1fr;
+  }
+  .vimaan-bet-controls {
+    grid-template-columns: minmax(0, 1fr) 118px;
+  }
+  .vimaan-history-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .vimaan-canvas-card {
+    height: 215px;
+  }
+}

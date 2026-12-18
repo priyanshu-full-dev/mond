@@ -3,7 +3,6 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUser } from "@/Context/UserProvider";
 import { launchSlotGame } from "@/services/slots";
 import { launchVirtualCasinoGame } from "@/services/virtualCasino";
-import { launchVimaanGame } from "@/services/vimaan";
 import "./slots.css";
 
 function getSafeReturnPath(raw) {
@@ -63,6 +62,12 @@ const SlotLobby = () => {
 
   useEffect(() => {
     let active = true;
+    if (provider === "vimaan") {
+      navigate("/vimaan", { replace: true });
+      return () => {
+        active = false;
+      };
+    }
     if (!gameId) {
       setErrorMsg("Game ID is missing. Please select a game again.");
       return () => {
@@ -75,11 +80,7 @@ const SlotLobby = () => {
     setLaunchUrl("");
 
     const launcher =
-      provider === "vimaan"
-        ? launchVimaanGame
-        : provider === "nexorng"
-        ? launchVirtualCasinoGame
-        : launchSlotGame;
+      provider === "nexorng" ? launchVirtualCasinoGame : launchSlotGame;
 
     launcher({
       gameId,
