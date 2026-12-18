@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUser } from "@/Context/UserProvider";
 import { launchSlotGame } from "@/services/slots";
+import { launchVirtualCasinoGame } from "@/services/virtualCasino";
 import "./slots.css";
 
 function getSafeReturnPath(raw) {
@@ -18,7 +19,8 @@ const SlotLobby = () => {
   const { user, fetchUser } = useUser();
 
   const gameId = searchParams.get("gameId") || "";
-  const gameName = searchParams.get("name") || "Slot Game";
+  const gameName = searchParams.get("name") || "Game";
+  const provider = searchParams.get("provider") || "slots";
   const fromPath = getSafeReturnPath(searchParams.get("from"));
 
   const [launchUrl, setLaunchUrl] = useState("");
@@ -71,7 +73,10 @@ const SlotLobby = () => {
     setErrorMsg("");
     setLaunchUrl("");
 
-    launchSlotGame({
+    const launcher =
+      provider === "nexorng" ? launchVirtualCasinoGame : launchSlotGame;
+
+    launcher({
       gameId,
       returnUrl: `${window.location.origin}${fromPath}`,
     })
@@ -96,7 +101,7 @@ const SlotLobby = () => {
     return () => {
       active = false;
     };
-  }, [gameId, retryCount, fromPath]);
+  }, [gameId, retryCount, fromPath, provider]);
 
   // Real-time postMessage bridge + exit/back interception so NexoRNG returns straight to JSK page
   useEffect(() => {
@@ -115,7 +120,8 @@ const SlotLobby = () => {
         expectedOrigin &&
         e.origin &&
         e.origin !== expectedOrigin &&
-        e.origin !== "https://slots.igambliglobal.us"
+        e.origin !== "https://slots.igambliglobal.us" &&
+        e.origin !== "https://launch.nexorng.cc"
       ) {
         return;
       }

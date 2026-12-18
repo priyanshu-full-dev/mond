@@ -231,8 +231,8 @@ const AccountStatement = () => {
                                 if (item?.isSynthetic) return;
                                 setIsLoading(true);
                                 if (
-                                  item?.bets?.[0]?.gType === "slots" ||
-                                  item?.bets?.[0]?.etid === "SLOTS"
+                                  ["slots", "nexorng"].includes(item?.bets?.[0]?.gType) ||
+                                  ["SLOTS", "NEXORNG"].includes(item?.bets?.[0]?.etid)
                                 ) {
                                   const firstBet = item.bets[0];
                                   setShowBottomResult({
