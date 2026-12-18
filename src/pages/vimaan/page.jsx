@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
 import { useUser } from "@/Context/UserProvider";
 import { showToast } from "@/libs/toast-utilis";
 import {
@@ -523,7 +522,6 @@ function BetPanelCard({
 }
 
 export default function VimaanPage() {
-  const navigate = useNavigate();
   const { user, fetchUser } = useUser();
 
   const [gameState, setGameState] = useState("WAITING");
@@ -716,35 +714,8 @@ export default function VimaanPage() {
     }
   };
 
-  const displayBalance =
-    wallet?.spendableBalance ??
-    Math.max(0, Number(user?.balance || 0) + Math.min(0, Number(user?.exp || 0)));
-
   return (
     <div className="vimaan-page">
-      {/* Top Bar */}
-      <div className="vimaan-topbar">
-        <div className="vimaan-topbar-left">
-          <button
-            type="button"
-            className="vimaan-back-btn"
-            onClick={() => navigate("/aviator-list")}
-          >
-            <i className="fas fa-arrow-left" />
-            <span>Back</span>
-          </button>
-          <div className="vimaan-brand">
-            <span className="vimaan-brand-dot" />
-            <span>VIMAAN</span>
-          </div>
-        </div>
-
-        <div className="vimaan-wallet-pill">
-          <span>Balance</span>
-          <strong>₹{formatMoney(displayBalance)}</strong>
-        </div>
-      </div>
-
       {/* Round History Bar */}
       <div className="vimaan-history-wrap">
         <div className="vimaan-history-bar">
