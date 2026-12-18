@@ -22,6 +22,7 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  height: 48px;
   box-sizing: border-box;
   background-color: var(--bg-secondary);
   overflow-x: auto;
@@ -37,15 +38,18 @@
 
 .slots-main-tab-btn {
   flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: 48px;
   border: 0;
   border-radius: 0;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 7px 14px;
-  line-height: 1.2;
+  padding: 0 16px;
+  line-height: 1;
   white-space: nowrap;
   cursor: pointer;
   letter-spacing: 0.2px;
@@ -63,13 +67,15 @@
 
 /* Second sub-tab bar — lighter dynamic primary tint with rounded pill tabs */
 .slots-sub-tabs-bar {
-  display: block;
+  display: flex;
+  align-items: center;
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  height: 38px;
   box-sizing: border-box;
   background-color: var(--bg-primary65);
-  padding: 4px 6px;
+  padding: 0 6px;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
@@ -90,6 +96,9 @@
 
 .slots-sub-tab-btn {
   flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: 28px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -97,8 +106,8 @@
   font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
-  padding: 4px 12px;
-  line-height: 1.2;
+  padding: 0 12px;
+  line-height: 1;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
