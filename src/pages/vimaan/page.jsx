@@ -34,27 +34,28 @@ function formatMoney(v) {
 
 function VimaanCanvas({
   gameState,
-  liveMultiplier,
-  waitingRemainingSec,
-  waitingTotalSec,
   crashPoint,
+  timingRef,
   cashoutBanner,
   onDismissBanner,
 }) {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
+  const multiplierTextRef = useRef(null);
+  const progressFillRef = useRef(null);
+  const countdownTextRef = useRef(null);
   const stateRef = useRef({
     gameState,
-    liveMultiplier,
     crashPoint,
   });
 
   useEffect(() => {
-    stateRef.current = { gameState, liveMultiplier, crashPoint };
-  }, [gameState, liveMultiplier, crashPoint]);
+    stateRef.current = { gameState, crashPoint };
+  }, [gameState, crashPoint]);
 
   const animRef = useRef({
     time: 0,
+    lastFrameMs: 0,
     angle: 0,
     flyAway: 0,
     glow: 0,
@@ -114,17 +115,45 @@ function VimaanCanvas({
       ro.observe(containerRef.current);
     }
 
-    const draw = () => {
+    const draw = (nowMs) => {
       if (!containerRef.current) {
         rafId = requestAnimationFrame(draw);
         return;
       }
       const w = containerRef.current.clientWidth;
       const h = containerRef.current.clientHeight;
-      const { gameState: gs, liveMultiplier: mult } = stateRef.current;
+      const t = timingRef.current;
+      const gs = t.state || stateRef.current.gameState;
+      const estServerNow = Date.now() + t.serverOffsetMs;
       const a = animRef.current;
 
-      a.time += 1;
+      const dt = a.lastFrameMs ? Math.min(0.05, (nowMs - a.lastFrameMs) / 1000) : 0.016;
+      a.lastFrameMs = nowMs;
+      a.time += dt * 60;
+
+      // Authoritative 60fps elapsed time, multiplier & waiting countdown
+      let mult = 1.0;
+      let elapsedFlightSec = 0;
+      if (gs === "FLYING" && t.flightStartTime > 0) {
+        elapsedFlightSec = Math.max(0, (estServerNow - t.flightStartTime) / 1000);
+        mult = Math.max(1.0, multiplierFromElapsedSec(elapsedFlightSec));
+        if (multiplierTextRef.current) {
+          multiplierTextRef.current.textContent = `${mult.toFixed(2)}x`;
+        }
+      } else if (gs === "WAITING" && t.waitingEndsAt > 0) {
+        const remSec = Math.max(0, (t.waitingEndsAt - estServerNow) / 1000);
+        const totalSec = Math.max(0.1, Number(t.waitingTotalSec || 7));
+        const pct = Math.max(0, Math.min(100, (remSec / totalSec) * 100));
+        if (progressFillRef.current) {
+          progressFillRef.current.style.width = `${pct.toFixed(2)}%`;
+        }
+        if (countdownTextRef.current) {
+          countdownTextRef.current.textContent = `Starting in ${remSec.toFixed(1)}s`;
+        }
+      } else if (gs === "CRASHED") {
+        mult = Number(t.crashPoint || stateRef.current.crashPoint || 1);
+      }
+
       if (gs !== a.lastState) {
         if (gs === "WAITING") {
           a.flyAway = 0;
@@ -144,9 +173,9 @@ function VimaanCanvas({
 
       // 2. Rotating sunburst rays
       if (gs === "FLYING") {
-        a.angle += 0.0028;
+        a.angle += dt * 0.16;
       } else {
-        a.angle += 0.0007;
+        a.angle += dt * 0.04;
       }
       if (a.circleReady && a.circleImg) {
         ctx.save();
@@ -160,7 +189,7 @@ function VimaanCanvas({
 
       // 3. Ambient glow (blue < 2x, purple >= 2x)
       const targetGlow = mult >= 2 ? 1 : 0;
-      a.glow += (targetGlow - a.glow) * 0.04;
+      a.glow += (targetGlow - a.glow) * Math.min(1, dt * 3);
       const grad = ctx.createRadialGradient(
         w * 0.42,
         h * 0.56,
@@ -190,19 +219,35 @@ function VimaanCanvas({
       ctx.lineTo(w - 14, h - padBottom);
       ctx.stroke();
 
-      // 5. Curve + Plane during FLYING
+      // 5. Curve + Plane during FLYING (smooth time-based takeoff + cruise bob)
       const originX = padLeft;
       const originY = h - padBottom;
 
       if (gs === "FLYING") {
-        const norm = Math.min(1, Math.log(Math.max(1, mult)) / Math.log(12));
-        const bobX = Math.sin(a.time * 0.04) * 6;
-        const bobY = Math.cos(a.time * 0.055) * 6;
-        const endX = originX + (w - padLeft - 76) * (0.14 + 0.76 * norm) + bobX;
-        const endY =
-          originY - (h - padBottom - 56) * (0.12 + 0.72 * Math.pow(norm, 0.85)) + bobY;
-        const cpX = originX + (endX - originX) * 0.56;
-        const cpY = originY - (originY - endY) * 0.08;
+        const maxFlightX = w - padLeft - (w < 520 ? 58 : 76);
+        const maxFlightY = h - padBottom - (h < 250 ? 44 : 56);
+        const climbProgress = Math.min(1, 1 - Math.exp(-elapsedFlightSec * 0.42));
+        const cruiseWaveX =
+          elapsedFlightSec > 2.2
+            ? Math.sin((elapsedFlightSec - 2.2) * 1.15) * (w < 520 ? 8 : 14)
+            : 0;
+        const cruiseWaveY =
+          elapsedFlightSec > 2.2
+            ? Math.cos((elapsedFlightSec - 2.2) * 1.45) * (h < 250 ? 7 : 12)
+            : 0;
+        const endX = Math.max(
+          originX + 16,
+          Math.min(w - 30, originX + maxFlightX * (0.04 + 0.82 * climbProgress) + cruiseWaveX)
+        );
+        const endY = Math.max(
+          28,
+          Math.min(
+            originY - 12,
+            originY - maxFlightY * (0.03 + 0.78 * Math.pow(climbProgress, 0.92)) + cruiseWaveY
+          )
+        );
+        const cpX = originX + (endX - originX) * 0.58;
+        const cpY = originY - (originY - endY) * 0.06;
 
         a.lastX = endX;
         a.lastY = endY;
@@ -300,11 +345,6 @@ function VimaanCanvas({
     };
   }, []);
 
-  const progressPct =
-    waitingTotalSec > 0
-      ? Math.max(0, Math.min(100, (waitingRemainingSec / waitingTotalSec) * 100))
-      : 0;
-
   return (
     <div ref={containerRef} className="vimaan-canvas-card">
       <canvas ref={canvasRef} className="vimaan-canvas" />
@@ -329,19 +369,20 @@ function VimaanCanvas({
             <div className="vimaan-waiting-label">Waiting For Next Round</div>
             <div className="vimaan-progress-track">
               <div
+                ref={progressFillRef}
                 className="vimaan-progress-fill"
-                style={{ width: `${progressPct.toFixed(1)}%` }}
+                style={{ width: "100%" }}
               />
             </div>
-            <div className="vimaan-countdown-text">
-              Starting in {Number(waitingRemainingSec || 0).toFixed(1)}s
+            <div ref={countdownTextRef} className="vimaan-countdown-text">
+              Starting...
             </div>
           </>
         )}
 
         {gameState === "FLYING" && (
-          <div className="vimaan-multiplier-text">
-            {Number(liveMultiplier || 1).toFixed(2)}x
+          <div ref={multiplierTextRef} className="vimaan-multiplier-text">
+            1.00x
           </div>
         )}
 
@@ -349,7 +390,7 @@ function VimaanCanvas({
           <>
             <div className="vimaan-flew-away">Flew Away!</div>
             <div className="vimaan-multiplier-text vimaan-multiplier-text--crashed">
-              {Number(crashPoint || liveMultiplier || 1).toFixed(2)}x
+              {Number(crashPoint || 1).toFixed(2)}x
             </div>
           </>
         )}
@@ -526,8 +567,6 @@ export default function VimaanPage() {
 
   const [gameState, setGameState] = useState("WAITING");
   const [liveMultiplier, setLiveMultiplier] = useState(1.0);
-  const [waitingRemainingSec, setWaitingRemainingSec] = useState(7);
-  const [waitingTotalSec, setWaitingTotalSec] = useState(7);
   const [crashPoint, setCrashPoint] = useState(null);
   const [history, setHistory] = useState([]);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -541,12 +580,15 @@ export default function VimaanPage() {
   const [betsTab, setBetsTab] = useState("all");
   const [myBets, setMyBets] = useState([]);
 
-  // Sync timing refs for smooth 60fps local multiplier extrapolation
+  // Sync timing refs for smooth 60fps zero-re-render canvas + timer updates
   const timingRef = useRef({
     state: "WAITING",
     serverOffsetMs: 0,
+    lastServerTime: 0,
     flightStartTime: 0,
     waitingEndsAt: 0,
+    waitingTotalSec: 7,
+    crashPoint: null,
     lastRoundId: null,
   });
 
@@ -562,27 +604,44 @@ export default function VimaanPage() {
   }, []);
 
   const syncState = useCallback(async () => {
+    const reqSentAt = Date.now();
     try {
       const res = await getVimaanState();
       const d = res?.data;
       if (!d) return;
 
-      const offset = Number(d.serverTime || Date.now()) - Date.now();
+      const reqRecvAt = Date.now();
+      const serverTime = Number(d.serverTime || reqRecvAt);
+
+      // Strictly ignore stale/out-of-order HTTP responses
+      if (serverTime < timingRef.current.lastServerTime) {
+        return;
+      }
+      timingRef.current.lastServerTime = serverTime;
+
+      // Half-RTT NTP clock compensation for accurate countdown & flight start
+      const rtt = Math.max(0, Math.min(2000, reqRecvAt - reqSentAt));
+      const estimatedServerNowAtRecv = serverTime + rtt / 2;
+      const offset = estimatedServerNowAtRecv - reqRecvAt;
+
       timingRef.current.serverOffsetMs = offset;
       timingRef.current.state = d.state;
       timingRef.current.flightStartTime = Number(d.flightStartTime || 0);
+      timingRef.current.waitingTotalSec = Number(d.waitingTotalSec || 7);
       timingRef.current.waitingEndsAt =
-        Number(d.serverTime || Date.now()) + Number(d.waitingRemainingSec || 0) * 1000;
+        d.state === "WAITING"
+          ? Number(
+              d.waitingEndsAt ||
+                serverTime + Number(d.waitingRemainingSec || 0) * 1000
+            )
+          : 0;
+      timingRef.current.crashPoint = d.crashPoint ?? null;
 
       setGameState(d.state);
-      setWaitingTotalSec(Number(d.waitingTotalSec || 7));
-      setWaitingRemainingSec(Number(d.waitingRemainingSec || 0));
       setCrashPoint(d.crashPoint ?? null);
-      if (d.state === "FLYING") {
-        setLiveMultiplier(Number(d.multiplier || 1));
-      } else if (d.state === "CRASHED") {
+      if (d.state === "CRASHED") {
         setLiveMultiplier(Number(d.crashPoint || d.multiplier || 1));
-      } else {
+      } else if (d.state === "WAITING") {
         setLiveMultiplier(1.0);
       }
       if (Array.isArray(d.history)) setHistory(d.history);
@@ -601,31 +660,35 @@ export default function VimaanPage() {
     }
   }, [refreshMyBets, user?._id]);
 
-  // Poll backend state every 450ms
+  // Non-overlapping recursive polling (prevents race conditions & jumping timer)
   useEffect(() => {
-    syncState();
-    const interval = setInterval(syncState, 450);
-    return () => clearInterval(interval);
+    let cancelled = false;
+    let timerId = null;
+    const poll = async () => {
+      await syncState();
+      if (!cancelled) {
+        timerId = setTimeout(poll, 350);
+      }
+    };
+    poll();
+    return () => {
+      cancelled = true;
+      if (timerId) clearTimeout(timerId);
+    };
   }, [syncState]);
 
-  // Smooth 60fps local multiplier / countdown interpolation
+  // Lightweight 100ms multiplier ticker for Bet Panel live Cash Out button ONLY
   useEffect(() => {
-    let rafId;
-    const loop = () => {
+    const interval = setInterval(() => {
       const t = timingRef.current;
-      const estServerNow = Date.now() + t.serverOffsetMs;
       if (t.state === "FLYING" && t.flightStartTime > 0) {
+        const estServerNow = Date.now() + t.serverOffsetMs;
         const elapsedSec = Math.max(0, (estServerNow - t.flightStartTime) / 1000);
         const calc = multiplierFromElapsedSec(elapsedSec);
         setLiveMultiplier(Math.max(1.0, Math.round(calc * 100) / 100));
-      } else if (t.state === "WAITING" && t.waitingEndsAt > 0) {
-        const rem = Math.max(0, (t.waitingEndsAt - estServerNow) / 1000);
-        setWaitingRemainingSec(rem);
       }
-      rafId = requestAnimationFrame(loop);
-    };
-    rafId = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(rafId);
+    }, 100);
+    return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
@@ -884,10 +947,8 @@ export default function VimaanPage() {
         <div className="vimaan-stage-col">
           <VimaanCanvas
             gameState={gameState}
-            liveMultiplier={liveMultiplier}
-            waitingRemainingSec={waitingRemainingSec}
-            waitingTotalSec={waitingTotalSec}
             crashPoint={crashPoint}
+            timingRef={timingRef}
             cashoutBanner={cashoutBanner}
             onDismissBanner={() => setCashoutBanner(null)}
           />
