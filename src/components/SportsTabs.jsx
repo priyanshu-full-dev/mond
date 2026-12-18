@@ -217,17 +217,18 @@ const SportsTabs = ({ id }) => {
     }
   };
 
-  const handleGameClick = (e, item) => {
-    if (item?.iscc !== 0 && item?.iscc !== 4) {
-      e.preventDefault();
-
-      e.stopPropagation();
-
-      showToast.error("Locked by admin");
-
-      return;
-    }
+  const getGameRoute = (item) => {
+    const iscc = Number(item?.iscc || 0);
+    const prefix =
+      iscc === 1
+        ? "cricketv"
+        : iscc === 2
+        ? "virtual-cricket"
+        : "game-details";
+    return `/${prefix}/${item?.etid}/${item?.gmid}`;
   };
+
+  const handleGameClick = () => {};
 
   const columns = ["Game", "1", "X", "2"];
 
@@ -281,21 +282,17 @@ const SportsTabs = ({ id }) => {
           (section) => section?.sno === 3,
         );
 
-        const isLocked = item?.iscc !== 0 && item?.iscc !== 4;
-
         return {
           Game: (
             <div className="d-flex justify-content-space-between w-100">
               <Link
-                to={
-                  isLocked ? "#" : `/game-details/${item?.etid}/${item?.gmid}`
-                }
+                to={getGameRoute(item)}
                 state={{
                   ename: item?.ename,
 
                   stime: item?.stime,
                 }}
-                onClick={(e) => handleGameClick(e, item)}
+                onClick={handleGameClick}
                 className="w-100 table-text-details bet-nation-name-text"
               >
                 <span className="responsive-bold">{item?.ename}</span>
