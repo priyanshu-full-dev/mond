@@ -29,6 +29,8 @@ const CricketTVPage = lazy(() => import("./pages/cricketv/page"));
 const CasinoPage = lazy(() => import("./pages/casino/page"));
 const AllSportPage = lazy(() => import("./pages/all-sports/page"));
 const CasinoListPage = lazy(() => import("./pages/casino-list/page"));
+const SlotsPage = lazy(() => import("./pages/slots/page"));
+const SlotLobby = lazy(() => import("./pages/slots/SlotLobby"));
 const DepositPage = lazy(() => import("./pages/deposit/page"));
 const WithdrawPage = lazy(() => import("./pages/withdraw/page"));
 const PaymentIMPSPage = lazy(() => import("./pages/Payment/IMPSPayment/page"));
@@ -73,10 +75,21 @@ const routes = [
     element: <CasinoListPage />,
     private: false,
   },
-   {
+  {
     path: "/aviator-list",
     element: <AviatorList />,
     private: false,
+  },
+  {
+    path: "/slots",
+    element: <SlotsPage />,
+    private: false,
+  },
+  {
+    path: "/slot-lobby",
+    element: <SlotLobby />,
+    private: true,
+    role: ["user", "demo"],
   },
   {
     path: "/account-statement",

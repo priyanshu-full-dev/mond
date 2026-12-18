@@ -230,7 +230,28 @@ const AccountStatement = () => {
                               try {
                                 if (item?.isSynthetic) return;
                                 setIsLoading(true);
-                                if (item?.bets?.[0]?.subType) {
+                                if (
+                                  item?.bets?.[0]?.gType === "slots" ||
+                                  item?.bets?.[0]?.etid === "SLOTS"
+                                ) {
+                                  const firstBet = item.bets[0];
+                                  setShowBottomResult({
+                                    isShow: true,
+                                    record: {
+                                      t1: {
+                                        rid: firstBet?.cresult?.roundId || item?.marketId,
+                                        ename: firstBet?.eventName || "Slot Game",
+                                        mtime: moment(firstBet?.updatedAt || firstBet?.createdAt).format(
+                                          "MM/DD/YYYY h:mm:ss A",
+                                        ),
+                                        win: firstBet?.winner || "",
+                                      },
+                                    },
+                                    gtype: "slots",
+                                    bets: item?.bets,
+                                    profit: item?.totalProfit,
+                                  });
+                                } else if (item?.bets?.[0]?.subType) {
                                   const response =
                                     await lastCasinoResultRequest({
                                       gmid: 0,
@@ -290,7 +311,10 @@ const AccountStatement = () => {
                             <td>
                               {item?.isSynthetic
                                 ? item?.remarks
-                                : `${item?.bets?.[0]?.eventName} | R.No: ${item?.bets?.[0]?.marketId}`}
+                                : `${item?.bets?.[0]?.eventName} | R.No: ${
+                                    item?.bets?.[0]?.cresult?.roundId ||
+                                    item?.bets?.[0]?.marketId
+                                  }`}
                             </td>
                           </tr>
                         ))

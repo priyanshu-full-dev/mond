@@ -183,7 +183,7 @@ export const MenuTabs = () => {
       <li className="nav-item">
         <LockedTabLink
           tabName="Slots"
-          to="/"
+          to="/slots"
           className="nav-link p-0"
           style={{ fontSize: "11.5px" }}
         >

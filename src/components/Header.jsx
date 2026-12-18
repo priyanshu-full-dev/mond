@@ -34,6 +34,7 @@ const navLinks = [
   { label: "Teenpatti", href: "/casino-list/LC/4/20" },
   { label: "Poker", href: "/casino-list/LC/4/21" },
   { label: "Lucky 7", href: "/casino-list/LC/4/27" },
+  { label: "Slots", href: "/slots" },
 ];
 const STORAGE_URL = getEnv("VITE_API_STORAGE");
 const Logo = ({ headerLogo }) => (
