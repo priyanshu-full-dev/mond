@@ -6,7 +6,23 @@ import { showToast } from "@/libs/toast-utilis";
 import { getVirtualCasinoGames } from "@/services/virtualCasino";
 import "../slots/slots.css";
 
-function getCardUrls(code) {
+const AVIATOR_IMAGE = "https://sitethemedata.com/casino_icons/other/aviator/1.jpg";
+
+function isVimaanGame(game) {
+  const code = String(game?.code || "").toLowerCase();
+  const id = String(game?.id || "").trim();
+  const name = String(game?.name || "").toLowerCase();
+  return code === "vimaanlive" || id === "88.0034" || name.includes("vimaan");
+}
+
+function getCardUrls(game) {
+  if (isVimaanGame(game)) {
+    return {
+      primary: AVIATOR_IMAGE,
+      fallback: "https://launch.nexorng.com/cards/vimaanlive/thumb-anim.webp",
+    };
+  }
+  const code = game?.code || game?.id;
   return {
     primary: `https://launch.nexorng.com/cards/${code}/thumb-anim.webp`,
     fallback: `https://launch.nexorng.cc/cards/${code}/thumb-anim.webp`,
@@ -26,7 +42,14 @@ export default function AviatorListPage() {
       try {
         setLoading(true);
         const { games: list } = await getVirtualCasinoGames(["crash"]);
-        if (active) setGames(Array.isArray(list) ? list : []);
+        const arr = Array.isArray(list) ? [...list] : [];
+        const hasVimaan = arr.some(isVimaanGame);
+        if (!hasVimaan) {
+          arr.unshift({ id: "88.0034", code: "vimaanlive", name: "Vimaan", category: "crash" });
+        } else {
+          arr.sort((a, b) => (isVimaanGame(b) ? 1 : 0) - (isVimaanGame(a) ? 1 : 0));
+        }
+        if (active) setGames(arr);
       } catch (err) {
         console.error("Failed to load NexoRNG crash games:", err);
         if (active) showToast.error("Unable to load crash games right now.");
@@ -89,7 +112,7 @@ export default function AviatorListPage() {
         <div className="slots-grid">
           {games.map((game, idx) => {
             const code = game?.code || game?.id;
-            const urls = getCardUrls(code);
+            const urls = getCardUrls(game);
             return (
               <button
                 type="button"

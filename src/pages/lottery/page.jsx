@@ -1,9 +1,10 @@
 import React from "react";
 import { MenuTabs } from "@/components/LatestEvents";
+import "../slots/slots.css";
 
 const LotteryPage = () => {
   return (
-    <div style={{ minHeight: "60vh", backgroundColor: "var(--bg-body)" }}>
+    <div className="slots-page-wrapper">
       <MenuTabs />
     </div>
   );

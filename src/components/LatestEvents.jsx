@@ -2,7 +2,7 @@
 
 
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import { showToast } from "@/libs/toast-utilis";
 import "./LatestEvents.css";
@@ -80,6 +80,14 @@ const LatestEventItem = ({
 // MENU TABS
 // =========================================
 export const MenuTabs = () => {
+  const { pathname } = useLocation();
+  const isCrash = pathname.startsWith("/aviator-list");
+  const isLottery = pathname.startsWith("/lottery");
+  const isOurCasino = pathname.startsWith("/casino-list") || pathname.startsWith("/casino/");
+  const isSlots = pathname.startsWith("/slots");
+  const isFantasy = pathname.startsWith("/fantasy-list");
+  const isSports = !isCrash && !isLottery && !isOurCasino && !isSlots && !isFantasy;
+
   return (
     <ul className="nav nav-tabs d-xl-none menu-tabs menu-tabs-casino">
 
@@ -90,7 +98,7 @@ export const MenuTabs = () => {
         <LockedTabLink
           tabName="Crash"
           to="/aviator-list"
-          className="nav-link p-0 crash-link"
+          className={`nav-link p-0 crash-link ${isCrash ? "active" : ""}`}
           style={{ fontSize: "11.5px" }}
         >
           <svg
@@ -128,7 +136,7 @@ export const MenuTabs = () => {
         <LockedTabLink
           tabName="Lottery"
           to="/lottery"
-          className="nav-link p-0"
+          className={`nav-link p-0 ${isLottery ? "active" : ""}`}
           style={{ fontSize: "11.5px" }}
         >
           Lottery
@@ -142,7 +150,7 @@ export const MenuTabs = () => {
         <LockedTabLink
           tabName="Sports"
           to="/"
-          className="nav-link p-0 active"
+          className={`nav-link p-0 ${isSports ? "active" : ""}`}
           style={{ fontSize: "11.5px" }}
         >
           Sports
@@ -156,7 +164,7 @@ export const MenuTabs = () => {
         <LockedTabLink
           tabName="Our Casino"
           to="/casino-list/LC/4/35"
-          className="nav-link p-0"
+          className={`nav-link p-0 ${isOurCasino ? "active" : ""}`}
           style={{ fontSize: "11.5px" }}
         >
           Our Casino
@@ -172,7 +180,7 @@ export const MenuTabs = () => {
         <LockedTabLink
           tabName="Slots"
           to="/slots"
-          className="nav-link p-0"
+          className={`nav-link p-0 ${isSlots ? "active" : ""}`}
           style={{ fontSize: "11.5px" }}
         >
           Slots
@@ -186,7 +194,7 @@ export const MenuTabs = () => {
         <LockedTabLink
           tabName="Fantasy"
           to="/fantasy-list"
-          className="nav-link p-0"
+          className={`nav-link p-0 ${isFantasy ? "active" : ""}`}
           style={{ fontSize: "11.5px" }}
         >
           Fantasy
