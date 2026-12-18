@@ -1,6 +1,16 @@
+.center-main-container {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .slots-page-wrapper {
   padding: 0;
   min-height: 60vh;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
   background-color: var(--bg-body);
   color: var(--text-body);
 }
@@ -10,8 +20,13 @@
   display: flex;
   align-items: stretch;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   background-color: var(--bg-secondary);
   overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   margin-top: 1px;
 }
@@ -47,12 +62,16 @@
 
 /* Second sub-tab bar — lighter dynamic primary tint with rounded pill tabs */
 .slots-sub-tabs-bar {
-  display: flex;
-  align-items: center;
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   background-color: var(--bg-primary65);
   padding: 6px 8px;
   overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
@@ -65,6 +84,7 @@
   align-items: center;
   gap: 8px;
   flex-wrap: nowrap;
+  width: max-content;
 }
 
 .slots-sub-tab-btn {
@@ -91,6 +111,10 @@
 .slots-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   gap: 3px;
   padding: 3px;
   background-color: var(--bg-body);
