@@ -25,6 +25,19 @@
   font-style: italic;
 }
 
+.news-marquee-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.news-marquee-box marquee {
+  padding: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
 .btn-home-login {
   background: var(--bg-secondary);
   color: var(--text-secondary);

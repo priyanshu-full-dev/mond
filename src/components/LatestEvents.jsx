@@ -61,7 +61,7 @@ const LatestEventItem = ({
   ename,
   stime,
 }) => (
-  <div className="latest-event-item">
+  <div className={`latest-event-item sport-event-${icon}`}>
     <Link
       className="blink_me"
       to={href}

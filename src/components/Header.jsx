@@ -143,27 +143,39 @@ const UserOptions = ({
         )}
       <div className="user-balance ms-1 ms-xl-3">
         <div>
-          <span>Balance:</span> <b>{formatBalance(userDetails?.balance)}</b>
+          <span className="d-none d-xl-inline">Balance:</span>
+          <span className="d-xl-none">Bal:</span>{" "}
+          <b className="d-none d-xl-inline">
+            {formatBalance(userDetails?.balance)}
+          </b>
+          <span className="d-xl-none mobile-bal-val">
+            {String(formatBalance(userDetails?.balance)).replace(/,/g, "")}
+          </span>
         </div>
         <div>
-          <span>Exp:</span>{" "}
-          <b
-            className="cursor-pointer"
+          <span
+            className="mobile-exp-text"
             onClick={() =>
               userDetails?.exp !== 0 &&
               userDetails?.exp < 0 &&
               fetchCurrentBet()
             }
           >
-            {formatBalance(userDetails?.exp)}
-          </b>
+            <span>Exp:</span>{" "}
+            <b className="cursor-pointer d-none d-xl-inline">
+              {formatBalance(userDetails?.exp)}
+            </b>
+            <span className="cursor-pointer d-xl-none mobile-exp-val">
+              {String(formatBalance(userDetails?.exp)).replace(/,/g, "")}
+            </span>
+          </span>
           <Dropdown className="d-xl-none">
             <Dropdown.Toggle
               id="dropdown-autoclose-true"
               className="user-name user-name-responsive dropdown-toggle"
             >
               <span>{userDetails?.username}</span>
-              <i className="fas fa-chevron-down ms-1 fa-chevron-down-drop" />
+              <i className="fas fa-chevron-down ms-1 fa-chevron-down-drop d-none d-xl-inline" />
             </Dropdown.Toggle>
 
             <Dropdown.Menu>
@@ -649,6 +661,7 @@ const Header = () => {
               className={"d-xl-none"}
               showSearchInput={showSearchInput}
               onSearchClick={toggleSearch}
+              alwaysOpen
             />
           )}
 
@@ -659,11 +672,47 @@ const Header = () => {
             </marquee>
           )} */}
 
-   
-            <marquee scrollamount="3" style={{ padding: "4px" }}>
-
+          <div className="news-marquee-box">
+            <span className="news-megaphone-icon d-xl-none" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 25 23"
+                width="22"
+                height="20"
+                fill="none"
+              >
+                <g transform="rotate(-17 11 12)">
+                  <path
+                    d="M1.6 10.6C1.6 9.3 2.6 8.3 3.9 8.3h.6v6.8h-.6c-1.3 0-2.3-1-2.3-2.3v-2.2z"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M5.7 8.3C8.5 8.1 11.4 6.6 14.1 3.7c.35-.38 1-.13 1 .4v15.1c0 .53-.65.78-1 .4-2.7-2.9-5.6-4.4-8.4-4.6V8.3z"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M6.0 15.8L9.4 16.1C9.2 17.4 9.5 18.8 10.7 20.1C11.15 20.55 10.8 21.35 10.1 21.4C9.0 21.48 8.05 20.9 7.65 19.9C7.2 18.75 6.95 17.65 6.0 16.8Z"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M17.6 6.8Q20.6 11.45 17.6 16.1"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M20.4 4.2Q25.0 11.45 20.4 18.7"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                  />
+                </g>
+              </svg>
+            </span>
+            <marquee scrollamount="3">
               Win Big Instantly with Scratch Lottery!
             </marquee>
+          </div>
 
 
           {config?.online_deposit_withdrawal &&

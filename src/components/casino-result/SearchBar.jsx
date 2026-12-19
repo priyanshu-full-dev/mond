@@ -1,17 +1,40 @@
 // import { getLastChildMatches } from "@/libs/utils";
 import { globalSearch } from "@/services/layout";
 import { Link } from "react-router-dom";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import debounce from "lodash.debounce";
 
-const SearchBar = ({ showSearchInput, onSearchClick, className }) => {
+const SearchBar = ({
+  showSearchInput,
+  onSearchClick,
+  className = "",
+  alwaysOpen = false,
+}) => {
   const [searchText, setSearchText] = useState("");
   const [searchResults, setSearchResults] = useState([]);
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    if (!alwaysOpen) return;
+    const handleClickOutside = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+    };
+  }, [alwaysOpen]);
 
   const handleSearch = useCallback(
     debounce(async (query) => {
       if (!query) {
         setSearchResults([]);
+        setIsOpen(false);
         return;
       }
       try {
@@ -30,6 +53,7 @@ const SearchBar = ({ showSearchInput, onSearchClick, className }) => {
           })
         );
         setSearchResults(groupedArray || []);
+        setIsOpen((groupedArray || []).length > 0);
       } catch (err) {
         console.error("Search failed:", err);
       }
@@ -41,32 +65,44 @@ const SearchBar = ({ showSearchInput, onSearchClick, className }) => {
     setSearchText(value);
     handleSearch(value);
   };
+
+  const shouldShowResults = alwaysOpen
+    ? isOpen && searchResults?.length > 0
+    : showSearchInput && searchResults?.length > 0;
+
   return (
-    <div className={`search-box-container ${className}`}>
+    <div
+      ref={containerRef}
+      className={`search-box-container ${alwaysOpen ? "search-box-inline" : ""} ${className}`}
+    >
       <div className="search-box">
         <input
           type="search"
-          placeholder="Search here"
+          placeholder={alwaysOpen ? "Search" : "Search here"}
           className={`form-control ${
-            showSearchInput ? "search-input-show" : ""
+            alwaysOpen
+              ? "search-input-inline"
+              : showSearchInput
+              ? "search-input-show"
+              : ""
           }`}
           value={searchText}
           onChange={onInputChange}
+          onFocus={() => {
+            if (alwaysOpen && searchResults?.length > 0) setIsOpen(true);
+          }}
         />
-        <a onClick={onSearchClick}>
-          {/* <i
-            className={`fas fa-search-plus ${
-              showSearchInput ? "ps-1" : "ps-0"
-            }`}
-          /> */}
-          <img
-            src="/v91/static/front/img/icons/search-plus-solid.svg"
-            alt="home"
-            className={`searchPluseIcon ${showSearchInput ? "ms-1" : "ms-0"}`}
-          />
-        </a>
+        {!alwaysOpen && (
+          <a onClick={onSearchClick}>
+            <img
+              src="/v91/static/front/img/icons/search-plus-solid.svg"
+              alt="search"
+              className={`searchPluseIcon ${showSearchInput ? "ms-1" : "ms-0"}`}
+            />
+          </a>
+        )}
 
-        {showSearchInput && searchResults?.length > 0 && (
+        {shouldShowResults && (
           <div className="search-list">
             {searchResults?.map((sport, index) => (
               <React.Fragment key={index}>
@@ -77,9 +113,10 @@ const SearchBar = ({ showSearchInput, onSearchClick, className }) => {
                 {sport?.matches?.length > 0 &&
                   sport?.matches?.map((match, i) => (
                     <Link
-                      href={`/game-details/${match?.etid}/${match?.gmid}`}
+                      to={`/game-details/${match?.etid}/${match?.gmid}`}
                       onClick={() => {
-                        onSearchClick();
+                        if (!alwaysOpen && onSearchClick) onSearchClick();
+                        setIsOpen(false);
                         setSearchResults([]);
                         setSearchText("");
                       }}
