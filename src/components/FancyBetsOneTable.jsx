@@ -12,6 +12,7 @@ const FancyBetsOneTable = ({
   stake,
   bookBet,
   bet_limit,
+  renderInlineBetBox,
 }) => {
   const prevOddsRef = useRef({});
   const [blinkCells, setBlinkCells] = useState({});
@@ -98,6 +99,8 @@ const FancyBetsOneTable = ({
       </div>
     );
 
+    const inlineBetEl = renderInlineBetBox?.(data, item);
+
     return (
       <React.Fragment key={item.sid}>
         <tr>
@@ -151,6 +154,13 @@ const FancyBetsOneTable = ({
             </>
           )}
         </tr>
+        {inlineBetEl && (
+          <tr className="mob-inline-bet-row">
+            <td colSpan={isMobile ? 3 : 4} className="p-0 border-0">
+              {inlineBetEl}
+            </td>
+          </tr>
+        )}
         {item?.rem && (
           <tr>
             <td colSpan={isMobile ? 3 : 4}>

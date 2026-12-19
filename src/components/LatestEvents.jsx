@@ -1,11 +1,101 @@
 
 
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { showToast } from "@/libs/toast-utilis";
 import "./LatestEvents.css";
+
+const STATIC_BANNERS = [
+  {
+    id: 1,
+    src: "/banners/banner-1.jpg",
+    alt: "Live Cricket Exchange",
+    bg: "linear-gradient(135deg, #0c2340 0%, #1d5ca8 50%, #0d3a73 100%)",
+  },
+  {
+    id: 2,
+    src: "/banners/banner-2.jpg",
+    alt: "1350+ Live Games Available on Our Exchange",
+    bg: "linear-gradient(135deg, #0b3b2e 0%, #167a5e 50%, #082920 100%)",
+  },
+  {
+    id: 3,
+    src: "/banners/banner-3.jpg",
+    alt: "Live Casino & Slots",
+    bg: "linear-gradient(135deg, #1b1440 0%, #4a237a 50%, #1a0f2e 100%)",
+  },
+];
+
+const MobileBannerCarousel = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % STATIC_BANNERS.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    const delta = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(delta) < 35) return;
+    if (delta < 0) {
+      setActiveIndex((prev) => (prev + 1) % STATIC_BANNERS.length);
+    } else {
+      setActiveIndex((prev) =>
+        prev === 0 ? STATIC_BANNERS.length - 1 : prev - 1
+      );
+    }
+  };
+
+  return (
+    <div className="mobile-banner-wrap d-xl-none">
+      <div
+        className="mobile-banner-carousel"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        <div
+          className="mobile-banner-track"
+          style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+        >
+          {STATIC_BANNERS.map((banner) => (
+            <div
+              key={banner.id}
+              className="mobile-banner-slide"
+              style={{ background: banner.bg }}
+            >
+              <img
+                src={banner.src}
+                alt={banner.alt}
+                className="mobile-banner-img"
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="mobile-banner-dots" role="tablist" aria-label="Banners">
+          {STATIC_BANNERS.map((banner, idx) => (
+            <button
+              key={banner.id}
+              type="button"
+              className={`mobile-banner-dot ${idx === activeIndex ? "active" : ""}`}
+              aria-label={`Banner ${idx + 1}`}
+              onClick={() => setActiveIndex(idx)}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 
 const LOCKED_TABS = [
@@ -99,7 +189,6 @@ export const MenuTabs = () => {
           tabName="Crash"
           to="/aviator-list"
           className={`nav-link p-0 crash-link ${isCrash ? "active" : ""}`}
-          style={{ fontSize: "11.5px" }}
         >
           <svg
             id="Layer_2"
@@ -124,7 +213,6 @@ export const MenuTabs = () => {
               </g>
             </g>
           </svg>
-
           Crash
         </LockedTabLink>
       </li>
@@ -137,67 +225,62 @@ export const MenuTabs = () => {
           tabName="Lottery"
           to="/lottery"
           className={`nav-link p-0 ${isLottery ? "active" : ""}`}
-          style={{ fontSize: "11.5px" }}
         >
           Lottery
         </LockedTabLink>
       </li>
 
       {/* =========================================
-          SPORTS
+          EXCHANGE (SPORTS)
       ========================================= */}
       <li className="nav-item">
         <LockedTabLink
           tabName="Sports"
           to="/"
           className={`nav-link p-0 ${isSports ? "active" : ""}`}
-          style={{ fontSize: "11.5px" }}
         >
-          Sports
+          Exchange
         </LockedTabLink>
       </li>
 
       {/* =========================================
-          OUR CASINO
+          LIVE CASINO
       ========================================= */}
       <li className="nav-item">
         <LockedTabLink
           tabName="Our Casino"
           to="/casino-list/LC/4/35"
           className={`nav-link p-0 ${isOurCasino ? "active" : ""}`}
-          style={{ fontSize: "11.5px" }}
         >
-          Our Casino
+          Live Casino
         </LockedTabLink>
       </li>
 
-      {/* LIVE CASINO hidden per requirement */}
-
       {/* =========================================
-          SLOTS
+          SLOT
       ========================================= */}
       <li className="nav-item">
         <LockedTabLink
           tabName="Slots"
           to="/slots"
           className={`nav-link p-0 ${isSlots ? "active" : ""}`}
-          style={{ fontSize: "11.5px" }}
         >
-          Slots
+          Slot
         </LockedTabLink>
       </li>
 
       {/* =========================================
-          FANTASY
+          FANTASY GAMES
       ========================================= */}
       <li className="nav-item">
         <LockedTabLink
           tabName="Fantasy"
           to="/fantasy-list"
           className={`nav-link p-0 ${isFantasy ? "active" : ""}`}
-          style={{ fontSize: "11.5px" }}
         >
           Fantasy
+          <br />
+          Games
         </LockedTabLink>
       </li>
     </ul>
@@ -238,6 +321,8 @@ const LatestEvents = ({ sportsData = [] }) => {
           />
         ))}
       </div>
+
+      <MobileBannerCarousel />
 
       <MenuTabs />
     </>

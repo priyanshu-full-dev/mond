@@ -3,6 +3,17 @@ import "./Tabs.css";
 
 const staticTabs = [
   {
+    eid: "inplay",
+    ename: "IN PLAY",
+    tab: true,
+    hideMobileIcon: true,
+  },
+  {
+    eid: 40,
+    ename: "POLITICS",
+    tab: true,
+  },
+  {
     eid: 4,
     ename: "CRICKET",
     tab: true,
@@ -118,11 +129,6 @@ const staticTabs = [
     tab: true,
   },
   {
-    eid: 40,
-    ename: "POLITICS",
-    tab: true,
-  },
-  {
     eid: 5,
     ename: "GOLF",
     tab: true,
@@ -194,6 +200,9 @@ const staticTabs = [
   },
 ];
 
+const toTitleCase = (str = "") =>
+  str.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+
 const Tabs = ({
   activeTab,
   onTabClick,
@@ -259,13 +268,18 @@ const Tabs = ({
               role="button"
             >
               {/* Mobile icon */}
-              <div className="d-xl-none">
-                <i
-                  className={`icon icon-${tab?.eid}`}
-                ></i>
-              </div>
+              {!tab?.hideMobileIcon && (
+                <div className="d-xl-none">
+                  <i
+                    className={`icon icon-${tab?.eid}`}
+                  ></i>
+                </div>
+              )}
 
-              <span>{tab?.ename}</span>
+              <span>
+                <span className="d-none d-xl-inline">{tab?.ename}</span>
+                <span className="d-xl-none">{toTitleCase(tab?.ename)}</span>
+              </span>
             </a>
           </li>
         ))}

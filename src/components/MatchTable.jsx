@@ -9,6 +9,7 @@ const MatchTable = ({
   selectedBet,
   stake,
   spotsData,
+  renderInlineBetBox,
   // bet_limit,
 }) => {
   const prevOddsRef = useRef({});
@@ -275,7 +276,9 @@ const MatchTable = ({
             const afterValue = isCashoutMode
               ? getAfterValueForSid(selectedBet.after || {}, item?.sid)
               : null;
+            const inlineBetEl = renderInlineBetBox?.(data, item);
             return (
+              <React.Fragment key={idx}>
               <div
                 className={
                   hasOnlySingleBack
@@ -283,7 +286,6 @@ const MatchTable = ({
                     : "market-row"
                 }
                 data-title={item?.gstatus || "ACTIVE"}
-                key={idx}
               >
                 {/* Label + Books */}
                 <div
@@ -403,6 +405,10 @@ const MatchTable = ({
                   </>
                 )}
               </div>
+              {inlineBetEl && (
+                <div className="mob-inline-bet-flex-row">{inlineBetEl}</div>
+              )}
+              </React.Fragment>
             );
           })}
         </div>

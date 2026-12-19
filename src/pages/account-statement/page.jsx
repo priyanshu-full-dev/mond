@@ -23,7 +23,7 @@ const AccountStatement = () => {
   const [accountStatement, setAccountStatement] = useState([]);
   const { user, setIsLoading } = useUser();
   const [selectType, setSelectType] = useState("");
-  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [itemsPerPage, setItemsPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
 
   const [startDate, setStartDate] = useState(null);
@@ -139,14 +139,29 @@ const AccountStatement = () => {
   };
 
   return (
-    <div className="report-page">
+    <div className="report-page acct-stmt-page">
       <div className="center-container">
         <div className="card">
-          <CasinoHeader
-            title="Account Statement"
-            className="card-header report-title-card-header"
-          />
+          <div className="d-none d-xl-block">
+            <CasinoHeader
+              title="Account Statement"
+              className="card-header report-title-card-header"
+            />
+          </div>
+          <div className="mob-report-title d-xl-none">Account Statement</div>
           <div className="card-body">
+            {/* Mobile top Search bar */}
+            <div className="mob-report-search-wrap d-xl-none mb-2">
+              <input
+                type="search"
+                className="mob-report-search-input"
+                placeholder="Search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              <i className="fas fa-search mob-report-search-icon" aria-hidden="true" />
+            </div>
+
             <CasinoForm
               selectType={selectType}
               fetchAccountStatement={fetchAccountStatement}
@@ -166,7 +181,7 @@ const AccountStatement = () => {
               setItemsPerPage={setItemsPerPage}
             />
 
-            <div className="mt-2 table-responsive">
+            <div className="mt-2 table-responsive mob-report-table-wrap">
               <table className="table table-bordered table-striped">
                 <thead>
                   <tr>
@@ -174,7 +189,7 @@ const AccountStatement = () => {
                     <th className="text-end">Sr no</th>
                     <th className="text-end">Credit</th>
                     <th className="text-end">Debit</th>
-                    <th className="text-end">Pts</th>
+                    <th className="text-end d-none d-xl-table-cell">Pts</th>
                     <th>Remark</th>
                   </tr>
                 </thead>
@@ -201,7 +216,7 @@ const AccountStatement = () => {
                               : ""}
                           </td>
                           <td
-                            className={`text-end ${
+                            className={`text-end d-none d-xl-table-cell ${
                               item.pts > 0 ? "text-success" : "text-danger"
                             }`}
                           >
@@ -212,14 +227,13 @@ const AccountStatement = () => {
                       ))
                     ) : (
                       <tr>
-                        <td colSpan="6" className="text-center">
-                          No results found
+                        <td colSpan="6" className="text-center mob-no-records">
+                          no records found
                         </td>
                       </tr>
                     )}
                   </tbody>
-                ) : (
-                  (selectType === "game" || selectType === "casino") && (
+                ) : (selectType === "game" || selectType === "casino") ? (
                     <tbody>
                       {accountStatement.length > 0 ? (
                         currentItems.map((item, index) => (
@@ -302,7 +316,7 @@ const AccountStatement = () => {
                                 : ""}
                             </td>
                             <td
-                              className={`text-end ${
+                              className={`text-end d-none d-xl-table-cell ${
                                 item.pts > 0 ? "text-success" : "text-danger"
                               }`}
                             >
@@ -320,13 +334,20 @@ const AccountStatement = () => {
                         ))
                       ) : (
                         <tr>
-                          <td colSpan="6" className="text-center">
-                            No results found
+                          <td colSpan="6" className="text-center mob-no-records">
+                            no records found
                           </td>
                         </tr>
                       )}
                     </tbody>
-                  )
+                ) : (
+                  <tbody>
+                    <tr>
+                      <td colSpan="6" className="text-center mob-no-records">
+                        no records found
+                      </td>
+                    </tr>
+                  </tbody>
                 )}
               </table>
             </div>
@@ -371,9 +392,10 @@ const CasinoForm = ({
   const endDateRef = useRef(null);
 
   return (
-    <form className="row row10">
+    <form className="row g-2 mob-report-form">
       {/* Start Date */}
-      <div className="col-lg-2 col-md-3">
+      <div className="col-lg-2 col-md-3 col-6">
+        <label className="mob-field-label d-xl-none">From</label>
         <div className="date-picker mb-2">
           <DatePicker
             ref={startDateRef}
@@ -394,7 +416,8 @@ const CasinoForm = ({
       </div>
 
       {/* End Date */}
-      <div className="col-lg-2 col-md-3">
+      <div className="col-lg-2 col-md-3 col-6">
+        <label className="mob-field-label d-xl-none">To</label>
         <div className="date-picker mb-2">
           <DatePicker
             ref={endDateRef}
@@ -415,15 +438,14 @@ const CasinoForm = ({
       </div>
 
       {/* Report Type */}
-      <div className="col-lg-3 col-md-4">
+      <div className="col-lg-3 col-md-4 col-12">
+        <label className="mob-field-label d-xl-none">Type</label>
         <select
           className="form-select mb-2"
           value={selectedReportType}
           onChange={(e) => setSelectedReportType(e.target.value)}
         >
-          <option value="" disabled>
-            Select Report Type
-          </option>
+          <option value="account">All</option>
           <option value="account">Deposit/Withdraw Reports</option>
           <option value="game">Sport Report</option>
           <option value="casino">Casino Reports</option>
@@ -431,10 +453,10 @@ const CasinoForm = ({
       </div>
 
       {/* Submit Button */}
-      <div className="col-lg-2 col-md-2 d-grid">
+      <div className="col-lg-2 col-md-2 col-12 d-grid">
         <button
           type="button"
-          className="btn btn-primary btn-block h-38"
+          className="btn btn-primary btn-block h-38 mob-submit-btn"
           onClick={(e) => {
             e.preventDefault();
             fetchAccountStatement(selectedReportType);
@@ -455,28 +477,36 @@ const CasinoControls = ({
   setItemsPerPage,
 }) => {
   return (
-    <div className="row row10 mt-2  justify-content-between">
+    <div className="row g-2 mt-2 justify-content-between align-items-center mob-controls-row">
       {/* Show Entries Dropdown */}
-      <div className="col-lg-2 col-6">
-        <div className="input-group mb-2">
-          <span className="me-2 align-self-center">Show</span>
+      <div className="col-lg-2 col-auto">
+        <div className="d-flex align-items-center gap-2 mb-1">
+          <span>Show</span>
           <select
-            className="form-select"
+            className="form-select mob-entries-select"
             value={itemsPerPage}
             onChange={(e) => setItemsPerPage(Number(e.target.value))}
           >
-            {[10, 20, 30, 40, 50].map((num) => (
+            {[10, 25, 50, 100].map((num) => (
               <option key={num} value={num}>
                 {num}
               </option>
             ))}
           </select>
-          <span className="ms-2 align-self-center">Entries</span>
+          <span>Entries</span>
         </div>
       </div>
 
-      {/* Search Box */}
-      <div className="col-lg-2 col-6">
+      {/* Export icons on mobile (matching reference) */}
+      <div className="col-auto d-xl-none">
+        <div className="mob-export-icons">
+          <i className="fas fa-file-pdf" aria-hidden="true" />
+          <i className="fas fa-file-excel" aria-hidden="true" />
+        </div>
+      </div>
+
+      {/* Search Box (desktop only — mobile uses top search bar) */}
+      <div className="col-lg-2 d-none d-xl-block">
         <div className="input-group mb-2">
           <span className="me-2 align-self-center">Search:</span>
           <input

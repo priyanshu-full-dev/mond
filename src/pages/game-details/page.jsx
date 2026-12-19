@@ -1,11 +1,15 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import moment from "moment";
 import "./game-details.css";
 import CasinoHeader from "@/components/CasinoHeader";
 import Title from "@/components/Title";
 import CommonTable from "@/components/CommonTable";
 import PlaceBetBox from "@/components/PlaceBetBox";
+import MobileInlineBetBox, {
+  isRowSelectedBet,
+} from "@/components/MobileInlineBetBox";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import {
   checkGameRequest,
@@ -33,6 +37,7 @@ import { useUser } from "@/Context/UserProvider";
 import CommonModal from "@/components/CommonModal";
 import {
   computeCashoutTwoRunnerBest,
+  formatAmount,
   getLocalStorage,
   sport,
 } from "@/libs/utils";
@@ -58,6 +63,9 @@ const GameDetailPage = () => {
   const cricketTvDetailsRef = useRef(null);
   const [graphicLiveTv, setGraphicLiveTv] = useState(null);
   const [currentIp, setCurrentId] = useState(null);
+  const [showMobileTv, setShowMobileTv] = useState(false);
+  const [selectedFilters, setSelectedFilters] = useState(["ALL"]);
+  const [oneClickBet, setOneClickBet] = useState(false);
   const fetchBookBet = async () => {
     try {
       const bookBet = await getPlaceBet(gameId, "pending");
@@ -462,6 +470,24 @@ const fetchGameDeltas = async (user) => {
     setStake(0);
   };
 
+  const renderInlineBetBox = (marketData, runnerItem) => {
+    if (!isMobileView || !isRowSelectedBet(selectedBet, marketData, runnerItem)) {
+      return null;
+    }
+    return (
+      <MobileInlineBetBox
+        selectedBet={selectedBet}
+        stake={stake}
+        setStake={setStake}
+        onSubmit={handleBetSubmit}
+        handleBetReset={handleBetReset}
+        buttonList={buttonList}
+        buttonListType={"game"}
+        setSelectedBet={setSelectedBet}
+      />
+    );
+  };
+
   const liveTvIframe = useMemo(() => {
     if (!liveTvUrl) return null;
 
@@ -519,64 +545,243 @@ const fetchGameDeltas = async (user) => {
     return true;
   }, [config, gameEtId]);
 
+  const visibleMarkets = useMemo(() => {
+    if (!Array.isArray(gameData)) return [];
+    return gameData.filter((item) => {
+      if (
+        !show_other_fancies &&
+        !["match_odds", "bookmaker"].includes(item?.mname?.toLocaleLowerCase())
+      ) {
+        const isFootballUnder =
+          gameEtId === "1" && item?.mname?.toLocaleLowerCase()?.includes("under");
+        if (!isFootballUnder) return false;
+      }
+      return Boolean(item?.mname);
+    });
+  }, [gameData, show_other_fancies, gameEtId]);
+
+  const filterNames = useMemo(() => {
+    const names = [];
+    visibleMarkets.forEach((m) => {
+      if (m?.mname && !names.includes(m.mname)) names.push(m.mname);
+    });
+    return names;
+  }, [visibleMarkets]);
+
+  const handleToggleFilter = (name) => {
+    if (name === "ALL") {
+      setSelectedFilters(["ALL"]);
+      return;
+    }
+    setSelectedFilters((prev) => {
+      const base = prev.includes("ALL") ? [...filterNames] : [...prev];
+      const next = base.includes(name)
+        ? base.filter((f) => f !== name)
+        : [...base, name];
+      if (next.length === 0 || next.length === filterNames.length) {
+        return ["ALL"];
+      }
+      return next;
+    });
+  };
+
+  const isFilterChecked = (name) => {
+    if (name === "ALL") return selectedFilters.includes("ALL");
+    return selectedFilters.includes("ALL") || selectedFilters.includes(name);
+  };
+
+  const formatCompactLimit = (val) => {
+    const n = Number(val);
+    if (!Number.isFinite(n) || n <= 0) return "";
+    if (n >= 10000000) return `${+(n / 10000000).toFixed(2)}Cr`;
+    if (n >= 100000) return `${+(n / 100000).toFixed(2)}L`;
+    if (n >= 1000) return `${+(n / 1000).toFixed(2)}K`;
+    return String(Math.round(n));
+  };
+
+  const formatShortLimit = (min, max) => {
+    const parts = [];
+    if (Number(min) > 0) parts.push(`Min:${formatCompactLimit(min)}`);
+    if (Number(max) > 0) parts.push(`Max:${formatCompactLimit(max)}`);
+    return parts.join(" ");
+  };
+
+  const formatLabelCase = (label = "") => {
+    const str = String(label || "");
+    if (str.toLowerCase() === "oddeven") return "Oddeven";
+    return str;
+  };
+
+  const matchTitle = gameDetailPrivate?.ename ?? ename ?? "";
+  const seriesName = gameDetailPrivate?.cname ?? "";
+  const rawMatchTime = gameDetailPrivate?.stime ?? stime ?? "";
+  const parsedMatchTime = rawMatchTime
+    ? moment(rawMatchTime, [
+        "M/D/YYYY hh:mm:ss A",
+        "M/D/YYYY h:mm:ss A",
+        "DD/MM/YYYY HH:mm:ss",
+        moment.ISO_8601,
+      ])
+    : null;
+  const matchTime =
+    parsedMatchTime && parsedMatchTime.isValid()
+      ? `${parsedMatchTime.format("DD/MM/YYYY HH:mm:ss")} (UTC+05:30)`
+      : rawMatchTime;
+  const hasTvAvailable =
+    Number(gameDetailPrivate?.iscc) === 4 ||
+    Boolean(gameDetailPrivate?.tv) ||
+    Boolean(liveTvUrl);
+
   return (
     <div className="casino-page w-100">
       <div className="center-container">
-        <div className="casino-page-container ball-by-ball">
-          <CasinoHeader
-            title={gameDetailPrivate?.ename ?? ename}
-            onClick={null}
-            showRoundId={true}
-            roundId={gameDetailPrivate?.stime ?? ""}
-            date={stime}
-          />
-          <CasinoTitleHeaderMobile
-            activeTab={activeTab}
-            placedBetCount={bookBet?.bets?.length ?? 0}
-            gameTabLabel={"ODDS"}
-            roundId={gameDetailPrivate?.stime ?? ""}
-            onTabChange={setActiveTab}
-            cricketDesign={true}
-          />
-          {(gameSportScoreDeltas || (Number(gameDetailPrivate?.scard) === 2 && String(gameEtId) === "4")) && (
-            <Scorecard
-              scoreboard={
-                gameSportScoreDeltas || {
-                  embedUrl: `https://dzfytm4o128av.cloudfront.net/embed/${gameId}?theme=dark`,
-                }
-              }
+        <div className="casino-page-container ball-by-ball gd-mobile-flex">
+          {/* Desktop headers — unchanged */}
+          <div className="d-none d-xl-block">
+            <CasinoHeader
+              title={gameDetailPrivate?.ename ?? ename}
+              onClick={null}
+              showRoundId={true}
+              roundId={gameDetailPrivate?.stime ?? ""}
+              date={stime}
             />
+          </div>
+
+          {/* Scorecard — sits at VERY TOP on mobile (order: 1) */}
+          {(gameSportScoreDeltas || (Number(gameDetailPrivate?.scard) === 2 && String(gameEtId) === "4")) && (
+            <div className="gd-scorecard-slot">
+              <Scorecard
+                scoreboard={
+                  gameSportScoreDeltas || {
+                    embedUrl: `https://dzfytm4o128av.cloudfront.net/embed/${gameId}?theme=dark`,
+                  }
+                }
+              />
+            </div>
           )}
-          <div className="d-xl-none">
-            {Number(gameDetailPrivate?.iscc) === 4 ? (
-              <div className="casino-video">
-                <div className="video-box-container bb-video">
-                  <div className="casino-video-box">
-                    {user?.role === "user" && liveTvIframe ? liveTvIframe : null}
+
+          {/* Mobile Tabs: Game Data | Matched Bets (order: 2) */}
+          <div className="gd-mobile-tabs d-xl-none">
+            <button
+              type="button"
+              className={`gd-mobile-tab ${activeTab === "ODDS" ? "active" : ""}`}
+              onClick={() => setActiveTab("ODDS")}
+            >
+              Game Data
+            </button>
+            <button
+              type="button"
+              className={`gd-mobile-tab ${activeTab !== "ODDS" ? "active" : ""}`}
+              onClick={() => setActiveTab("Placed Bet")}
+            >
+              Matched Bets{bookBet?.bets?.length > 0 ? ` (${bookBet.bets.length})` : ""}
+            </button>
+          </div>
+
+          {/* Mobile Match Breadcrumb Bar with TV icon (order: 3) */}
+          <div className="gd-mobile-breadcrumb d-xl-none">
+            <div className="gd-mobile-breadcrumb-text">
+              <div className="gd-mobile-breadcrumb-title">
+                {seriesName ? `${seriesName} > ${matchTitle}` : matchTitle}
+              </div>
+              {matchTime && (
+                <div className="gd-mobile-breadcrumb-time">{matchTime}</div>
+              )}
+            </div>
+            <button
+              type="button"
+              className={`gd-mobile-tv-btn ${showMobileTv ? "active" : ""}`}
+              aria-label="Toggle live TV"
+              onClick={() => setShowMobileTv((prev) => !prev)}
+            >
+              <svg
+                viewBox="0 0 24 22"
+                width="20"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <rect x="2" y="5" width="20" height="14" rx="1.5" />
+                <path d="M8 1.5l4 3.5 4-3.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Mobile Live TV panel (toggled by TV icon in breadcrumb bar, order: 4) */}
+          {showMobileTv && hasTvAvailable && (
+            <div className="gd-mobile-tv-panel d-xl-none">
+              {Number(gameDetailPrivate?.iscc) === 4 ? (
+                <div className="casino-video">
+                  <div className="video-box-container bb-video">
+                    <div className="casino-video-box">
+                      {user?.role === "user" && liveTvIframe ? liveTvIframe : null}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ) : (
-              (gameDetailPrivate?.tv || liveTvUrl) && (
-                <div className="sidebar-box">
-                  <Title
-                    label="Live Match"
-                    className="mt-0 cursor-pointer"
-                    onClick={() => {
-                      if (liveTvUrl) {
-                        setLiveTvUrl(null);
-                      } else {
-                        setLiveTvUrl(true);
-                      }
-                    }}
-                  />
-                  {liveTvIframe}
-                </div>
-              )
-            )}
-          </div>
+              ) : (
+                <div className="sidebar-box">{liveTvIframe}</div>
+              )}
+            </div>
+          )}
+
+          {/* Mobile Filter Checkboxes Strip (order: 5) */}
+          {activeTab === "ODDS" && filterNames.length > 0 && (
+            <div className="gd-mobile-filters d-xl-none">
+              <button
+                type="button"
+                className="gd-filter-chip"
+                onClick={() => handleToggleFilter("ALL")}
+              >
+                <span
+                  className={`gd-filter-check ${
+                    isFilterChecked("ALL") ? "checked" : ""
+                  }`}
+                >
+                  {isFilterChecked("ALL") ? "✓" : ""}
+                </span>
+                <span>ALL</span>
+              </button>
+              {filterNames.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  className="gd-filter-chip"
+                  onClick={() => handleToggleFilter(name)}
+                >
+                  <span
+                    className={`gd-filter-check ${
+                      isFilterChecked(name) ? "checked" : ""
+                    }`}
+                  >
+                    {isFilterChecked(name) ? "✓" : ""}
+                  </span>
+                  <span>{formatLabelCase(name)}</span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Mobile 1 Click Betting Bar (order: 6) */}
+          {activeTab === "ODDS" && (
+            <div className="gd-mobile-oneclick d-xl-none">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={oneClickBet}
+                className={`gd-oneclick-switch ${oneClickBet ? "on" : ""}`}
+                onClick={() => setOneClickBet((prev) => !prev)}
+              >
+                <span className="gd-oneclick-knob" />
+              </button>
+              <span className="gd-oneclick-label">1 Click Betting</span>
+              <i className="fas fa-info-circle gd-oneclick-info" aria-hidden="true" />
+            </div>
+          )}
+
           {graphicLiveTv?.length > 0 ? (
-            <div className="scorestats">
+            <div className="scorestats gd-scorestats-slot">
               <iframe
                 src={`${graphicLiveTv}`}
                 frameorder="0"
@@ -587,17 +792,72 @@ const fetchGameDeltas = async (user) => {
 
           {activeTab === "ODDS" ? (
             <div
-              className={`casino-detail game-details-page-container position-relative ${sport?.[gameEtId]}`}
+              className={`casino-detail game-details-page-container gd-markets-slot position-relative ${sport?.[gameEtId]}`}
             >
-              {gameData?.length > 0 &&
-                gameData
-                  // ?.filter((item) => gameRecord?.bet_config?.[item?.gtype])
-                  ?.map((item, index) => {
-                    if (!show_other_fancies && !["match_odds", "bookmaker"].includes(item?.mname?.toLocaleLowerCase())) {
-                      const isFootballUnder = gameEtId === "1" && item?.mname?.toLocaleLowerCase()?.includes("under");
-                      if (!isFootballUnder) return null;
+              {visibleMarkets.length > 0 &&
+                visibleMarkets.map((item, index) => {
+                  if (isMobileView && !isFilterChecked(item?.mname)) {
+                    return null;
+                  }
+                  const marketLimitText = formatShortLimit(
+                    item?.min ?? item?.section?.[0]?.min,
+                    item?.max ?? item?.section?.[0]?.max
+                  );
+                  const isCashout = ["match1", "match"].includes(item?.gtype);
+                  const handleCashOutClick = () => {
+                    const sections = item?.section || [];
+                    const spotsData = bookBet?.spotsData?.find(
+                      (bet) => String(bet?.mid) === String(item?.mid),
+                    );
+
+                    if (!spotsData || !sections.length) return;
+                    const result = computeCashoutTwoRunnerBest(
+                      spotsData.sdata,
+                      item.section,
+                      item?.gtype,
+                    );
+                    if (result?.candidates?.length === 1) {
+                      showToast.error(
+                        "You are not eligible for cashout!",
+                      );
+                      return;
                     }
-                    return (
+
+                    const chosen = result.chosen;
+                    const targetTeam = sections.find(
+                      (s) => s.sid === chosen.targetSid,
+                    );
+                    if (!targetTeam) return;
+
+                    const betType = chosen.strategy.startsWith("back")
+                      ? "back"
+                      : "lay";
+
+                    const marketOddsObj = targetTeam?.odds?.find(
+                      (o) => o.otype === betType && o.odds > 0,
+                    );
+
+                    const safeOdds = Number(chosen.odds);
+                    const validOdds = Number.isFinite(safeOdds) ? safeOdds : 0;
+
+                    const finalOddsObj = {
+                      ...(marketOddsObj || {}),
+                      odds: validOdds,
+                      size: chosen.stake,
+                      otype: betType,
+                    };
+
+                    const { odds: _collisionOdds, ...safeChosen } = chosen;
+
+                    handleBetSelect(targetTeam, finalOddsObj, item, {
+                      ...safeChosen,
+                      customBetType: "cashoutBet",
+                    });
+
+                    setStake(chosen.stake);
+                  };
+
+                  return (
                     <div
                       key={index}
                       className={`market-${item?.dtype} ${
@@ -606,85 +866,37 @@ const fetchGameDeltas = async (user) => {
                           : ""
                       }`}
                     >
+                      {/* Desktop Title — unchanged */}
                       <Title
                         label={item?.mname}
                         isSuspended={item?.status === "SUSPENDED"}
-                        className="mt-1 game-details-title"
-                        cashout={["match1", "match"].includes(item?.gtype)}
-                        onCashOut={() => {
-                          // if (item?.status === "SUSPENDED") {
-                          //   return;
-                          // }
-
-                          const results = [];
-                          const sections = item?.section || [];
-                          const spotsData = bookBet?.spotsData?.find(
-                            (bet) => String(bet?.mid) === String(item?.mid),
-                          );
-
-                          if (!spotsData || !sections.length) return;
-                          const result = computeCashoutTwoRunnerBest(
-                            spotsData.sdata,
-                            item.section,
-                            item?.gtype,
-                          );
-                          if (result?.candidates?.length === 1) {
-                            showToast.error(
-                              "You are not eligible for cashout!",
-                            );
-                            return;
-                          }
-
-                          const chosen = result.chosen;
-
-                          // Find the target section (team)
-                          const targetTeam = sections.find(
-                            (s) => s.sid === chosen.targetSid,
-                          );
-
-                          if (!targetTeam) return;
-
-                          // Determine bet type from strategy ('backLower' -> 'back', 'layHigher' -> 'lay')
-                          const betType = chosen.strategy.startsWith("back")
-                            ? "back"
-                            : "lay";
-
-                          // Find/Construct the odds object expected by handleBetSelect
-                          // We use the odds from chosen, but might need other props from the actual market odds entry
-                          const marketOddsObj = targetTeam?.odds?.find(
-                            (o) => o.otype === betType && o.odds > 0,
-                          );
-
-                          // Construct the odds object.
-                          // IMPORTANT: Use chosen.odds and chosen.stake
-                          const safeOdds = Number(chosen.odds);
-                          // Ensure we pass a valid number for odds, falling back to 0 if NaN
-                          const validOdds = Number.isFinite(safeOdds)
-                            ? safeOdds
-                            : 0;
-
-                          const finalOddsObj = {
-                            ...(marketOddsObj || {}),
-                            odds: validOdds,
-                            size: chosen.stake,
-                            otype: betType,
-                          };
-
-                          const { odds: _collisionOdds, ...safeChosen } =
-                            chosen;
-
-                          // console.log("Cashout Debug: Chosen", chosen);
-                          // console.log("Cashout Debug: Final Odds Obj", finalOddsObj, "SafeOdds:", safeOdds);
-                          // console.log("chosen.stake", chosen.stake);
-
-                          handleBetSelect(targetTeam, finalOddsObj, item, {
-                            ...safeChosen,
-                            customBetType: "cashoutBet",
-                          });
-
-                          setStake(chosen.stake);
-                        }}
+                        className="mt-1 game-details-title d-none d-xl-flex"
+                        cashout={isCashout}
+                        onCashOut={handleCashOutClick}
                       />
+
+                      {/* Mobile angled ribbon header */}
+                      <div className="gd-mobile-ribbon-header d-xl-none">
+                        <span className="gd-mobile-ribbon-badge">
+                          {formatLabelCase(item?.mname)}
+                        </span>
+                        <div className="gd-mobile-ribbon-right">
+                          {isCashout && (
+                            <button
+                              type="button"
+                              className="btn bg-success text-white border-0 btn-sm gd-mobile-cashout-btn"
+                              onClick={handleCashOutClick}
+                            >
+                              Cashout
+                            </button>
+                          )}
+                          {marketLimitText && (
+                            <span className="gd-mobile-ribbon-limit">
+                              {marketLimitText}
+                            </span>
+                          )}
+                        </div>
+                      </div>
                       {item?.gtype === "match1" ? (
                         <BookmakerTable
                           data={item}
@@ -694,6 +906,7 @@ const fetchGameDeltas = async (user) => {
                           spotsData={bookBet?.spotsData?.find(
                             (data) => String(data?.mid) === String(item?.mid),
                           )}
+                          renderInlineBetBox={renderInlineBetBox}
                           // bet_limit={gameRecord?.bet_limit?.[item?.gtype]}
                         />
                       ) : ["fancy", "meter", "khado"].includes(item?.gtype) ? (
@@ -707,6 +920,7 @@ const fetchGameDeltas = async (user) => {
                           )}
                           isPart={item?.gtype !== "khado"}
                           isKhado={item?.gtype === "khado"}
+                          renderInlineBetBox={renderInlineBetBox}
                           // bet_limit={gameRecord?.bet_limit?.[item?.gtype]}
                         />
                       ) : item?.gtype === "fancy1" ? (
@@ -719,6 +933,7 @@ const fetchGameDeltas = async (user) => {
                             (data) => String(data?.mid) === String(item?.mid),
                           )}
                           bookBet={bookBet}
+                          renderInlineBetBox={renderInlineBetBox}
                           // bet_limit={gameRecord?.bet_limit?.[item?.gtype]}
                         />
                       ) : item?.gtype === "match" || item?.gtype === "fancy2" ? (
@@ -730,6 +945,7 @@ const fetchGameDeltas = async (user) => {
                           spotsData={bookBet?.spotsData?.find(
                             (data) => String(data?.mid) === String(item?.mid),
                           )}
+                          renderInlineBetBox={renderInlineBetBox}
                           // bet_limit={gameRecord?.bet_limit?.[item?.gtype]}
                         />
                       ) : item?.gtype === "oddeven" ? (
@@ -740,6 +956,7 @@ const fetchGameDeltas = async (user) => {
                             (data) => String(data?.mid) === String(item?.mid),
                           )}
                           bookBet={bookBet}
+                          renderInlineBetBox={renderInlineBetBox}
                           // bet_limit={gameRecord?.bet_limit?.[item?.gtype]}
                         />
                       ) : item?.gtype === "cricketcasino" ? (
@@ -750,6 +967,7 @@ const fetchGameDeltas = async (user) => {
                             (data) => String(data?.mid) === String(item?.mid),
                           )}
                           bookBet={bookBet}
+                          renderInlineBetBox={renderInlineBetBox}
                           // bet_limit={gameRecord?.bet_limit?.[item?.gtype]}
                         />
                       ) : (
@@ -759,7 +977,7 @@ const fetchGameDeltas = async (user) => {
                   )})}
             </div>
           ) : (
-            <div className="pleased-bet-table-wrapper">
+            <div className="pleased-bet-table-wrapper gd-markets-slot">
               <CommonTable
                 columns={["Matched Bet", "Odds", "Stake"]}
                 rows={bookBetting ?? []}
@@ -815,7 +1033,7 @@ const fetchGameDeltas = async (user) => {
             />
           </div>
         )}
-        {isMobileView && (
+        {false && isMobileView && (
           <CommonModal
             show={selectedBet}
             className="rules-model"

@@ -343,7 +343,7 @@ a {
   line-height: 1;
 } */
 .bg-pink {
-  background-color: #faa9ba !important;
+  background-color: #f994ba !important;
 }
 
 .bg-info {
@@ -409,7 +409,7 @@ a {
 }
 
 .lay-header {
-  background-color: #ffc0cb;
+  background-color: #f994ba;
 }
 
 .back-cell {
@@ -418,7 +418,7 @@ a {
 }
 
 .lay-cell {
-  background-color: #ffc0cb;
+  background-color: #f994ba;
   cursor: pointer;
 }
 
@@ -445,7 +445,7 @@ a {
 }
 
 .pink {
-  background: #f4aab9;
+  background: #f994ba;
   cursor: pointer;
 }
 
@@ -454,11 +454,11 @@ a {
 }
 
 .casino-odds-box.lay {
-  background-color: #faa9ba !important;
+  background-color: #f994ba !important;
 }
 
 .lay {
-  background-color: #faa9ba !important;
+  background-color: #f994ba !important;
 }
 
 .fancy-min-max {
@@ -2378,7 +2378,7 @@ small {
   content: "";
   height: 100%;
   width: 50%;
-  background-color: #faa9ba !important;
+  background-color: #f994ba !important;
   position: absolute;
   top: 0;
   right: 0;
@@ -2533,9 +2533,11 @@ fieldset:disabled .btn {
 .loader-overlay {
   position: fixed;
   z-index: 11111;
+  inset: 0;
   width: 100%;
   height: 100vh;
-  background: rgb(255 255 255 / 50%);
+  height: 100dvh;
+  background: #ffffff;
   top: 0;
   display: flex;
   justify-content: center;
@@ -2546,6 +2548,14 @@ fieldset:disabled .btn {
 .loader-overlay i {
   font-size: 3rem;
   animation: spin 1s linear infinite;
+}
+
+.loader-ten-img {
+  width: 236px;
+  max-width: 72vw;
+  height: auto;
+  display: block;
+  object-fit: contain;
 }
 
 /* fallback spin animation if not using FontAwesome’s fa-spin */

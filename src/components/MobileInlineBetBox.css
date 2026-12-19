@@ -1,0 +1,192 @@
+.mob-inline-bet-box {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0;
+  padding: 10px 6px 8px;
+  color: #111111;
+  text-align: left;
+  font-family: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.mob-inline-bet-box.is-lay {
+  background-color: #f994ba;
+}
+
+.mob-inline-bet-box.is-lay.has-stake {
+  background-color: #e0709b;
+}
+
+.mob-inline-bet-box.is-back {
+  background-color: #72bbef;
+}
+
+.mob-inline-bet-box.is-back.has-stake {
+  background-color: #52a3df;
+}
+
+.mob-ibet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mob-ibet-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mob-ibet-profit {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.mob-ibet-mid {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mob-ibet-grid {
+  flex: 0 0 56%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background-color: transparent;
+  border: 0;
+}
+
+.mob-ibet-chip {
+  background-color: #2b2b2b;
+  color: #ffffff;
+  border: 0;
+  border-radius: 0;
+  height: 36px;
+  padding: 0 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mob-ibet-chip:active {
+  background-color: #444444;
+}
+
+.mob-ibet-right {
+  flex: 0 0 27.5%;
+  min-width: 102px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 6px;
+  padding-bottom: 2px;
+}
+
+.mob-ibet-odds {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111111;
+  line-height: 1.15;
+  padding-right: 1px;
+}
+
+.mob-ibet-amount {
+  width: 100%;
+  height: 34px;
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  border: 0 !important;
+  border-radius: 1px !important;
+  padding: 4px 8px !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.mob-ibet-amount::placeholder {
+  color: #888888;
+}
+
+.mob-ibet-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.mob-ibet-left-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mob-ibet-btn {
+  height: 36px;
+  border: 0;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mob-ibet-close {
+  background-color: #d94148;
+  color: #ffffff;
+  min-width: 68px;
+}
+
+.mob-ibet-clear {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-width: 78px;
+}
+
+.mob-ibet-submit {
+  background-color: #1b9a34;
+  color: #ffffff;
+  width: 27.5%;
+  min-width: 102px;
+}
+
+.mob-ibet-submit.is-disabled,
+.mob-ibet-submit:disabled {
+  background-color: #7eb865;
+  color: #f4f4f4;
+  cursor: not-allowed;
+  opacity: 0.92;
+}
+
+.mob-inline-bet-row td {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.mob-inline-bet-flex-row {
+  width: 100%;
+  flex: 0 0 100%;
+}

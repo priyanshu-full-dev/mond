@@ -1,7 +1,296 @@
 .table-text-details {
   color: var(--text-table);
   display: -webkit-box;
-  -webkit-line-clamp: 2; /* number of lines */
+  -webkit-line-clamp: 2;
+  /* number of lines */
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+@media only screen and (max-width: 1199px) {
+  .mobile-inplay-sections {
+    background-color: #ffffff;
+    padding-bottom: 4px;
+  }
+
+  .inplay-sport-group {
+    background-color: #ffffff;
+  }
+
+  .inplay-sport-header {
+    background-color: #222222;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 12px 10px;
+  }
+
+  .inplay-match-card {
+    background-color: #ffffff;
+    border-bottom: 1px solid #d5dbe0;
+  }
+
+  .inplay-match-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 8px 7px;
+    color: #111111;
+    text-decoration: none;
+  }
+
+  .inplay-live-col {
+    flex: 0 0 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #777777;
+    padding-right: 8px;
+    min-height: 36px;
+  }
+
+  .inplay-live-badge {
+    position: relative;
+    display: inline-block;
+    color: #05a660;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.1;
+    padding-bottom: 4px;
+  }
+
+  .inplay-live-badge::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 100%;
+    right: 0;
+    height: 2px;
+    background-color: #05a660;
+    border-radius: 1px;
+    animation: live-bar-sweep 1.8s ease-in-out infinite;
+  }
+
+  @keyframes live-bar-sweep {
+    0% {
+      left: 100%;
+      right: 0%;
+    }
+
+    25% {
+      left: 0%;
+      right: 0%;
+    }
+
+    50% {
+      left: 0%;
+      right: 100%;
+    }
+
+    75% {
+      left: 0%;
+      right: 0%;
+    }
+
+    100% {
+      left: 100%;
+      right: 0%;
+    }
+  }
+
+  .inplay-match-meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .inplay-match-name {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #111111;
+    line-height: 1.28;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .inplay-match-sub {
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #333333;
+    line-height: 1.22;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .inplay-match-icons {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    color: #1b1b1b;
+    min-width: auto;
+  }
+
+  .inplay-icons-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .inplay-icons-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    line-height: 1;
+  }
+
+  .inplay-flag {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1b1b1b;
+    letter-spacing: 0.2px;
+    line-height: 1;
+  }
+
+  .inplay-odds-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 3px;
+    padding: 0 6px 5px;
+  }
+
+  .inplay-odd-cell {
+    position: relative;
+    overflow: hidden;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111111;
+    line-height: 1;
+  }
+
+  .inplay-odd-cell>svg {
+    position: relative;
+    z-index: 2;
+  }
+
+  .inplay-odd-cell.back {
+    background-color: #72bbef !important;
+  }
+
+  .inplay-odd-cell.lay {
+    background-color: #faa9ba !important;
+  }
+
+  .inplay-odd-cell.is-locked::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(24, 28, 34, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .inplay-odd-cell.back.is-locked {
+    background-color: #4c5964 !important;
+  }
+
+  .inplay-odd-cell.lay.is-locked {
+    background-color: #694c54 !important;
+  }
+
+  .inplay-odd-cell:nth-child(3).is-locked,
+  .inplay-odd-cell:nth-child(4).is-locked {
+    background-color: #595a5c !important;
+  }
+
+  .inplay-upcoming-time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #555555;
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .inplay-coming-up-header {
+    background-color: #f4f5f6;
+    color: #222222;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 2px 10px;
+    border-bottom: 1px solid #d9dee2;
+  }
+
+  .inplay-empty-state {
+    padding: 18px 10px;
+    text-align: center;
+    font-size: 13px;
+    color: #555555;
+    background-color: #ffffff;
+  }
+
+  .mobile-casino-sections {
+    background-color: #f2f3f5;
+    padding-top: 2px;
+  }
+
+  .mobile-casino-section {
+    background-color: #ffffff;
+    margin-bottom: 2px;
+  }
+
+  .mobile-casino-section-header {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    padding: 6px 8px;
+  }
+
+  .mobile-casino-scroll-row {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .mobile-casino-scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-casino-scroll-card {
+    flex: 0 0 32%;
+    min-width: 112px;
+    height: 78px;
+    padding: 0;
+    border: 0;
+    background-color: #000000;
+    overflow: hidden;
+    display: block;
+    text-decoration: none;
+  }
+
+  .mobile-casino-scroll-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 }

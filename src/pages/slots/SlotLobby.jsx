@@ -213,7 +213,11 @@ const SlotLobby = () => {
         />
       ) : (
         <div className="loader-overlay">
-          <i className="fas fa-spinner fa-spin"></i>
+          <img
+            src="/loder/loader-ten.gif"
+            alt="Loading..."
+            className="loader-ten-img"
+          />
         </div>
       )}
     </div>

@@ -14,7 +14,8 @@ const CurrentBet = () => {
   const [bets, setBets] = useState([]);
   const [filterType, setFilterType] = useState("all");
   const [selectGameType, setSelectGameType] = useState("game");
-  const [showEntries, setShowEntries] = useState(10);
+  const [showEntries, setShowEntries] = useState(25);
+  const [betStatus, setBetStatus] = useState("matched");
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedRows, setSelectedRows] = useState([]); // Stores bet IDs
   const [totalServerBets, setTotalServerBets] = useState(0);
@@ -123,33 +124,163 @@ const CurrentBet = () => {
 
   // console.log("currentData", currentData);
 
+  const displayedBets = betStatus === "deleted" ? [] : bets;
+  const shownTotalBets = betStatus === "deleted" ? 0 : displayTotalBets;
+  const shownTotalAmount = betStatus === "deleted" ? 0 : displayTotalAmount;
+
   return (
-    <div className="report-page">
+    <div className="report-page current-bet-page">
       <div className="center-container">
         <div className="card">
-          <CasinoHeader
-            title="Current Bets"
-            className="card-header report-title-card-header"
-          />
+          <div className="d-none d-xl-block">
+            <CasinoHeader
+              title="Current Bets"
+              className="card-header report-title-card-header"
+            />
+          </div>
+          <div className="mob-report-title d-xl-none">Current Bets</div>
           <div className="card-body">
-            <CasinoForm
-              fetchCurrentBet={fetchCurrentBet}
-              selectGameType={selectGameType}
-              setSelectGameType={setSelectGameType}
-              setBets={setBets}
-            />
-            <CasinoControls
-              searchTerm={searchTerm}
-              setSearchTerm={setSearchTerm}
-              filterType={filterType}
-              setFilterType={setFilterType}
-              totalBets={displayTotalBets}
-              totalAmount={displayTotalAmount}
-              showEntries={showEntries}
-              setShowEntries={setShowEntries}
-            />
+            {/* Mobile top Search bar */}
+            <div className="mob-report-search-wrap d-xl-none">
+              <input
+                type="search"
+                className="mob-report-search-input"
+                placeholder="Search"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              <i
+                className="fas fa-search mob-report-search-icon"
+                aria-hidden="true"
+              />
+            </div>
 
-            <div className="mt-2  table-responsive">
+            {/* Mobile Sports | Casino dark tab bar */}
+            <div className="mob-bet-tabs d-xl-none">
+              <button
+                type="button"
+                className={`mob-bet-tab ${selectGameType === "game" ? "active" : ""}`}
+                onClick={() => {
+                  if (selectGameType !== "game") {
+                    setBets([]);
+                    setSelectGameType("game");
+                  }
+                }}
+              >
+                Sports
+              </button>
+              <button
+                type="button"
+                className={`mob-bet-tab ${selectGameType === "casino" ? "active" : ""}`}
+                onClick={() => {
+                  if (selectGameType !== "casino") {
+                    setBets([]);
+                    setSelectGameType("casino");
+                  }
+                }}
+              >
+                Casino
+              </button>
+            </div>
+
+            {/* Mobile radio row 1: Matched / Deleted */}
+            <div className="mob-bet-radio-row d-xl-none">
+              <label className="mob-bet-radio">
+                <input
+                  type="radio"
+                  name="mobBetStatus"
+                  checked={betStatus === "matched"}
+                  onChange={() => setBetStatus("matched")}
+                />
+                <span className="mob-bet-radio-dot" />
+                <span>Matched</span>
+              </label>
+              <label className="mob-bet-radio">
+                <input
+                  type="radio"
+                  name="mobBetStatus"
+                  checked={betStatus === "deleted"}
+                  onChange={() => setBetStatus("deleted")}
+                />
+                <span className="mob-bet-radio-dot" />
+                <span>Deleted</span>
+              </label>
+            </div>
+
+            {/* Mobile Show Entries + Export icons */}
+            <div className="d-flex d-xl-none align-items-center justify-content-between mob-bet-entries-row">
+              <div className="d-flex align-items-center gap-2">
+                <span className="mob-bet-entries-label">Show</span>
+                <select
+                  className="form-select mob-entries-select"
+                  value={showEntries}
+                  onChange={(e) => setShowEntries(Number(e.target.value))}
+                >
+                  {[10, 25, 50, 100].map((num) => (
+                    <option key={num} value={num}>
+                      {num}
+                    </option>
+                  ))}
+                </select>
+                <span className="mob-bet-entries-label">Entries</span>
+              </div>
+              <div className="mob-export-icons">
+                <i className="fas fa-file-pdf" aria-label="PDF" />
+                <i className="fas fa-file-excel" aria-label="Excel" />
+              </div>
+            </div>
+
+            {/* Mobile radio row 2: All / Back / Lay */}
+            <div className="mob-bet-radio-row d-xl-none">
+              {[
+                { key: "all", label: "All" },
+                { key: "back", label: "Back" },
+                { key: "lay", label: "Lay" },
+              ].map((opt) => (
+                <label key={opt.key} className="mob-bet-radio">
+                  <input
+                    type="radio"
+                    name="mobBetFilter"
+                    checked={filterType === opt.key}
+                    onChange={() => setFilterType(opt.key)}
+                  />
+                  <span className="mob-bet-radio-dot" />
+                  <span>{opt.label}</span>
+                </label>
+              ))}
+            </div>
+
+            {/* Mobile Total Bets / Total Amount */}
+            <div className="mob-bet-totals d-xl-none">
+              <span>
+                Total Bets: <strong>{shownTotalBets}</strong>
+              </span>
+              <span>
+                Total Amount: <strong>{shownTotalAmount}</strong>
+              </span>
+            </div>
+
+            {/* Desktop Form & Controls */}
+            <div className="d-none d-xl-block">
+              <CasinoForm
+                fetchCurrentBet={fetchCurrentBet}
+                selectGameType={selectGameType}
+                setSelectGameType={setSelectGameType}
+                setBets={setBets}
+              />
+              <CasinoControls
+                searchTerm={searchTerm}
+                setSearchTerm={setSearchTerm}
+                filterType={filterType}
+                setFilterType={setFilterType}
+                totalBets={displayTotalBets}
+                totalAmount={displayTotalAmount}
+                showEntries={showEntries}
+                setShowEntries={setShowEntries}
+              />
+            </div>
+
+            <div className="mt-2 table-responsive mob-report-table-wrap">
               <table className="table table-bordered">
                 <thead>
                   <tr>
@@ -161,99 +292,105 @@ const CurrentBet = () => {
                     <th className="text-end">Amount</th>
                     <th>Place Date</th>
                     <th>
-                      <input
-                        type="checkbox"
-                        ref={headerCheckboxRef}
-                        onChange={toggleSelectAll}
+                      <span className="d-none d-xl-inline">
+                        <input
+                          type="checkbox"
+                          ref={headerCheckboxRef}
+                          onChange={toggleSelectAll}
                           checked={
                             selectedRows.length === bets.length &&
                             bets.length > 0
                           }
                         />
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {bets.length > 0 ? (
-                      bets.map((item, index) => (
-                        <tr key={item._id || index}>
-                          {selectGameType === "game" && (
-                            <td
-                              className={`text-capitalize ${item?.betType === "lay" ? "bg-pink" : "bg-info"}`}
-                            >
-                              {sport?.[item?.etid]}
-                            </td>
-                          )}
+                      </span>
+                      <span className="d-xl-none">Action</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {displayedBets.length > 0 ? (
+                    displayedBets.map((item, index) => (
+                      <tr key={item._id || index}>
+                        {selectGameType === "game" && (
+                          <td
+                            className={`text-capitalize ${item?.betType === "lay" ? "bg-pink" : "bg-info"}`}
+                          >
+                            {sport?.[item?.etid]}
+                          </td>
+                        )}
+                        <td
+                          className={
+                            item?.betType === "lay" ? "bg-pink" : "bg-info"
+                          }
+                        >
+                          {selectGameType === "game"
+                            ? item.eventName
+                            : item?.gType}
+                        </td>
+                        {selectGameType === "game" && (
                           <td
                             className={
                               item?.betType === "lay" ? "bg-pink" : "bg-info"
                             }
                           >
-                            {selectGameType === "game"
-                              ? item.eventName
-                              : item?.gType}
+                            {item.marketName}
                           </td>
-                          {selectGameType === "game" && (
-                            <td
-                              className={
-                                item?.betType === "lay" ? "bg-pink" : "bg-info"
-                              }
-                            >
-                              {item.marketName}
-                            </td>
-                          )}
-                          <td
-                            className={
-                              item?.betType === "lay" ? "bg-pink" : "bg-info"
-                            }
-                          >
-                            {item.sectionName}
-                          </td>
-                          <td
-                            className={`text-end
-                              ${item?.betType === "lay" ? "bg-pink" : "bg-info"}
-                            `}
-                          >
-                            {item.uRate}
-                          </td>
-                          <td
-                            className={`text-end
-                             ${item?.betType === "lay" ? "bg-pink" : "bg-info"}
-                            `}
-                          >
-                            {item.amount}
-                          </td>
-                          <td
-                            className={
-                              item?.betType === "lay" ? "bg-pink" : "bg-info"
-                            }
-                          >
-                            {moment(item.createdAt).format("DD/MM/YYYY HH:mm:ss")}
-                          </td>
-                          <td
-                            className={
-                              item?.betType === "lay" ? "bg-pink" : "bg-info"
-                            }
-                          >
-                            <input
-                              type="checkbox"
-                              checked={selectedRows.includes(item._id)}
-                              onChange={() => toggleRow(item._id)}
-                            />
-                          </td>
-                        </tr>
-                      ))
+                        )}
+                        <td
+                          className={
+                            item?.betType === "lay" ? "bg-pink" : "bg-info"
+                          }
+                        >
+                          {item.sectionName}
+                        </td>
+                        <td
+                          className={`text-end
+                            ${item?.betType === "lay" ? "bg-pink" : "bg-info"}
+                          `}
+                        >
+                          {item.uRate}
+                        </td>
+                        <td
+                          className={`text-end
+                           ${item?.betType === "lay" ? "bg-pink" : "bg-info"}
+                          `}
+                        >
+                          {item.amount}
+                        </td>
+                        <td
+                          className={
+                            item?.betType === "lay" ? "bg-pink" : "bg-info"
+                          }
+                        >
+                          {moment(item.createdAt).format("DD/MM/YYYY HH:mm:ss")}
+                        </td>
+                        <td
+                          className={
+                            item?.betType === "lay" ? "bg-pink" : "bg-info"
+                          }
+                        >
+                          <input
+                            type="checkbox"
+                            checked={selectedRows.includes(item._id)}
+                            onChange={() => toggleRow(item._id)}
+                          />
+                        </td>
+                      </tr>
+                    ))
                   ) : (
                     <tr>
-                      <td colSpan="6" className="text-center">
-                        No results found
+                      <td
+                        colSpan={selectGameType === "game" ? 8 : 6}
+                        className="text-center mob-no-records"
+                      >
+                        no records found
                       </td>
                     </tr>
                   )}
                 </tbody>
               </table>
             </div>
-            <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mt-2">
+            <div className="d-none d-xl-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mt-2">
               <small className="text-muted">
                 {totalBets === 0
                   ? "Showing 0 to 0 of 0 entries"
@@ -288,7 +425,6 @@ const CasinoForm = ({
       <div className="col-lg-2 col-md-3">
         <select
           className="form-select mb-4"
-          defaultValue={selectGameType}
           value={selectGameType}
           onChange={(event) => {
             setBets([]);
@@ -335,7 +471,7 @@ const CasinoControls = ({
             value={showEntries}
             onChange={(e) => setShowEntries(Number(e.target.value))}
           >
-            {[10, 20, 30, 40, 50].map((num) => (
+            {[10, 25, 50, 100].map((num) => (
               <option key={num} value={num}>
                 {num}
               </option>

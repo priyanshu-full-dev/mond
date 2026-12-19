@@ -21,7 +21,19 @@
   left: 0;
   height: 100%;
   width: 100%;
-  background-color: #ffffff90;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.spinner-loader-img {
+  width: 150px;
+  max-width: 60%;
+  height: auto;
+  display: block;
+  object-fit: contain;
 }
 .dot-spinner__dot {
   position: absolute;

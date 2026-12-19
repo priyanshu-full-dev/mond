@@ -74,3 +74,139 @@
 .report-page .table-responsive {
   min-height: calc(100vh - 350px);
 }
+
+.report-page .form-control,
+.report-page .form-select {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  border: 1px solid #777777 !important;
+  border-radius: 0 !important;
+}
+
+.report-page .date-picker i {
+  color: #333333 !important;
+}
+
+@media only screen and (max-width: 1199px) {
+  .report-page {
+    background-color: #ffffff;
+  }
+
+  .report-page .card {
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+    background-color: #ffffff !important;
+  }
+
+  .report-page .card-body {
+    padding: 6px 8px 16px !important;
+    background-color: #ffffff !important;
+  }
+
+  .mob-report-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111111;
+    padding: 8px 8px 4px;
+    background-color: #ffffff;
+  }
+
+  .mob-report-search-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .mob-report-search-input {
+    width: 100%;
+    height: 36px;
+    border: 1px solid #777777;
+    border-radius: 0;
+    background-color: #ffffff;
+    color: #111111;
+    font-size: 13.5px;
+    padding: 6px 34px 6px 10px;
+    outline: none;
+  }
+
+  .mob-report-search-input::placeholder {
+    color: #555555;
+  }
+
+  .mob-report-search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #555555;
+    pointer-events: none;
+  }
+
+  .mob-field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #222222;
+    margin-bottom: 3px;
+  }
+
+  .report-page .form-control,
+  .report-page .form-select {
+    height: 36px;
+    font-size: 13px !important;
+    padding: 4px 8px !important;
+  }
+
+  .mob-submit-btn {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border: 0 !important;
+    height: 38px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    margin-top: 2px;
+  }
+
+  .mob-entries-select {
+    width: 68px !important;
+    height: 32px !important;
+    font-size: 13px !important;
+    padding: 2px 6px !important;
+  }
+
+  .mob-export-icons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    color: #777777;
+  }
+
+  .report-page .table-responsive.mob-report-table-wrap {
+    min-height: 0 !important;
+  }
+
+  .report-page .table thead th {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    padding: 6px 6px !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+    white-space: nowrap;
+  }
+
+  .acct-stmt-page .table tbody td {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    border-color: #999999 !important;
+    font-size: 12px !important;
+    padding: 7px 6px !important;
+  }
+
+  .report-page .mob-no-records {
+    padding: 10px 6px !important;
+    font-size: 13px !important;
+    color: #222222 !important;
+  }
+}

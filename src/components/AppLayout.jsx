@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
+import MobileSidebar from "@/components/MobileSidebar";
 import { useEffect, useState } from "react";
 import { getTreeList } from "@/services/layout";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -18,6 +19,7 @@ function AppLayout({ children }) {
 
   const [treeList, setTreeList] = useState([]);
   const [allList, setAllList] = useState([]);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   const fetchSidebarData = async () => {
 
@@ -110,7 +112,18 @@ function AppLayout({ children }) {
     <>
       {pathname !== "/404" ? (
         <>
-          {!isLoginPage && <Header />}
+          {!isLoginPage && (
+            <Header onMenuClick={() => setIsMobileSidebarOpen(true)} />
+          )}
+
+          {!isLoginPage && (
+            <MobileSidebar
+              isOpen={isMobileSidebarOpen}
+              onClose={() => setIsMobileSidebarOpen(false)}
+              treeList={treeList}
+              allList={allList}
+            />
+          )}
 
           <div
             className={`main-container ${

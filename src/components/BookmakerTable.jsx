@@ -10,6 +10,7 @@ const BookmakerTable = ({
   stake,
   spotsData,
   isCasino = false,
+  renderInlineBetBox,
   // bet_limit,
 }) => {
   const prevOddsRef = useRef({});
@@ -86,6 +87,7 @@ const BookmakerTable = ({
             );
 
             const latestAmount = profitLoss + newAmt;
+            const inlineBetEl = renderInlineBetBox?.(data, item);
             return (
               <React.Fragment key={idx}>
                 <tr>
@@ -184,6 +186,13 @@ const BookmakerTable = ({
                     </>
                   )}
                 </tr>
+                {inlineBetEl && (
+                  <tr className="mob-inline-bet-row">
+                    <td colSpan={3} className="p-0 border-0">
+                      {inlineBetEl}
+                    </td>
+                  </tr>
+                )}
                 {item?.rem && (
                   <tr>
                     <td colSpan={3}>

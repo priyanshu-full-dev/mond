@@ -9,6 +9,29 @@
   position: relative;
   height: 73px;
 }
+.logo-header {
+  display: flex;
+  align-items: center;
+}
+
+.mobile-menu-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.mobile-back-btn {
+  margin-right: 8px;
+  opacity: 0.78;
+}
+
 .user-details {
   display: flex;
   align-items: center;

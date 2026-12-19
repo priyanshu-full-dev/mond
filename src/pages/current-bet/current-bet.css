@@ -74,3 +74,219 @@
 .report-page .table-responsive {
   min-height: calc(100vh - 350px);
 }
+
+.current-bet-page .form-control,
+.current-bet-page .form-select {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  border: 1px solid #777777 !important;
+  border-radius: 0 !important;
+}
+
+@media only screen and (max-width: 1199px) {
+  .current-bet-page {
+    background-color: #ffffff;
+  }
+
+  .current-bet-page .card {
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+    background-color: #ffffff !important;
+  }
+
+  .current-bet-page .card-body {
+    padding: 6px 0 16px !important;
+    background-color: #ffffff !important;
+  }
+
+  .current-bet-page .mob-report-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111111;
+    padding: 8px 8px 4px;
+    background-color: #ffffff;
+  }
+
+  .current-bet-page .mob-report-search-wrap {
+    position: relative;
+    padding: 0 8px;
+    margin-bottom: 10px;
+  }
+
+  .current-bet-page .mob-report-search-input {
+    width: 100%;
+    height: 36px;
+    border: 1px solid #777777;
+    border-radius: 0;
+    background-color: #ffffff;
+    color: #111111;
+    font-size: 13.5px;
+    padding: 6px 34px 6px 10px;
+    outline: none;
+  }
+
+  .current-bet-page .mob-report-search-input::placeholder {
+    color: #555555;
+  }
+
+  .current-bet-page .mob-report-search-icon {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #555555;
+    pointer-events: none;
+  }
+
+  .mob-bet-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background-color: #262626;
+    width: 100%;
+    height: 44px;
+    margin-bottom: 12px;
+  }
+
+  .mob-bet-tab {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 4px 5px;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .mob-bet-tab.active {
+    border-bottom-color: #ffffff;
+    font-weight: 600;
+  }
+
+  .mob-bet-radio-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 8px;
+    margin-bottom: 10px;
+  }
+
+  .mob-bet-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #111111;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .mob-bet-radio input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mob-bet-radio-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid #444444;
+    background-color: #ffffff;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .mob-bet-radio input:checked + .mob-bet-radio-dot {
+    border-color: var(--bg-primary);
+    background-color: var(--bg-primary);
+  }
+
+  .mob-bet-entries-row {
+    padding: 0 8px;
+    margin-bottom: 10px;
+  }
+
+  .mob-bet-entries-label {
+    font-size: 12.5px;
+    color: #222222;
+    font-weight: 500;
+  }
+
+  .current-bet-page .mob-entries-select {
+    width: 72px !important;
+    height: 32px !important;
+    font-size: 13px !important;
+    padding: 2px 6px !important;
+  }
+
+  .current-bet-page .mob-export-icons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    color: #777777;
+  }
+
+  .mob-bet-totals {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    color: #111111;
+  }
+
+  .mob-bet-totals strong {
+    font-weight: 600;
+  }
+
+  .current-bet-page .table-responsive.mob-report-table-wrap {
+    min-height: 0 !important;
+    padding: 0 6px;
+  }
+
+  .current-bet-page .table {
+    border-color: #666666 !important;
+  }
+
+  .current-bet-page .table thead th {
+    background-color: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    padding: 6px 4px !important;
+    border: 1px solid rgba(0, 0, 0, 0.14) !important;
+    white-space: normal !important;
+    line-height: 1.15;
+    vertical-align: middle;
+  }
+
+  .current-bet-page .table tbody td {
+    font-size: 11.5px !important;
+    padding: 6px 4px !important;
+    border-color: #777777 !important;
+    color: #111111 !important;
+  }
+
+  .current-bet-page .table tbody td.bg-pink {
+    background-color: #f994ba !important;
+  }
+
+  .current-bet-page .table tbody td.bg-info {
+    background-color: #72bbef !important;
+  }
+
+  .current-bet-page .mob-no-records {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    padding: 10px 6px !important;
+    font-size: 13px !important;
+  }
+}

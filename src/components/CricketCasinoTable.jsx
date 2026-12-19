@@ -3,7 +3,7 @@ import React, { useRef, useEffect, useState } from "react";
 import "./RunTable.css";
 import { renderMinMaxBox } from "@/libs/utils";
 
-const CricketCasinoTable = ({ data, onSelect, spotsData, bet_limit, bookBet }) => {
+const CricketCasinoTable = ({ data, onSelect, spotsData, bet_limit, bookBet, renderInlineBetBox }) => {
   const prevOddsRef = useRef({});
   const [blinkCells, setBlinkCells] = useState({});
   // const minLimit = bet_limit?.min;
@@ -51,6 +51,7 @@ const CricketCasinoTable = ({ data, onSelect, spotsData, bet_limit, bookBet }) =
               (gStatusUpper.length > 0 && !["ACTIVE", "OPEN"].includes(gStatusUpper));
             const bets = (bookBet?.bets || []).filter((bet) => String(bet.sectionId) === String(item?.sid));
     const profitLoss = bets.length > 0 ? bets.reduce((sum, bet) => sum + (bet.betType === "lay" ? -Number(bet.amount) : Number(bet.amount) * (parseFloat(bet.odds || bet.uRate || 0) - 1)), 0) : undefined;
+    const inlineBetEl = renderInlineBetBox?.(data, item);
             return (
               <React.Fragment key={idx}>
                 <tr>
@@ -92,6 +93,13 @@ const CricketCasinoTable = ({ data, onSelect, spotsData, bet_limit, bookBet }) =
                     </td>
                   )}
                 </tr>
+                {inlineBetEl && (
+                  <tr className="mob-inline-bet-row">
+                    <td colSpan={2} className="p-0 border-0">
+                      {inlineBetEl}
+                    </td>
+                  </tr>
+                )}
                 {item?.rem && (
                   <tr>
                     <td colSpan={2}>

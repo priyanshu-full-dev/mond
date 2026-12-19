@@ -90,8 +90,8 @@ const ThreeCardJ = ({ data, onSelect, bookBet }) => {
       <CardSection
         title="No"
         cards={andarCards}
-        bgColor="#FAA9BA"
-        borderColor="#FAA9BA"
+        bgColor="#f994ba"
+        borderColor="#f994ba"
         isSuspend={findBet("No")?.gstatus === "SUSPENDED"}
         odd={findBet("No")?.b}
         onSelect={(card) => {

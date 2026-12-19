@@ -1,9 +1,9 @@
 "use client";
 import React, { useRef, useEffect, useState } from "react";
 import "./RunTable.css";
-import { renderMinMaxBox } from "@/libs/utils";
+import { formatAmount, renderMinMaxBox } from "@/libs/utils";
 
-const OddEvenBetsTable = ({ data, onSelect, spotsData, bet_limit, bookBet }) => {
+const OddEvenBetsTable = ({ data, onSelect, spotsData, bet_limit, bookBet, renderInlineBetBox }) => {
   const grouped = [[], []]; // 2 columns
   const prevOddsRef = useRef({});
   const [blinkCells, setBlinkCells] = useState({});
@@ -91,6 +91,8 @@ const OddEvenBetsTable = ({ data, onSelect, spotsData, bet_limit, bookBet }) => 
       </>
     );
 
+    const inlineBetEl = renderInlineBetBox?.(data, item);
+
     return (
       <React.Fragment key={item.sid}>
         <tr>
@@ -137,6 +139,32 @@ const OddEvenBetsTable = ({ data, onSelect, spotsData, bet_limit, bookBet }) => 
             </>
           )}
         </tr>
+        {inlineBetEl && (
+          <tr className="mob-inline-bet-row">
+            <td colSpan={isMobile ? 3 : 4} className="p-0 border-0">
+              {inlineBetEl}
+            </td>
+          </tr>
+        )}
+        {isMobile && (Number(item?.min) > 0 || Number(item?.max) > 0) && (() => {
+          const fmt = (val) => {
+            const n = Number(val);
+            if (!Number.isFinite(n) || n <= 0) return "";
+            if (n >= 10000000) return `${+(n / 10000000).toFixed(2)}Cr`;
+            if (n >= 100000) return `${+(n / 100000).toFixed(2)}L`;
+            if (n >= 1000) return `${+(n / 1000).toFixed(2)}K`;
+            return String(Math.round(n));
+          };
+          return (
+            <tr className="gd-mobile-minmax-row">
+              <td colSpan={3}>
+                {Number(item?.min) > 0 ? `Min:${fmt(item.min)}` : ""}
+                {Number(item?.min) > 0 && Number(item?.max) > 0 ? " " : ""}
+                {Number(item?.max) > 0 ? `Max:${fmt(item.max)}` : ""}
+              </td>
+            </tr>
+          );
+        })()}
         {item?.rem && (
           <tr>
             <td colSpan={4}>
@@ -157,6 +185,19 @@ const OddEvenBetsTable = ({ data, onSelect, spotsData, bet_limit, bookBet }) => 
         ?.map((col, colIdx) => (
           <div key={colIdx} className="fancy-row">
             <table className="common-table table table-bordered table-sm">
+              {isMobile && (
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th className="text-center bg-info text-dark market-responsive-w-80">
+                      Odd
+                    </th>
+                    <th className="text-center bg-info text-dark market-responsive-w-80">
+                      Even
+                    </th>
+                  </tr>
+                </thead>
+              )}
               <tbody>
                 {col.map((item, rowIdx) =>
                   renderRow(item, colIdx * data.section.length + rowIdx)

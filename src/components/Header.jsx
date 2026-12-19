@@ -1,10 +1,9 @@
-import { Link } from "react-router-dom";
-import React, { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
 import "./Header.css";
 import { Dropdown } from "react-bootstrap";
 import { showToast } from "@/libs/toast-utilis";
 import { useUser } from "@/Context/UserProvider";
-import { useNavigate } from "react-router-dom";
 import CommonModal from "./CommonModal";
 import PriceTabs from "./PriceTabs";
 import { getButtonList } from "@/services/dashboard";
@@ -22,6 +21,7 @@ import { useDomainConfig } from "@/Context/DomainProvider";
 // import homeSvg from "../../public/v91/static/front/img/icons/home-solid.svg";
 import { encryptPayload, getEnv } from "@/libs/crypto";
 import { formatBalance } from "../libs/utils";
+import MobileAccountDrawer from "./MobileAccountDrawer";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -40,16 +40,74 @@ const navLinks = [
   { label: "Lottery", href: "/lottery" },
 ];
 const STORAGE_URL = getEnv("VITE_API_STORAGE");
-const Logo = ({ headerLogo }) => (
+const BACK_BTN_PREFIXES = [
+  "/game-details",
+  "/cricketv",
+  "/virtual-cricket",
+  "/casino/",
+  "/account-statement",
+  "/current-bet",
+  "/activity-log",
+  "/casino-results",
+  "/live-casino-bets",
+  "/secure-auth",
+  "/change-password",
+  "/deposit",
+  "/withdraw",
+  "/deposit-statement",
+  "/withdraw-statement",
+  "/bonus",
+  "/slot-lobby",
+  "/vimaan",
+];
+
+const Logo = ({ headerLogo, onMenuClick, showBackButton, onBackClick }) => (
   <div className="logo-header">
-    <Link className="d-xl-none" to="/">
-      {/* <i class="fas fa-home"></i> */}
-      <img
-        src="/v91/static/front/img/icons/home-solid.svg"
-        alt="home"
-        className="home-svg me-1"
-      />
-    </Link>
+    {showBackButton ? (
+      <button
+        type="button"
+        className="mobile-menu-btn mobile-back-btn d-xl-none"
+        aria-label="Go back"
+        onClick={onBackClick}
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 16 24"
+          width="14"
+          height="22"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M12.5 2.5L3.5 12l9 9.5"
+            stroke="currentColor"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+    ) : (
+      <button
+        type="button"
+        className="mobile-menu-btn d-xl-none"
+        aria-label="Open menu"
+        onClick={onMenuClick}
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 20"
+          width="22"
+          height="18"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <rect x="0" y="1" width="24" height="3" rx="1.5" />
+          <rect x="0" y="8.5" width="24" height="3" rx="1.5" />
+          <rect x="0" y="16" width="24" height="3" rx="1.5" />
+        </svg>
+      </button>
+    )}
     <Link to="/">
       {headerLogo ? (
         <img
@@ -104,6 +162,7 @@ const UserOptions = ({
 }) => {
   const [selectedRules, setSelectedRules] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isAccountDrawerOpen, setIsAccountDrawerOpen] = useState(false);
   useEffect(() => {
     setSelectedRules(rules?.[0]);
   }, [rules]);
@@ -169,7 +228,21 @@ const UserOptions = ({
               {String(formatBalance(userDetails?.exp)).replace(/,/g, "")}
             </span>
           </span>
-          <Dropdown className="d-xl-none">
+          <button
+            type="button"
+            className="user-name user-name-responsive d-xl-none"
+            onClick={() => setIsAccountDrawerOpen(true)}
+          >
+            <span>{userDetails?.username}</span>
+          </button>
+          <MobileAccountDrawer
+            isOpen={isAccountDrawerOpen}
+            onClose={() => setIsAccountDrawerOpen(false)}
+            userDetails={userDetails}
+            onSignOut={onSignOut}
+            onOpenButtonValues={() => setButtonValueModalShow(true)}
+          />
+          <Dropdown className="d-none">
             <Dropdown.Toggle
               id="dropdown-autoclose-true"
               className="user-name user-name-responsive dropdown-toggle"
@@ -463,7 +536,7 @@ const Navigation = () => (
   </div>
 );
 
-const Header = () => {
+const Header = ({ onMenuClick }) => {
   const [showDetails, setShowDetails] = useState(false);
   const [showMarket, setShowMarket] = useState(false);
   const [bets, setBets] = useState(null);
@@ -476,7 +549,19 @@ const Header = () => {
   const [buttonValueModalShow, setButtonValueModalShow] = useState(false);
   const [isMobileView, setIsMobileView] = useState(false);
   const [buttonList, setButtonList] = useState(null);
+  const headerRef = useRef(null);
   const route = useNavigate();
+  const { pathname } = useLocation();
+  const showBackButton = BACK_BTN_PREFIXES.some((prefix) =>
+    pathname.startsWith(prefix)
+  );
+  const handleBackClick = () => {
+    if (window.history.length > 1) {
+      route(-1);
+    } else {
+      route("/");
+    }
+  };
   const {
     user,
     logout,
@@ -618,10 +703,46 @@ const Header = () => {
     } catch (error) {}
   };
 
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+
+    const syncHeaderHeight = () => {
+      if (window.innerWidth < 1200) {
+        document.documentElement.style.setProperty(
+          "--mobile-header-height",
+          `${el.offsetHeight}px`
+        );
+      } else {
+        document.documentElement.style.removeProperty("--mobile-header-height");
+      }
+    };
+
+    syncHeaderHeight();
+
+    let ro = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(syncHeaderHeight);
+      ro.observe(el);
+    }
+    window.addEventListener("resize", syncHeaderHeight);
+
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener("resize", syncHeaderHeight);
+      document.documentElement.style.removeProperty("--mobile-header-height");
+    };
+  }, []);
+
   return (
-    <section className="header">
+    <section className="header" ref={headerRef}>
       <div className="header-top position-relative">
-        <Logo headerLogo={config?.logo} />
+        <Logo
+          headerLogo={config?.logo}
+          onMenuClick={onMenuClick}
+          showBackButton={showBackButton}
+          onBackClick={handleBackClick}
+        />
         <div className="user-details">
           {user && user?.username ? (
             <UserOptions
@@ -677,8 +798,8 @@ const Header = () => {
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 25 23"
-                width="22"
-                height="20"
+                width="19"
+                height="17"
                 fill="none"
               >
                 <g transform="rotate(-17 11 12)">

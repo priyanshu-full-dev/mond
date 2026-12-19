@@ -1,7 +1,7 @@
 "use client";
 import React, { useRef, useEffect, useState, useMemo } from "react";
 import "./RunTable.css";
-import { renderMinMaxBox } from "@/libs/utils";
+import { formatAmount, renderMinMaxBox } from "@/libs/utils";
 import CommonModal from "./CommonModal";
 
 const FancyBetsTable = ({
@@ -14,6 +14,7 @@ const FancyBetsTable = ({
   selectedBet,
   stake,
   bet_limit,
+  renderInlineBetBox,
 }) => {
   // const minLimit = bet_limit?.min;
   // const maxLimit = bet_limit?.max;
@@ -108,6 +109,8 @@ const FancyBetsTable = ({
       </div>
     );
 
+    const inlineBetEl = renderInlineBetBox?.(data, item);
+
     return (
       <React.Fragment key={item.sid}>
         <tr>
@@ -167,6 +170,32 @@ const FancyBetsTable = ({
             </>
           )}
         </tr>
+        {inlineBetEl && (
+          <tr className="mob-inline-bet-row">
+            <td colSpan={isMobile ? (isKhado ? 2 : 3) : 4} className="p-0 border-0">
+              {inlineBetEl}
+            </td>
+          </tr>
+        )}
+        {isMobile && (Number(item?.min) > 0 || Number(item?.max) > 0) && (() => {
+          const fmt = (val) => {
+            const n = Number(val);
+            if (!Number.isFinite(n) || n <= 0) return "";
+            if (n >= 10000000) return `${+(n / 10000000).toFixed(2)}Cr`;
+            if (n >= 100000) return `${+(n / 100000).toFixed(2)}L`;
+            if (n >= 1000) return `${+(n / 1000).toFixed(2)}K`;
+            return String(Math.round(n));
+          };
+          return (
+            <tr className="gd-mobile-minmax-row">
+              <td colSpan={isKhado ? 2 : 3}>
+                {Number(item?.min) > 0 ? `Min:${fmt(item.min)}` : ""}
+                {Number(item?.min) > 0 && Number(item?.max) > 0 ? " " : ""}
+                {Number(item?.max) > 0 ? `Max:${fmt(item.max)}` : ""}
+              </td>
+            </tr>
+          );
+        })()}
         {item?.rem && (
           <tr>
             <td colSpan={isMobile ? 3 : 4}>
