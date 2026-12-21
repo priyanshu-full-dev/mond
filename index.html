@@ -14,7 +14,48 @@
       crossorigin
     /> -->
     <!-- <link rel="preload" href="/nanoplayer.min.js?v=1" as="script" crossorigin /> -->
+    <link rel="preconnect" href="%VITE_API_STORAGE%" />
     <link rel="stylesheet" href="/src/index.css" />
+    <script>
+      (function () {
+        try {
+          var raw =
+            localStorage.getItem("__d247_domcfg") ||
+            sessionStorage.getItem("__d247_domcfg");
+          if (!raw) return;
+          var cfg = JSON.parse(raw);
+          if (cfg && cfg.title) document.title = cfg.title;
+          if (cfg && cfg.domain_scheme) {
+            var css =
+              ":root { " +
+              Object.entries(cfg.domain_scheme)
+                .map(function (kv) {
+                  return kv[0] + ": " + kv[1] + ";";
+                })
+                .join(" ") +
+              " }";
+            var style = document.getElementById("theme-vars");
+            if (!style) {
+              style = document.createElement("style");
+              style.id = "theme-vars";
+              document.head.appendChild(style);
+            }
+            style.textContent = css;
+          }
+          var storageBase = "%VITE_API_STORAGE%";
+          if (cfg && cfg.logo) {
+            var preload = document.createElement("link");
+            preload.rel = "preload";
+            preload.as = "image";
+            preload.href =
+              cfg.logo === "/uploads/localhost/logo-1797702231983.png"
+                ? "/login/logo-cached.png"
+                : storageBase + cfg.logo;
+            document.head.appendChild(preload);
+          }
+        } catch (e) {}
+      })();
+    </script>
 <title>User Panel</title>
   </head>
   <body>

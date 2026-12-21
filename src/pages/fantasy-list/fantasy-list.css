@@ -1,0 +1,130 @@
+@media only screen and (max-width: 1199px) {
+  .slots-page-wrapper.mob-fantasy-enabled {
+    background-color: #e6e6e6 !important;
+    color: #111111 !important;
+    overflow-x: visible !important;
+  }
+
+  .mob-fantasy-view {
+    background-color: #e6e6e6;
+    min-height: calc(100vh - var(--mobile-header-height, 89px));
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 12px;
+  }
+
+  .mob-fantasy-providers-section {
+    padding: 8px 6px 10px;
+    background-color: #e6e6e6;
+  }
+
+  .mob-fantasy-section-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #9e7418;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    letter-spacing: 0.2px;
+  }
+
+  .mob-fantasy-providers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .mob-fantasy-provider-card {
+    height: 58px;
+    background-color: #eaeaea;
+    border: 1px solid #888888;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 6px;
+    color: #111111;
+    cursor: pointer;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .mob-fantasy-provider-card.active {
+    border: 1.8px solid #1a1a1a;
+    background-color: #ececec;
+  }
+
+  .mob-fantasy-provider-icon {
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mob-fantasy-provider-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #111111;
+    line-height: 1.1;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+  }
+
+  .mob-fantasy-active-title {
+    padding: 2px 6px 6px;
+    background-color: #e6e6e6;
+  }
+
+  .mob-fantasy-active-title .mob-fantasy-section-title {
+    margin: 0;
+  }
+
+  .mob-fantasy-view .slots-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    padding: 4px 5px 10px !important;
+    background-color: #ffffff !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .mob-fantasy-view .slots-card {
+    aspect-ratio: 1.72 / 1 !important;
+    border-radius: 0 !important;
+    background-color: #0b0d12 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .mob-fantasy-view .slots-card img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+  }
+
+  .mob-fantasy-view .slots-card-play {
+    display: none !important;
+  }
+
+  .mob-fantasy-view .slots-skeleton {
+    aspect-ratio: 1.72 / 1 !important;
+    border-radius: 0 !important;
+  }
+
+  .mob-fantasy-empty {
+    padding: 36px 16px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #444444;
+    background-color: #ffffff;
+  }
+}

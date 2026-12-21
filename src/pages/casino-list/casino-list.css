@@ -1,0 +1,219 @@
+@media only screen and (max-width: 1199px) {
+  .mob-live-casino-page {
+    background-color: #e6e6e6;
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 10px;
+  }
+
+  .mob-lc-providers-section {
+    padding: 8px 6px 10px;
+    background-color: #e6e6e6;
+  }
+
+  .mob-lc-section-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #9e7418;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    letter-spacing: 0.2px;
+  }
+
+  .mob-lc-providers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .mob-lc-provider-card {
+    height: 58px;
+    background-color: #eaeaea;
+    border: 1px solid #888888;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 6px;
+    text-decoration: none;
+    color: #111111;
+    cursor: pointer;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .mob-lc-provider-card.active {
+    border: 1.8px solid #1a1a1a;
+    background-color: #ececec;
+  }
+
+  .mob-lc-provider-icon {
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mob-lc-provider-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #111111;
+    line-height: 1.1;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+  }
+
+  .mob-lc-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 0 6px;
+    min-height: 32px;
+    background-color: #e6e6e6;
+  }
+
+  .mob-lc-header-bar .mob-lc-section-title {
+    margin: 0;
+  }
+
+  .mob-lc-search-toggle {
+    width: 52px;
+    height: 32px;
+    border: 0;
+    border-radius: 0;
+    background-color: #666666;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mob-lc-search-row {
+    padding: 6px;
+    background-color: #e6e6e6;
+  }
+
+  .mob-lc-search-input {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #777777;
+    border-radius: 0;
+    background-color: #ffffff;
+    color: #111111;
+    font-size: 13px;
+    padding: 4px 10px;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .mob-lc-subtabs-wrap {
+    position: sticky;
+    top: var(--mobile-header-height, 89px);
+    z-index: 20;
+    background-color: #e6e6e6;
+    border-bottom: 1px solid #d5d5d5;
+    width: 100%;
+  }
+
+  .mob-lc-subtabs {
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0;
+    padding: 4px 4px 5px;
+    list-style: none;
+    gap: 4px;
+  }
+
+  .mob-lc-subtabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mob-lc-subtab-item {
+    flex: 0 0 auto;
+    list-style: none;
+  }
+
+  .mob-lc-subtab-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 66px;
+    padding: 4px 6px 2px;
+    text-decoration: none;
+    color: #222222;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .mob-lc-subtab-link.active {
+    color: #000000;
+    font-weight: 700;
+  }
+
+  .mob-lc-subtab-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4a4a4a;
+  }
+
+  .mob-lc-subtab-link.active .mob-lc-subtab-icon {
+    color: #000000;
+  }
+
+  .mob-lc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5px;
+    padding: 2.5px 4px 8px;
+    background-color: #ffffff;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mob-lc-grid .casino-list-item {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    background-color: #0b0d12;
+  }
+
+  .mob-lc-grid .casino-list-item-banner {
+    padding-top: 58% !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  .mob-lc-empty {
+    grid-column: 1 / -1;
+    padding: 36px 16px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #444444;
+    background-color: #ffffff;
+  }
+}

@@ -6,9 +6,19 @@ import SportsTabs from "@/components/SportsTabs";
 import { getActiveGames } from "@/services/dashboard";
 import { getLocalStorage } from "@/libs/utils";
 
+let cachedSportsData = (() => {
+  try {
+    const raw = sessionStorage.getItem("__d247_home_sports");
+    const parsed = raw ? JSON.parse(raw) : null;
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+})();
+
 function Dashboard() {
-  const [sportsData, setSportsData] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [sportsData, setSportsData] = useState(cachedSportsData);
+  const [loading, setLoading] = useState(cachedSportsData.length === 0);
 
   const SPORT_IDS = [4, 1, 2];
 
@@ -31,62 +41,50 @@ function Dashboard() {
   };
 
   // =========================================
-  // FETCH SPORTS DATA
+  // FETCH SPORTS DATA (Parallel + Cached)
   // =========================================
 
   const fetchSportsData = async (showLoading = false) => {
     try {
-      if (showLoading) {
+      if (showLoading && cachedSportsData.length === 0) {
         setLoading(true);
       }
 
       const auth = getLocalStorage();
       const currentUser = auth?.user || null;
 
-      const allRecords = [];
-
-      for (const etid of SPORT_IDS) {
-        try {
-          const payload = {
-            etid,
-            type: "all",
-          };
-
-          // =====================================
-          // PARENT
-          // =====================================
-
-          if (currentUser?.parent) {
-            payload.parent = currentUser.parent;
+      const results = await Promise.all(
+        SPORT_IDS.map(async (etid) => {
+          try {
+            const payload = {
+              etid,
+              type: "all",
+            };
+            if (currentUser?.parent) {
+              payload.parent = currentUser.parent;
+            }
+            const data = await getActiveGames(payload);
+            if (data && typeof data === "object") {
+              return Object.values(data)
+                .flat()
+                .filter(Boolean)
+                .map((item) => ({
+                  ...item,
+                  etid:
+                    item?.etid !== undefined && item?.etid !== null
+                      ? item.etid
+                      : etid,
+                }));
+            }
+            return [];
+          } catch (error) {
+            console.error(`Error fetching sports data for etid ${etid}:`, error);
+            return [];
           }
+        })
+      );
 
-          const data = await getActiveGames(payload);
-
-          // =====================================
-          // RESPONSE TO ARRAY
-          // =====================================
-
-          if (data && typeof data === "object") {
-            const records = Object.values(data)
-              .flat()
-              .filter(Boolean)
-              .map((item) => ({
-                ...item,
-
-                // Agar API record me etid nahi hai
-                // to current API etid use hoga
-                etid:
-                  item?.etid !== undefined && item?.etid !== null
-                    ? item.etid
-                    : etid,
-              }));
-
-            allRecords.push(...records);
-          }
-        } catch (error) {
-          console.error(`Error fetching sports data for etid ${etid}:`, error);
-        }
-      }
+      const allRecords = results.flat();
 
       const sortedRecords = allRecords.sort((a, b) => {
         // =====================================
@@ -134,11 +132,20 @@ function Dashboard() {
       // SET SPORTS DATA
       // =========================================
 
-      setSportsData(sortedRecords);
+      if (sortedRecords.length > 0 || cachedSportsData.length === 0) {
+        if (sortedRecords.length > 0) {
+          cachedSportsData = sortedRecords;
+          try {
+            sessionStorage.setItem("__d247_home_sports", JSON.stringify(sortedRecords));
+          } catch {}
+        }
+        setSportsData(sortedRecords);
+      }
     } catch (error) {
       console.error("Error fetching all sports data:", error);
-
-      setSportsData([]);
+      if (cachedSportsData.length === 0) {
+        setSportsData([]);
+      }
     } finally {
       if (showLoading) {
         setLoading(false);

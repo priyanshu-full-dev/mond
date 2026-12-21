@@ -215,17 +215,51 @@ const PageLoader = () => (
 
 function getCachedDomainCfg() {
   try {
-    const raw = sessionStorage.getItem("__d247_domcfg");
+    const raw =
+      localStorage.getItem("__d247_domcfg") ||
+      sessionStorage.getItem("__d247_domcfg");
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
   }
 }
 
+function applyDomainTheme(config) {
+  if (!config) return;
+  if (config?.title) {
+    document.title = config.title;
+  }
+  if (config?.favicon) {
+    let link =
+      document.querySelector("link[rel*='icon']") ||
+      document.createElement("link");
+    link.rel = "icon";
+    link.href = STORE_URL + config.favicon;
+    document.head.appendChild(link);
+  }
+  if (config?.domain_scheme) {
+    const css = `:root { ${Object.entries(config.domain_scheme)
+      .map(([k, v]) => `${k}: ${v};`)
+      .join(" ")} }`;
+
+    let style = document.getElementById("theme-vars");
+    if (!style) {
+      style = document.createElement("style");
+      style.id = "theme-vars";
+      document.head.appendChild(style);
+    }
+    style.textContent = css;
+  }
+}
+
 function App() {
   useSecurity(); // Enable runtime security measures
   const { user } = useUser();
-  const [domainConfig, setDomainConfig] = useState(() => getCachedDomainCfg());
+  const [domainConfig, setDomainConfig] = useState(() => {
+    const cached = getCachedDomainCfg();
+    if (cached) applyDomainTheme(cached);
+    return cached;
+  });
   const [loading, setLoading] = useState(() => !getCachedDomainCfg());
   const [error, setError] = useState(false);
 
@@ -234,39 +268,21 @@ function App() {
     try {
       const config = await fetchDomainConfig();
       try {
-        if (config?.title) sessionStorage.setItem("__d247_domcfg", JSON.stringify(config));
+        if (config?.title) {
+          const serialized = JSON.stringify(config);
+          localStorage.setItem("__d247_domcfg", serialized);
+          sessionStorage.setItem("__d247_domcfg", serialized);
+        }
       } catch {}
-      document.title = config?.title || "Loading...";
 
       if (!config?.title) {
+        document.title = "Loading...";
         setError(true);
       } else {
         setError(false);
       }
 
-      // Favicon
-      let link =
-        document.querySelector("link[rel*='icon']") ||
-        document.createElement("link");
-      link.rel = "icon";
-      link.href = STORE_URL + config?.favicon;
-      document.head.appendChild(link);
-
-      // Theme CSS variables
-      if (config?.domain_scheme) {
-        const css = `:root { ${Object.entries(config.domain_scheme)
-          .map(([k, v]) => `${k}: ${v};`)
-          .join(" ")} }`;
-
-        let style = document.getElementById("theme-vars");
-        if (!style) {
-          style = document.createElement("style");
-          style.id = "theme-vars";
-          document.head.appendChild(style);
-        }
-        style.textContent = css;
-      }
-
+      applyDomainTheme(config);
       setDomainConfig(config);
     } catch (err) {
       setError(true);

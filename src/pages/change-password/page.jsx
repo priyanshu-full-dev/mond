@@ -8,6 +8,7 @@ import { changePassword } from "@/services/layout";
 import { showToast } from "@/libs/toast-utilis";
 import { useUser } from "@/Context/UserProvider";
 import { useNavigate } from "react-router-dom";
+import { ChangePasswordFormFields } from "@/components/ChangePasswordModal";
 
 const validationSchema = Yup.object({
   oldPassword: Yup.string().required("Current password is required"),
@@ -43,8 +44,16 @@ const ChangePasswordPage = () => {
     <div className="report-page">
       <div className="center-container">
         <div className="card">
-          <CasinoHeader title="Change Password" className="card-header report-title-card-header" />
-          <div className="card-body">
+          <div className="d-none d-xl-block">
+            <CasinoHeader title="Change Password" className="card-header report-title-card-header" />
+          </div>
+          <div className="d-xl-none cp-modal-header">
+            <span className="cp-modal-title">Change Password</span>
+          </div>
+          <div className="card-body d-xl-none cp-modal-body">
+            <ChangePasswordFormFields onSubmit={handleSubmit} />
+          </div>
+          <div className="card-body d-none d-xl-block">
             <Formik
               initialValues={{
                 oldPassword: "",

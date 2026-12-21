@@ -59,6 +59,11 @@ const BACK_BTN_PREFIXES = [
   "/bonus",
   "/slot-lobby",
   "/vimaan",
+  "/aviator-list",
+  "/lottery",
+  "/casino-list",
+  "/slots",
+  "/fantasy-list",
 ];
 
 const Logo = ({ headerLogo, onMenuClick, showBackButton, onBackClick }) => (
@@ -109,13 +114,27 @@ const Logo = ({ headerLogo, onMenuClick, showBackButton, onBackClick }) => (
       </button>
     )}
     <Link to="/">
-      {headerLogo ? (
-        <img
-          src={`${STORAGE_URL}${headerLogo}`}
-          alt="Header Logo"
-          className="main-header-logo"
-        />
-      ) : (
+      {headerLogo ? (() => {
+        const fullUrl = `${STORAGE_URL}${headerLogo}`;
+        const logoSrc =
+          headerLogo === "/uploads/localhost/logo-1797702231983.png"
+            ? "/login/logo-cached.png"
+            : fullUrl;
+        return (
+          <img
+            src={logoSrc}
+            alt="Header Logo"
+            className="main-header-logo"
+            decoding="sync"
+            fetchPriority="high"
+            onError={(e) => {
+              if (e.currentTarget.dataset.fallbackApplied) return;
+              e.currentTarget.dataset.fallbackApplied = "1";
+              e.currentTarget.src = fullUrl;
+            }}
+          />
+        );
+      })() : (
         <img src="/logo.png" alt="JSK Logo" className="main-header-logo" />
       )}
     </Link>
@@ -762,14 +781,18 @@ const Header = ({ onMenuClick }) => {
               handelAccept={handelAccept}
               config={config}
               handelCancelRules={handelCancelRules}
-              setButtonValueModalShow={async () => {
-                if (!buttonList?.game?.length > 0) {
-                  await fetchButtonList("game");
-                }
-                if (!buttonList?.casino?.length > 0) {
-                  await fetchButtonList("casino");
-                }
+              setButtonValueModalShow={() => {
                 setButtonValueModalShow(true);
+                const tasks = [];
+                if (!(buttonList?.game?.length > 0)) {
+                  tasks.push(fetchButtonList("game"));
+                }
+                if (!(buttonList?.casino?.length > 0)) {
+                  tasks.push(fetchButtonList("casino"));
+                }
+                if (tasks.length > 0) {
+                  Promise.allSettled(tasks);
+                }
               }}
             />
           ) : (
@@ -777,14 +800,12 @@ const Header = ({ onMenuClick }) => {
           )}
         </div>
         <div className="d-flex news p-0 align-items-center m-0 mt-xl-0">
-          {user && user?.username && (
-            <SearchBar
-              className={"d-xl-none"}
-              showSearchInput={showSearchInput}
-              onSearchClick={toggleSearch}
-              alwaysOpen
-            />
-          )}
+          <SearchBar
+            className={"d-xl-none"}
+            showSearchInput={showSearchInput}
+            onSearchClick={toggleSearch}
+            alwaysOpen
+          />
 
           {/* {config?.user_announcement && (
             <marquee scrollamount="3" style={{ padding: "4px" }}>
@@ -868,6 +889,7 @@ const Header = ({ onMenuClick }) => {
         onHide={() => setButtonValueModalShow(false)}
         title="Set Button Value"
         size="md"
+        className="set-btn-value-modal"
       >
         <PriceTabs
           buttonList={buttonList}
@@ -886,7 +908,7 @@ const Header = ({ onMenuClick }) => {
         size="lg"
         defaultPadding="p-0"
       >
-        <div className="modal-header">
+        <div className="modal-header d-none d-xl-flex">
           {bannerData?.message?.length > 0 && (
             <div className="modal-title h4">{bannerData?.message}</div>
           )}
@@ -900,23 +922,34 @@ const Header = ({ onMenuClick }) => {
             aria-label="Close"
           ></button>
         </div>
-        <img
-          src={
-            bannerData?.isThirdParty
-              ? isMobileView
-                ? (bannerData?.mobile_image_path ?? bannerData?.image_path)
-                : bannerData?.image_path
-              : `${STORAGE_URL}${
-                  isMobileView
-                    ? (bannerData?.mobile_image_path ?? bannerData?.image_path)
-                    : bannerData?.image_path
-                }`
-          }
-          // height={100}
-          // width={100}
-          className="img-fluid"
-          alt="welcome-img"
-        />
+        <div className="welcome-poster-wrap">
+          <button
+            type="button"
+            onClick={() => {
+              setBannerData(null);
+              setShowWelcome(false);
+            }}
+            className="welcome-poster-close d-xl-none"
+            aria-label="Close"
+          >
+            <i className="fas fa-times" aria-hidden="true" />
+          </button>
+          <img
+            src={
+              bannerData?.isThirdParty
+                ? isMobileView
+                  ? (bannerData?.mobile_image_path ?? bannerData?.image_path)
+                  : bannerData?.image_path
+                : `${STORAGE_URL}${
+                    isMobileView
+                      ? (bannerData?.mobile_image_path ?? bannerData?.image_path)
+                      : bannerData?.image_path
+                  }`
+            }
+            className="img-fluid welcome-poster-img"
+            alt="welcome-img"
+          />
+        </div>
       </CommonModal>
     </section>
   );

@@ -172,18 +172,19 @@ const CurrentBet = () => {
               <button
                 type="button"
                 className={`mob-bet-tab ${selectGameType === "casino" ? "active" : ""}`}
-                onClick={() => {
-                  if (selectGameType !== "casino") {
-                    setBets([]);
-                    setSelectGameType("casino");
-                  }
-                }}
+                  onClick={() => {
+                    if (selectGameType !== "casino") {
+                      setBets([]);
+                      setBetStatus("matched");
+                      setSelectGameType("casino");
+                    }
+                  }}
               >
                 Casino
               </button>
             </div>
 
-            {/* Mobile radio row 1: Matched / Deleted */}
+            {/* Mobile radio row 1: Matched / Deleted (Sports only shows Deleted) */}
             <div className="mob-bet-radio-row d-xl-none">
               <label className="mob-bet-radio">
                 <input
@@ -195,16 +196,18 @@ const CurrentBet = () => {
                 <span className="mob-bet-radio-dot" />
                 <span>Matched</span>
               </label>
-              <label className="mob-bet-radio">
-                <input
-                  type="radio"
-                  name="mobBetStatus"
-                  checked={betStatus === "deleted"}
-                  onChange={() => setBetStatus("deleted")}
-                />
-                <span className="mob-bet-radio-dot" />
-                <span>Deleted</span>
-              </label>
+              {selectGameType === "game" && (
+                <label className="mob-bet-radio">
+                  <input
+                    type="radio"
+                    name="mobBetStatus"
+                    checked={betStatus === "deleted"}
+                    onChange={() => setBetStatus("deleted")}
+                  />
+                  <span className="mob-bet-radio-dot" />
+                  <span>Deleted</span>
+                </label>
+              )}
             </div>
 
             {/* Mobile Show Entries + Export icons */}
@@ -225,8 +228,48 @@ const CurrentBet = () => {
                 <span className="mob-bet-entries-label">Entries</span>
               </div>
               <div className="mob-export-icons">
-                <i className="fas fa-file-pdf" aria-label="PDF" />
-                <i className="fas fa-file-excel" aria-label="Excel" />
+                <svg
+                  width="28"
+                  height="33"
+                  viewBox="0 0 24 28"
+                  fill="none"
+                  aria-label="Export PDF"
+                >
+                  <path d="M2 0h14l8 8v20H2V0z" fill="#6b6b6b" />
+                  <path d="M16 0l8 8h-8V0z" fill="#a8a8a8" />
+                  <text
+                    x="12.5"
+                    y="21"
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fontSize="8.5"
+                    fontWeight="800"
+                    fontFamily="Arial, sans-serif"
+                  >
+                    PDF
+                  </text>
+                </svg>
+                <svg
+                  width="28"
+                  height="33"
+                  viewBox="0 0 24 28"
+                  fill="none"
+                  aria-label="Export Excel"
+                >
+                  <path d="M2 0h14l8 8v20H2V0z" fill="#6b6b6b" />
+                  <path d="M16 0l8 8h-8V0z" fill="#a8a8a8" />
+                  <text
+                    x="12.5"
+                    y="22"
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fontSize="13.5"
+                    fontWeight="800"
+                    fontFamily="Arial, sans-serif"
+                  >
+                    X
+                  </text>
+                </svg>
               </div>
             </div>
 
@@ -288,9 +331,15 @@ const CurrentBet = () => {
                     <th>Event Name</th>
                     {selectGameType === "game" && <th>Market Name</th>}
                     <th>Nation</th>
-                    <th className="text-end">User Rate</th>
+                    <th className="text-end mob-wrap-th">
+                      User <br className="d-xl-none" />
+                      Rate
+                    </th>
                     <th className="text-end">Amount</th>
-                    <th>Place Date</th>
+                    <th className="mob-wrap-th">
+                      Place <br className="d-xl-none" />
+                      Date
+                    </th>
                     <th>
                       <span className="d-none d-xl-inline">
                         <input

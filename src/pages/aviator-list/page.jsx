@@ -5,6 +5,7 @@ import { useUser } from "@/Context/UserProvider";
 import { showToast } from "@/libs/toast-utilis";
 import { getVirtualCasinoGames } from "@/services/virtualCasino";
 import "../slots/slots.css";
+import "./CrashGames.css";
 
 const AVIATOR_IMAGE = "https://sitethemedata.com/casino_icons/other/aviator/1.jpg";
 
@@ -93,8 +94,10 @@ export default function AviatorListPage() {
   };
 
   return (
-    <div className="slots-page-wrapper">
-      <MenuTabs />
+    <div className="slots-page-wrapper aviator-crash-page">
+      <div className="d-none d-xl-block">
+        <MenuTabs />
+      </div>
 
       {loading ? (
         <div className="slots-grid">

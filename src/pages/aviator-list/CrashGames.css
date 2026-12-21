@@ -67,9 +67,11 @@
     transform: scale(1.065);
     filter: brightness(0.8);
   }
+
   .crash-games-card:hover .crash-games-hover {
     opacity: 1;
   }
+
   .crash-games-card:hover .crash-games-play {
     transform: scale(1);
   }
@@ -79,6 +81,7 @@
   outline: 3px solid #fff;
   outline-offset: -3px;
 }
+
 .crash-games-card:focus-visible .crash-games-hover {
   opacity: 1;
 }
@@ -87,10 +90,12 @@
   .crash-games-wrapper {
     padding: 10px 8px;
   }
+
   .crash-games-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2px;
   }
+
   .crash-games-card {
     aspect-ratio: 1.85 / 1;
   }
@@ -100,9 +105,11 @@
   .crash-games-grid {
     gap: 3px;
   }
+
   .crash-games-wrapper {
     padding: 3px;
   }
+
   .crash-games-play {
     width: 32px;
     height: 32px;
@@ -111,9 +118,55 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .crash-games-card img,
   .crash-games-hover,
   .crash-games-play {
     transition: none;
+  }
+}
+
+@media only screen and (max-width: 1199px) {
+  .aviator-crash-page {
+    background-color: #ffffff !important;
+    min-height: calc(100vh - var(--mobile-header-height, 89px)) !important;
+    padding: 0 !important;
+  }
+
+  .aviator-crash-page .slots-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 3px !important;
+    padding: 6px 5px 8px !important;
+    background-color: #ffffff !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .aviator-crash-page .slots-card {
+    aspect-ratio: 1.72 / 1 !important;
+    border-radius: 0 !important;
+    background-color: #0b0d12 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .aviator-crash-page .slots-card img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+  }
+
+  .aviator-crash-page .slots-card-play {
+    display: none !important;
+  }
+
+  .aviator-crash-page .slots-skeleton {
+    aspect-ratio: 1.72 / 1 !important;
+    border-radius: 0 !important;
   }
 }

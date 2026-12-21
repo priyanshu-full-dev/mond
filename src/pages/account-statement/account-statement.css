@@ -88,6 +88,11 @@
 }
 
 @media only screen and (max-width: 1199px) {
+  .acct-stmt-page {
+    background-color: #ffffff;
+    min-height: calc(100dvh - var(--mobile-header-height, 89px));
+  }
+
   .report-page {
     background-color: #ffffff;
   }
@@ -99,7 +104,7 @@
   }
 
   .report-page .card-body {
-    padding: 6px 8px 16px !important;
+    padding: 3px 8px 16px !important;
     background-color: #ffffff !important;
   }
 
@@ -107,7 +112,9 @@
     font-size: 16px;
     font-weight: 700;
     color: #111111;
-    padding: 8px 8px 4px;
+    line-height: 1.2;
+    padding: 3px 8px 3px;
+    margin: 0;
     background-color: #ffffff;
   }
 
@@ -159,7 +166,7 @@
 
   .mob-submit-btn {
     background-color: var(--bg-primary) !important;
-    color: var(--text-primary) !important;
+    color: #111111 !important;
     border: 0 !important;
     height: 38px !important;
     font-size: 15px !important;
@@ -168,45 +175,79 @@
   }
 
   .mob-entries-select {
-    width: 68px !important;
+    width: 96px !important;
     height: 32px !important;
     font-size: 13px !important;
-    padding: 2px 6px !important;
+    padding: 2px 8px !important;
+  }
+
+  .mob-controls-row {
+    margin-top: 0 !important;
+    margin-bottom: 2px !important;
+    --bs-gutter-y: 0.25rem;
   }
 
   .mob-export-icons {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 24px;
-    color: #777777;
+    gap: 8px;
   }
 
   .report-page .table-responsive.mob-report-table-wrap {
     min-height: 0 !important;
+    margin-top: 4px !important;
   }
 
-  .report-page .table thead th {
+  .acct-stmt-page .table {
+    border: 1px solid #4d5154 !important;
+    border-collapse: collapse !important;
+    background-color: #ffffff !important;
+  }
+
+  .acct-stmt-page .table thead th {
     background-color: var(--bg-primary) !important;
-    color: var(--text-primary) !important;
+    color: #111111 !important;
     font-size: 12.5px !important;
     font-weight: 700 !important;
-    padding: 6px 6px !important;
-    border-color: rgba(0, 0, 0, 0.12) !important;
+    padding: 7px 6px !important;
+    border-top: 1px solid #4d5154 !important;
+    border-bottom: 0 !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-right: 0 !important;
     white-space: nowrap;
   }
 
+  .acct-stmt-page .table thead th:first-child {
+    border-left: 1px solid #4d5154 !important;
+  }
+
+  .acct-stmt-page .table thead th:last-child {
+    border-right: 1px solid #4d5154 !important;
+  }
+
+  .acct-stmt-page .table thead th.mob-remark-th {
+    text-align: right !important;
+  }
+
+  .acct-stmt-page .table tbody tr,
   .acct-stmt-page .table tbody td {
     background-color: #ffffff !important;
+    --bs-table-bg: #ffffff !important;
+    --bs-table-striped-bg: #ffffff !important;
+    --bs-table-accent-bg: #ffffff !important;
+    box-shadow: none !important;
     color: #111111 !important;
-    border-color: #999999 !important;
+    border: 1px solid #4d5154 !important;
+    border-top: 0 !important;
     font-size: 12px !important;
-    padding: 7px 6px !important;
+    padding: 8px 6px !important;
   }
 
   .report-page .mob-no-records {
     padding: 10px 6px !important;
     font-size: 13px !important;
-    color: #222222 !important;
+    font-weight: 500 !important;
+    color: #111111 !important;
+    background-color: #ffffff !important;
   }
 }

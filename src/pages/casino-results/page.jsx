@@ -27,8 +27,8 @@ const CasinoResultsPage = () => {
   const type = searchParams.get("type");
   const [searchTerm, setSearchTerm] = useState("");
   const [resultsData, setResultData] = useState([]);
-  const [selectCasino, setSelectCasino] = useState(type);
-  const [entriesPerPage, setEntriesPerPage] = useState(10);
+  const [selectCasino, setSelectCasino] = useState(type || "");
+  const [entriesPerPage, setEntriesPerPage] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
   const [casinoData, setCasinoData] = useState([]);
   const [showBottomResult, setShowBottomResult] = useState({
@@ -134,14 +134,35 @@ const CasinoResultsPage = () => {
     fetchCasinoData();
   }, []);
   return (
-    <div className="report-page">
+    <div className="report-page casino-results-page">
       <div className="center-container">
         <div className="card">
-          <CasinoHeader
-            title="Casino Results"
-            className="card-header report-title-card-header"
-          />
+          <div className="d-none d-xl-block">
+            <CasinoHeader
+              title="Casino Results"
+              className="card-header report-title-card-header"
+            />
+          </div>
+          <div className="mob-report-title d-xl-none">Casino Results</div>
           <div className="card-body">
+            {/* Mobile top Search bar */}
+            <div className="mob-report-search-wrap d-xl-none">
+              <input
+                type="search"
+                className="mob-report-search-input"
+                placeholder="Search"
+                value={searchTerm}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setCurrentPage(1);
+                }}
+              />
+              <i
+                className="fas fa-search mob-report-search-icon"
+                aria-hidden="true"
+              />
+            </div>
+
             <CasinoForm
               casinoData={casinoData}
               selectCasino={selectCasino}
@@ -166,7 +187,7 @@ const CasinoResultsPage = () => {
 
             <CasinoTable data={pageData} openResultDialog={openResultDialog} />
 
-            <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mt-2">
+            <div className="d-none d-xl-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mt-2">
               <small className="text-muted">
                 {totalRecords === 0
                   ? "Showing 0 to 0 of 0 entries"
@@ -184,6 +205,15 @@ const CasinoResultsPage = () => {
                 onPageChange={setCurrentPage}
               />
             </div>
+            {pageData.length > 0 && (
+              <div className="d-xl-none mt-2">
+                <CustomPagination
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={setCurrentPage}
+                />
+              </div>
+            )}
             {showBottomResult?.isShow && (
               <CasinoBottomResult
                 show={showBottomResult?.isShow}
@@ -221,9 +251,10 @@ const CasinoForm = ({
   };
 
   return (
-    <form className="row row10">
-      <div className="col-lg-2 col-md-3">
-        <div className="date-picker mb-2 ">
+    <form className="row g-2">
+      <div className="col-lg-2 col-md-3 col-6">
+        <label className="mob-field-label d-xl-none">Date</label>
+        <div className="date-picker mb-1">
           <DatePicker
             ref={datePickerRef}
             selected={selectedDate}
@@ -237,18 +268,17 @@ const CasinoForm = ({
         </div>
       </div>
 
-      <div className="col-lg-2 col-md-3">
+      <div className="col-lg-2 col-md-3 col-6">
+        <label className="mob-field-label d-xl-none">Type</label>
         <select
-          className="form-select mb-2 "
+          className="form-select mb-1"
           name="type"
-          value={selectCasino}
+          value={selectCasino || ""}
           onChange={(event) => {
             setSelectCasino(event?.target?.value);
           }}
         >
-          <option value="" disabled="">
-            Select Casino Type
-          </option>
+          <option value="">Select Type</option>
           {casinoData?.map((item, index) => (
             <option key={index} value={item?.gmid}>
               {item?.gname}
@@ -257,10 +287,10 @@ const CasinoForm = ({
         </select>
       </div>
 
-      <div className="col-lg-2 col-md-2 d-grid">
+      <div className="col-lg-2 col-md-2 col-12 d-grid">
         <button
           type="button"
-          className="btn btn-primary btn-block h-38"
+          className="btn btn-primary btn-block h-38 mob-submit-btn"
           onClick={async () => fetchCasinoResults(selectedDate)}
           disabled={isLoading}
         >
@@ -279,26 +309,73 @@ const CasinoControls = ({
   setEntriesPerPage,
 }) => {
   return (
-    <div className="row row10 mt-2  justify-content-between">
-      <div className="col-lg-2 col-6">
-        <div className="input-group mb-2">
-          <span className="me-2 align-self-center">Show</span>
+    <div className="row g-2 mt-1 justify-content-between align-items-center mob-controls-row">
+      <div className="col-lg-2 col-auto">
+        <div className="d-flex align-items-center gap-2 mb-0">
+          <span>Show</span>
           <select
-            className="form-select"
+            className="form-select mob-entries-select"
             value={entriesPerPage}
             onChange={(e) => setEntriesPerPage(Number(e.target.value))}
           >
-            {[10, 20, 30, 40, 50].map((num) => (
+            {[10, 25, 50, 100].map((num) => (
               <option key={num} value={num}>
                 {num}
               </option>
             ))}
           </select>
-          <span className="ms-2 align-self-center">Entries</span>
+          <span>Entries</span>
         </div>
       </div>
 
-      <div className="col-lg-2 col-6">
+      <div className="col-auto d-xl-none">
+        <div className="mob-export-icons">
+          <svg
+            width="28"
+            height="33"
+            viewBox="0 0 24 28"
+            fill="none"
+            aria-label="Export PDF"
+          >
+            <path d="M2 0h14l8 8v20H2V0z" fill="#6b6b6b" />
+            <path d="M16 0l8 8h-8V0z" fill="#a8a8a8" />
+            <text
+              x="12.5"
+              y="21"
+              textAnchor="middle"
+              fill="#ffffff"
+              fontSize="8.5"
+              fontWeight="800"
+              fontFamily="Arial, sans-serif"
+            >
+              PDF
+            </text>
+          </svg>
+          <svg
+            width="28"
+            height="33"
+            viewBox="0 0 24 28"
+            fill="none"
+            aria-label="Export Excel"
+          >
+            <path d="M2 0h14l8 8v20H2V0z" fill="#6b6b6b" />
+            <path d="M16 0l8 8h-8V0z" fill="#a8a8a8" />
+            <text
+              x="12.5"
+              y="22"
+              textAnchor="middle"
+              fill="#ffffff"
+              fontSize="13.5"
+              fontWeight="800"
+              fontFamily="Arial, sans-serif"
+            >
+              X
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <div className="col-lg-2 d-none d-xl-block">
         <div className="input-group mb-2">
           <span className="me-2 align-self-center">Search:</span>
           <input
@@ -316,36 +393,65 @@ const CasinoControls = ({
 
 const CasinoTable = ({ data, openResultDialog }) => {
   return (
-    <div className="table-responsive mt-2 ">
-      <table className="table table-bordered table-striped">
-        <thead>
-          <tr>
-            <th className="round-id">Round ID</th>
-            <th>Winner</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data?.length > 0 ? (
-            data.map((item, index) => (
-              <tr
-                key={item?.rid ?? item?.mid ?? index}
-                className="cursor-pointer"
-                onClick={() => openResultDialog(item)}
-              >
-                <td className="round-id">{item?.mid}</td>
-                <td>{item?.nat}</td>
-              </tr>
-            ))
-          ) : (
+    <>
+      <div className="table-responsive mt-1 mob-report-table-wrap d-none d-xl-block">
+        <table className="table table-bordered table-striped">
+          <thead>
             <tr>
-              <td colSpan={2} className="text-center">
-                No results found
-              </td>
+              <th className="round-id">Round ID</th>
+              <th>Winner</th>
             </tr>
-          )}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody>
+            {data?.length > 0 ? (
+              data.map((item, index) => (
+                <tr
+                  key={item?.rid ?? item?.mid ?? index}
+                  className="cursor-pointer"
+                  onClick={() => openResultDialog(item)}
+                >
+                  <td className="round-id">{item?.mid}</td>
+                  <td>{item?.nat}</td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={2} className="text-center">
+                  No results found
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="d-xl-none mt-1 mob-report-table-wrap">
+        {data?.length > 0 ? (
+          <table className="table table-bordered">
+            <thead>
+              <tr>
+                <th className="round-id">Round ID</th>
+                <th>Winner</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((item, index) => (
+                <tr
+                  key={item?.rid ?? item?.mid ?? index}
+                  className="cursor-pointer"
+                  onClick={() => openResultDialog(item)}
+                >
+                  <td className="round-id">{item?.mid}</td>
+                  <td>{item?.nat}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <div className="mob-cr-empty">no records found</div>
+        )}
+      </div>
+    </>
   );
 };
 export default CasinoResultsPage;

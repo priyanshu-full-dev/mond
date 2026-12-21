@@ -3,7 +3,14 @@ import { apiClient } from "@/http-config/APIClient";
 
 const BASE_URL = import.meta.env.VITE_API_API_URL_ENDPOINT;
 
+const virtualCasinoCache = new Map();
+
 export const getVirtualCasinoGames = async (categories = []) => {
+  const cacheKey = categories.slice().sort().join(",") || "all";
+  if (virtualCasinoCache.has(cacheKey)) {
+    return virtualCasinoCache.get(cacheKey);
+  }
+
   const query = categories.length > 0 ? `?category=${encodeURIComponent(categories.join(","))}` : "";
   try {
     const res = await apiClient({
@@ -14,10 +21,12 @@ export const getVirtualCasinoGames = async (categories = []) => {
     });
     const list = res?.games || res?.data?.games;
     if (Array.isArray(list) && list.length > 0) {
-      return {
+      const result = {
         games: list,
         baseUrl: res?.baseUrl || "https://launch.nexorng.cc",
       };
+      virtualCasinoCache.set(cacheKey, result);
+      return result;
     }
   } catch {
     // Fallback to direct partner games endpoint
@@ -31,10 +40,14 @@ export const getVirtualCasinoGames = async (categories = []) => {
     const allowed = new Set(categories.map((c) => c.toLowerCase()));
     games = games.filter((g) => allowed.has(String(g?.category || "").toLowerCase()));
   }
-  return {
+  const result = {
     games,
     baseUrl: "https://launch.nexorng.cc",
   };
+  if (games.length > 0) {
+    virtualCasinoCache.set(cacheKey, result);
+  }
+  return result;
 };
 
 export const launchVirtualCasinoGame = async ({ gameId, returnUrl = "" } = {}) => {

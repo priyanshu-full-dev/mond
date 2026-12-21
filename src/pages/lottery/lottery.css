@@ -1,0 +1,143 @@
+.lottery-page-wrapper {
+  min-height: calc(100vh - var(--mobile-header-height, 89px));
+  background-color: #e6eaed;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lottery-toast-banner {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  z-index: 99999;
+  background-color: #ff3b3f;
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.lottery-toast-banner.is-compact {
+  right: auto;
+  left: 10px;
+  top: 8px;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  padding: 11px 16px;
+  align-items: center;
+  gap: 10px;
+}
+
+.lottery-toast-banner.is-compact .lottery-toast-icon {
+  margin-top: 0;
+}
+
+.lottery-toast-icon {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #ff3b3f;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 2px;
+  line-height: 1;
+}
+
+.lottery-toast-text {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #ffffff;
+}
+
+.lottery-restricted-wrap {
+  width: 100%;
+  min-height: calc(100vh - var(--mobile-header-height, 89px));
+  background-color: #e6eaed;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0;
+}
+
+.lottery-restricted-card {
+  width: 100%;
+  max-width: 480px;
+  min-height: 430px;
+  background-color: #1c1921;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 44px 24px 48px;
+  box-sizing: border-box;
+}
+
+.lottery-lock-svg {
+  width: 184px;
+  height: 184px;
+  margin-bottom: 34px;
+  flex-shrink: 0;
+}
+
+.lottery-restricted-title {
+  margin: 0 0 14px;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.24;
+  color: #9ea1a8;
+}
+
+.lottery-restricted-subtitle {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.36;
+  color: #9ea1a8;
+  max-width: 280px;
+}
+
+@media only screen and (max-width: 1199px) {
+  .lottery-restricted-card {
+    max-width: 100%;
+    min-height: calc(100vh - var(--mobile-header-height, 89px) - 120px);
+    padding: 40px 22px 44px;
+  }
+
+  .lottery-lock-svg {
+    width: 168px;
+    height: 168px;
+    margin-bottom: 28px;
+  }
+
+  .lottery-restricted-title {
+    font-size: 28px;
+  }
+
+  .lottery-restricted-subtitle {
+    font-size: 20px;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .lottery-restricted-wrap {
+    padding: 28px 16px;
+    align-items: center;
+  }
+
+  .lottery-restricted-card {
+    border-radius: 6px;
+    min-height: 460px;
+  }
+}

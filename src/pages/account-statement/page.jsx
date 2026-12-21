@@ -181,8 +181,8 @@ const AccountStatement = () => {
               setItemsPerPage={setItemsPerPage}
             />
 
-            <div className="mt-2 table-responsive mob-report-table-wrap">
-              <table className="table table-bordered table-striped">
+            <div className="mt-1 table-responsive mob-report-table-wrap">
+              <table className="table table-bordered">
                 <thead>
                   <tr>
                     <th>Date</th>
@@ -190,7 +190,7 @@ const AccountStatement = () => {
                     <th className="text-end">Credit</th>
                     <th className="text-end">Debit</th>
                     <th className="text-end d-none d-xl-table-cell">Pts</th>
-                    <th>Remark</th>
+                    <th className="mob-remark-th">Remark</th>
                   </tr>
                 </thead>
 
@@ -216,9 +216,8 @@ const AccountStatement = () => {
                               : ""}
                           </td>
                           <td
-                            className={`text-end d-none d-xl-table-cell ${
-                              item.pts > 0 ? "text-success" : "text-danger"
-                            }`}
+                            className={`text-end d-none d-xl-table-cell ${item.pts > 0 ? "text-success" : "text-danger"
+                              }`}
                           >
                             {formatNumber(item?.pts) || 0}
                           </td>
@@ -234,112 +233,110 @@ const AccountStatement = () => {
                     )}
                   </tbody>
                 ) : (selectType === "game" || selectType === "casino") ? (
-                    <tbody>
-                      {accountStatement.length > 0 ? (
-                        currentItems.map((item, index) => (
-                          <tr
-                            key={index}
-                            className="cursor-pointer"
-                            onClick={async () => {
-                              try {
-                                if (item?.isSynthetic) return;
-                                setIsLoading(true);
-                                if (
-                                  ["slots", "nexorng", "vimaan"].includes(item?.bets?.[0]?.gType) ||
-                                  ["SLOTS", "NEXORNG"].includes(item?.bets?.[0]?.etid)
-                                ) {
-                                  const firstBet = item.bets[0];
-                                  setShowBottomResult({
-                                    isShow: true,
-                                    record: {
-                                      t1: {
-                                        rid: firstBet?.cresult?.roundId || item?.marketId,
-                                        ename: firstBet?.eventName || "Slot Game",
-                                        mtime: moment(firstBet?.updatedAt || firstBet?.createdAt).format(
-                                          "MM/DD/YYYY h:mm:ss A",
-                                        ),
-                                        win: firstBet?.winner || "",
-                                      },
+                  <tbody>
+                    {accountStatement.length > 0 ? (
+                      currentItems.map((item, index) => (
+                        <tr
+                          key={index}
+                          className="cursor-pointer"
+                          onClick={async () => {
+                            try {
+                              if (item?.isSynthetic) return;
+                              setIsLoading(true);
+                              if (
+                                ["slots", "nexorng", "vimaan"].includes(item?.bets?.[0]?.gType) ||
+                                ["SLOTS", "NEXORNG"].includes(item?.bets?.[0]?.etid)
+                              ) {
+                                const firstBet = item.bets[0];
+                                setShowBottomResult({
+                                  isShow: true,
+                                  record: {
+                                    t1: {
+                                      rid: firstBet?.cresult?.roundId || item?.marketId,
+                                      ename: firstBet?.eventName || "Slot Game",
+                                      mtime: moment(firstBet?.updatedAt || firstBet?.createdAt).format(
+                                        "MM/DD/YYYY h:mm:ss A",
+                                      ),
+                                      win: firstBet?.winner || "",
                                     },
-                                    gtype: "slots",
-                                    bets: item?.bets,
-                                    profit: item?.totalProfit,
+                                  },
+                                  gtype: "slots",
+                                  bets: item?.bets,
+                                  profit: item?.totalProfit,
+                                });
+                              } else if (item?.bets?.[0]?.subType) {
+                                const response =
+                                  await lastCasinoResultRequest({
+                                    gmid: 0,
+                                    mid: item?.marketId,
+                                    gtype: item?.bets[0]?.gType,
+                                    dtype: "cs",
                                   });
-                                } else if (item?.bets?.[0]?.subType) {
-                                  const response =
-                                    await lastCasinoResultRequest({
-                                      gmid: 0,
-                                      mid: item?.marketId,
-                                      gtype: item?.bets[0]?.gType,
-                                      dtype: "cs",
-                                    });
-                                  if (response?.t1?.rid) {
-                                    setShowBottomResult({
-                                      isShow: true,
-                                      record: response,
-                                      gtype: item?.bets[0]?.gType,
-                                      bets: item?.bets,
-                                      profit: item?.totalProfit,
-                                    });
-                                  }
-                                } else {
+                                if (response?.t1?.rid) {
                                   setShowBottomResult({
                                     isShow: true,
+                                    record: response,
                                     gtype: item?.bets[0]?.gType,
                                     bets: item?.bets,
                                     profit: item?.totalProfit,
                                   });
                                 }
-                              } catch (error) {
-                                console.log(error);
-                              } finally {
-                                setIsLoading(false);
+                              } else {
+                                setShowBottomResult({
+                                  isShow: true,
+                                  gtype: item?.bets[0]?.gType,
+                                  bets: item?.bets,
+                                  profit: item?.totalProfit,
+                                });
                               }
-                            }}
-                          >
-                            <td>
-                              {moment(
-                                item?.bets?.[0]?.updatedAt || item?.lastUpdated,
-                              ).format("DD/MM/YYYY HH:mm:ss")}
-                            </td>
-                            <td className="text-end">
-                              {indexOfFirstItem + index + 1}
-                            </td>
-                            <td className="text-success text-end">
-                              {item?.totalProfit > 0
-                                ? formatNumber(item.totalProfit)
-                                : ""}
-                            </td>
-                            <td className="text-danger text-end">
-                              {item?.totalProfit < 0
-                                ? formatNumber(Math.abs(item.totalProfit))
-                                : ""}
-                            </td>
-                            <td
-                              className={`text-end d-none d-xl-table-cell ${
-                                item.pts > 0 ? "text-success" : "text-danger"
+                            } catch (error) {
+                              console.log(error);
+                            } finally {
+                              setIsLoading(false);
+                            }
+                          }}
+                        >
+                          <td>
+                            {moment(
+                              item?.bets?.[0]?.updatedAt || item?.lastUpdated,
+                            ).format("DD/MM/YYYY HH:mm:ss")}
+                          </td>
+                          <td className="text-end">
+                            {indexOfFirstItem + index + 1}
+                          </td>
+                          <td className="text-success text-end">
+                            {item?.totalProfit > 0
+                              ? formatNumber(item.totalProfit)
+                              : ""}
+                          </td>
+                          <td className="text-danger text-end">
+                            {item?.totalProfit < 0
+                              ? formatNumber(Math.abs(item.totalProfit))
+                              : ""}
+                          </td>
+                          <td
+                            className={`text-end d-none d-xl-table-cell ${item.pts > 0 ? "text-success" : "text-danger"
                               }`}
-                            >
-                              {formatNumber(item?.pts) || 0}
-                            </td>
-                            <td>
-                              {item?.isSynthetic
-                                ? item?.remarks
-                                : `${item?.bets?.[0]?.eventName} | R.No: ${
-                                    item?.bets?.[0]?.cresult?.roundId ||
-                                    item?.bets?.[0]?.marketId
-                                  }`}
-                            </td>
-                          </tr>
-                        ))
-                      ) : (
-                        <tr>
-                          <td colSpan="6" className="text-center mob-no-records">
-                            no records found
+                          >
+                            {formatNumber(item?.pts) || 0}
+                          </td>
+                          <td>
+                            {item?.isSynthetic
+                              ? item?.remarks
+                              : `${item?.bets?.[0]?.eventName} | R.No: ${item?.bets?.[0]?.cresult?.roundId ||
+                              item?.bets?.[0]?.marketId
+                              }`}
                           </td>
                         </tr>
-                      )}
-                    </tbody>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan="6" className="text-center mob-no-records">
+                          no records found
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
                 ) : (
                   <tbody>
                     <tr>
@@ -477,10 +474,10 @@ const CasinoControls = ({
   setItemsPerPage,
 }) => {
   return (
-    <div className="row g-2 mt-2 justify-content-between align-items-center mob-controls-row">
+    <div className="row g-2 mt-0.5 justify-content-between align-items-center mob-controls-row">
       {/* Show Entries Dropdown */}
       <div className="col-lg-2 col-auto">
-        <div className="d-flex align-items-center gap-2 mb-1">
+        <div className="d-flex align-items-center gap-2 mb-0">
           <span>Show</span>
           <select
             className="form-select mob-entries-select"
@@ -500,8 +497,48 @@ const CasinoControls = ({
       {/* Export icons on mobile (matching reference) */}
       <div className="col-auto d-xl-none">
         <div className="mob-export-icons">
-          <i className="fas fa-file-pdf" aria-hidden="true" />
-          <i className="fas fa-file-excel" aria-hidden="true" />
+          <svg
+            width="28"
+            height="33"
+            viewBox="0 0 24 28"
+            fill="none"
+            aria-label="Export PDF"
+          >
+            <path d="M2 0h14l8 8v20H2V0z" fill="#6b6b6b" />
+            <path d="M16 0l8 8h-8V0z" fill="#a8a8a8" />
+            <text
+              x="12.5"
+              y="21"
+              textAnchor="middle"
+              fill="#ffffff"
+              fontSize="8.5"
+              fontWeight="800"
+              fontFamily="Arial, sans-serif"
+            >
+              PDF
+            </text>
+          </svg>
+          <svg
+            width="28"
+            height="33"
+            viewBox="0 0 24 28"
+            fill="none"
+            aria-label="Export Excel"
+          >
+            <path d="M2 0h14l8 8v20H2V0z" fill="#6b6b6b" />
+            <path d="M16 0l8 8h-8V0z" fill="#a8a8a8" />
+            <text
+              x="12.5"
+              y="22"
+              textAnchor="middle"
+              fill="#ffffff"
+              fontSize="13.5"
+              fontWeight="800"
+              fontFamily="Arial, sans-serif"
+            >
+              X
+            </text>
+          </svg>
         </div>
       </div>
 

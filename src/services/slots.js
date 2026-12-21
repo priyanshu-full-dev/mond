@@ -3,7 +3,13 @@ import { apiClient } from "@/http-config/APIClient";
 
 const BASE_URL = import.meta.env.VITE_API_API_URL_ENDPOINT;
 
+let slotGamesCache = null;
+
 export const getSlotGames = async (refresh = false) => {
+  if (!refresh && Array.isArray(slotGamesCache) && slotGamesCache.length > 0) {
+    return slotGamesCache;
+  }
+
   try {
     const res = await apiClient({
       url: `${BASE_URL}/slots/games${refresh ? "?refresh=1" : ""}`,
@@ -12,9 +18,11 @@ export const getSlotGames = async (refresh = false) => {
       decrypt: true,
     });
     if (Array.isArray(res?.games) && res.games.length > 0) {
+      slotGamesCache = res.games;
       return res.games;
     }
     if (Array.isArray(res?.data?.games) && res.data.games.length > 0) {
+      slotGamesCache = res.data.games;
       return res.data.games;
     }
   } catch {
@@ -24,7 +32,11 @@ export const getSlotGames = async (refresh = false) => {
   const publicRes = await axios.get("https://slots.igambliglobal.us/api/v1/games", {
     timeout: 8000,
   });
-  return Array.isArray(publicRes.data?.games) ? publicRes.data.games : [];
+  const list = Array.isArray(publicRes.data?.games) ? publicRes.data.games : [];
+  if (list.length > 0) {
+    slotGamesCache = list;
+  }
+  return list;
 };
 
 export const getSlotBalance = async () => {

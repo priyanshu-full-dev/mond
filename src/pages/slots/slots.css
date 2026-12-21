@@ -246,3 +246,213 @@
   padding: 20px;
   text-align: center;
 }
+
+@media only screen and (max-width: 1199px) {
+  .slots-page-wrapper.mob-slots-enabled {
+    background-color: #e6e6e6 !important;
+    color: #111111 !important;
+    overflow-x: visible !important;
+  }
+
+  .mob-slots-view {
+    background-color: #e6e6e6;
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    padding-bottom: 10px;
+  }
+
+  .mob-slots-providers-section {
+    padding: 8px 6px 10px;
+    background-color: #e6e6e6;
+  }
+
+  .mob-slots-section-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #9e7418;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    letter-spacing: 0.2px;
+  }
+
+  .mob-slots-providers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .mob-slots-provider-btn {
+    height: 36px;
+    background-color: #eaeaea;
+    border: 1px solid #888888;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 6px;
+    color: #111111;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.1;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .mob-slots-provider-btn.active {
+    border: 1.8px solid #1a1a1a;
+    background-color: #ececec;
+  }
+
+  .mob-slots-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 0 6px;
+    min-height: 32px;
+    background-color: #e6e6e6;
+  }
+
+  .mob-slots-header-bar .mob-slots-section-title {
+    margin: 0;
+  }
+
+  .mob-slots-search-toggle {
+    width: 52px;
+    height: 32px;
+    border: 0;
+    border-radius: 0;
+    background-color: #666666;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mob-slots-search-row {
+    padding: 6px;
+    background-color: #e6e6e6;
+  }
+
+  .mob-slots-search-input {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #777777;
+    border-radius: 0;
+    background-color: #ffffff;
+    color: #111111;
+    font-size: 13px;
+    padding: 4px 10px;
+    outline: none;
+    box-sizing: border-box;
+  }
+
+  .mob-slots-subtabs-wrap {
+    position: sticky;
+    top: var(--mobile-header-height, 89px);
+    z-index: 20;
+    background-color: #e6e6e6;
+    border-bottom: 1px solid #d5d5d5;
+    width: 100%;
+  }
+
+  .mob-slots-subtabs {
+    display: flex;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin: 0;
+    padding: 6px 6px 6px;
+    list-style: none;
+    gap: 14px;
+  }
+
+  .mob-slots-subtabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mob-slots-subtab-btn {
+    background: transparent;
+    border: 0;
+    padding: 2px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #333333;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.15;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .mob-slots-subtab-btn.active {
+    color: #000000;
+    font-weight: 700;
+  }
+
+  .mob-slots-subtab-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555555;
+  }
+
+  .mob-slots-subtab-btn.active .mob-slots-subtab-icon {
+    color: #000000;
+  }
+
+  .mob-slots-view .slots-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 2.5px !important;
+    padding: 2.5px 4px 8px !important;
+    background-color: #ffffff !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .mob-slots-view .slots-card {
+    aspect-ratio: 1.16 / 1 !important;
+    border-radius: 0 !important;
+    background-color: #0b0d12 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .mob-slots-view .slots-card-play {
+    display: none !important;
+  }
+
+  .mob-slots-view .slots-skeleton {
+    aspect-ratio: 1.16 / 1 !important;
+    border-radius: 0 !important;
+  }
+
+  .mob-slots-empty {
+    padding: 36px 16px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #444444;
+    background-color: #ffffff;
+  }
+}
